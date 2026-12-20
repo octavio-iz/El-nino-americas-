@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Niño Américas: the 2026–27 event and what it means for the hemisphere</title>
-<meta name="description" content="How the 2026–27 El Niño is shaping weather, food, water and power across the Americas: live-sourced impacts, vulnerability and forecasts, updated weekly.">
+<meta name="description" content="How the 2026–27 El Niño is shaping weather, food, water and power across the Americas: hand-checked impacts, vulnerability and NOAA forecasts, with a date on every figure.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="El Niño Américas: the 2026–27 event and what it means for the hemisphere">
 <meta property="og:description" content="Where El Niño is hitting, who is most at risk, and how this year compares with the record events. Sourced from NOAA, ENFEN, INFORM and UN agencies.">
@@ -14,6 +14,7 @@
 <!-- After hosting og-image.png, add its absolute URL:
 <meta property="og:image" content="https://YOUR-SITE/og-image.png">
 <meta name="twitter:image" content="https://YOUR-SITE/og-image.png"> -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><circle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23FF2A6D%27/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +22,7 @@
   :root{
     --ocean-deep:#090A0F; --ocean-water:#0B0D14; --panel:#12141C; --panel-2:#1A1D28;
     --line: rgba(1,255,255,0.13); --line-strong: rgba(1,255,255,0.3);
-    --on-dark:#E8EAF0; --on-dark-dim: rgba(232,234,240,0.72); --on-dark-faint: rgba(232,234,240,0.46);
+    --on-dark:#E8EAF0; --on-dark-dim: rgba(232,234,240,0.72); --on-dark-faint: rgba(232,234,240,0.66);
     --land-neutral:#10131C; --land-line: rgba(232,234,240,0.24);
     --warm:#FF2A6D; --cool:#3D8BFF; --cool-bright:#01FFFF; --amber:#FFD700;
     --crit:#FF2A6D; --high:#FF7A00; --mod:#FFD700; --watch:#8A96B0; --helps:#01FFFF;
@@ -40,6 +41,8 @@
   body{ height:100%; margin:0; background:var(--ocean-deep); color:var(--on-dark); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
   button{ font:inherit; color:inherit; }
   :focus-visible{ outline:none; }
+  /* focus: every control */
+  :where(summary, input):focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   :where(button, a, [tabindex]):focus-visible{
     background-image: linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent));
     background-repeat:no-repeat;
@@ -75,7 +78,8 @@
   .g-bands span{ position:relative; font-size:0; border-right:1px solid #090A0F; }
   .g-bands span:nth-child(1){ background:#2B3342; } .g-bands span:nth-child(2){ background:#4A3F5E; } .g-bands span:nth-child(3){ background:#7A3A63; } .g-bands span:nth-child(4){ background:#B23264; } .g-bands span:nth-child(5){ background:#FF2A6D; border-right:0; }
   .g-bands span::after{ content:attr(data-l); }
-  .g-range{ position:absolute; top:4px; height:18px; border:1px dashed rgba(255,122,160,.8); background:rgba(255,42,109,.12); }
+  .g-range{ position:absolute; top:6px; height:14px; border:1px dashed rgba(255,122,160,.6); background:rgba(255,42,109,.08); }
+  .g-range.in{ top:3px; height:20px; border:1px solid rgba(255,122,160,.9); background:rgba(255,42,109,.18); }
   .g-mk{ position:absolute; top:13px; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; }
   .g-mk.avg{ border:2px solid #E8EAF0; background:#090A0F; }
   .g-mk.now{ background:#E8EAF0; box-shadow:0 0 0 2px #090A0F; }
@@ -174,7 +178,10 @@
   .vuln-h{ font-size:13px; line-height:1.5; color:var(--on-dark); margin:0 0 8px; }
   .vlist{ list-style:none; padding:0; margin:0 0 6px; display:grid; gap:3px; }
   .vlist li{ display:grid; grid-template-columns:1fr 40px 70px; font-size:12.5px; color:var(--on-dark-dim); }
-  .vlist b{ font-family:var(--mono); text-align:right; margin-right:10px; }
+  .vlist b{ font-family:var(--mono); text-align:right; margin-right:10px; color:var(--on-dark); }
+  .vdot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:0; }
+  .hcard b small.delta{ display:block; font-size:12px; font-weight:500; color:var(--on-dark-dim); letter-spacing:0; margin-top:1px; }
+  .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .vlist em{ font-style:normal; font-size:11.5px; color:var(--on-dark-faint); }
   .pscore{ font-family:var(--mono); font-size:12px; color:#B98CFF; margin-left:6px; }
   .lens-note{ font-size:12.5px; color:var(--on-dark-dim); max-width:520px; }
@@ -259,7 +266,7 @@
   .finder{ position:relative; margin-left:auto; min-width:240px; }
   .finder input{ width:100%; background:var(--panel); border:1px solid var(--line-strong); border-radius:2px; color:var(--on-dark); font:inherit; font-size:13px; padding:7px 10px; }
   .finder input::placeholder{ color:var(--on-dark-faint); }
-  .finder input:focus{ outline:none; border-color:var(--accent); }
+  .finder input:focus{ outline:2px solid var(--accent); outline-offset:0; border-color:var(--accent); }
   #finder-list{ position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:40; list-style:none; margin:0; padding:4px 0; background:#161923; border:1px solid var(--line-strong); box-shadow:0 12px 30px rgba(0,0,0,.5); max-height:320px; overflow:auto; }
   #finder-list li{ display:grid; grid-template-columns:1fr auto; gap:0 10px; padding:6px 10px; cursor:pointer; font-size:13px; }
   #finder-list li[aria-selected="true"], #finder-list li:hover{ background:var(--panel-2); }
@@ -267,6 +274,7 @@
   .fo-r{ grid-row:1 / span 2; align-self:center; font-family:var(--mono); font-size:11px; color:var(--accent); } .fo-r.none{ color:var(--on-dark-faint); }
   .exp-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
   .stage > svg{ cursor:grab; touch-action:none; }
+  @media (max-width: 860px){ .stage > svg{ touch-action:pan-y; } .zoom button, .back, .lg-toggle{ min-height:36px; } .g-labels{ font-size:11.5px; } }
   .stage > svg.dragging{ cursor:grabbing; }
   .stage > svg.dragging .mk, .stage > svg.dragging path.hit{ cursor:grabbing; }
   .zstep{ display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:6px; }
@@ -427,9 +435,9 @@
       <div class="gauge" id="gauge" role="group" aria-label="How strong is this El Niño?">
         <div class="g-top"><span class="g-q">How strong is this El Niño?</span></div>
         <div class="g-track">
-          <div class="g-bands"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span class="rec">Record</span></div>
-          <div class="g-range" id="g-range"></div>
-          <div class="g-labels" style="position:absolute;top:20px;left:0;right:0"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span>Record</span></div>
+          <div class="g-bands" aria-hidden="true"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span class="rec">Historic</span></div>
+          <div class="g-range" id="g-range"></div><div class="g-range in" id="g-range-in"></div>
+          <div class="g-labels" aria-hidden="true" style="position:absolute;top:20px;left:0;right:0"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span>Historic</span></div>
           <i class="g-mk avg" id="g-avg"></i><i class="g-mk now" id="g-now"></i><i class="g-mk peak" id="g-peak"></i>
         </div>
         <div class="g-legend" id="g-legend"></div>
@@ -487,7 +495,7 @@
             <ellipse cx="258" cy="352" rx="18" ry="28" stroke="rgba(255,42,109,.65)" stroke-width="1" vector-effect="non-scaling-stroke"/>
           </g>
           <line x1="-400" y1="327.8" x2="900" y2="327.8" stroke="rgba(232,234,240,.35)" stroke-width="0.8" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>
-          <g id="deco" aria-hidden="true" font-family="Space Grotesk, Segoe UI, Helvetica, Arial, sans-serif" fill="rgba(232,234,240,.45)" style="transition:opacity .3s">
+          <g id="deco" aria-hidden="true" font-family="Space Grotesk, Segoe UI, Helvetica, Arial, sans-serif" fill="rgba(232,234,240,.7)" style="transition:opacity .3s">
             <text x="30" y="282" font-size="10">Pacific Ocean</text>
             <text x="405" y="282" font-size="10">Atlantic Ocean</text>
             <text x="8" y="336" font-size="7">Equator</text>
@@ -555,7 +563,7 @@
         <div class="legend" id="legend"></div>
         <button class="offmap" id="offmap" hidden>↙ The warm Pacific water driving these shifts is south of this view. Show it</button>
       </div>
-      <aside class="panel" id="panel" aria-live="polite"></aside>
+      <aside class="panel" id="panel"></aside><div class="sr-only" id="sr-status" aria-live="polite"></div>
     </div>
   </section>
 
@@ -643,10 +651,10 @@
 
   <section class="view" id="view-history" role="tabpanel">
     <div class="card">
-      <h2>NOAA's forecast puts this event past every one since 1950</h2>
+      <h2 id="h-title"></h2>
       <p class="lead" id="h-lead"></p>
       <svg viewBox="0 0 820 300" width="100%" role="img" aria-label="Line chart of RONI for 1982 to 83, 1997 to 98, 2015 to 16 and 2026, with NOAA's forecast for 2026">
-        <g id="h-grid" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" font-size="10.5" fill="rgba(232,234,240,.45)"></g>
+        <g id="h-grid" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" font-size="10.5" fill="rgba(232,234,240,.7)"></g>
         <g id="h-lines"></g>
       </svg>
       <div class="keys">
@@ -714,7 +722,7 @@
     </div>
     <div class="card">
       <h2>Sources and updates</h2>
-      <p class="lead"><span id="src-lead"></span> Additional context from IRI. Current impacts from UN OCHA, Guatemala's SESAN, Peru's ENFEN, the Caribbean Institute for Meteorology and Hydrology, the Panama Canal Authority's advisories and Colombia's grid operator, as reported by news outlets. Vulnerability scores from INFORM's Latin America and Caribbean index (JRC and UN partners, latest regional release 2020); hunger figures from IPC. Early-action data from UN OCHA/CERF, IFRC, WFP and the Anticipation Hub. Regional outlooks summarized from NOAA and regional briefings. This is a personal reference project, not affiliated with NOAA. The data is a snapshot, refreshed roughly weekly.</p>
+      <p class="lead"><span id="src-lead"></span> Additional context from IRI. Current impacts from UN OCHA, Guatemala's SESAN, Peru's ENFEN, the Caribbean Institute for Meteorology and Hydrology, the Panama Canal Authority's advisories and Colombia's grid operator, as reported by news outlets. Vulnerability scores from INFORM's Latin America and Caribbean index (JRC and UN partners, latest regional release 2020); hunger figures from IPC. Early-action data from UN OCHA/CERF, IFRC, WFP and the Anticipation Hub. Regional outlooks summarized from NOAA and regional briefings. This is a personal reference project, not affiliated with NOAA. The data is a hand-checked snapshot; each section shows its own date.</p>
     </div>
     </div>
   </section>
@@ -733,28 +741,33 @@
   // gauge, chart, captions, "Coming up", timeline and exports all read
   // from this block, so they never need hand-editing.
   // =====================================================================
+  var FACT = {
+    amz:{ mun:55, of:62, fam:'205,024', famShort:'205,000+', date:'Dec 15' },   // Amazonas state drought emergency (state drought bulletin)
+    colRes:{ pct:'74.7%', target:'80%', by:'Dec 1', date:'Dec 9' } // Colombia reservoirs (XM)
+  };
   var LIVE = {
-    updated:'Oct 13', updatedLong:'Oct 13, 2026', updatedISO:'2026-10-13',
-    // NOAA CPC weekly Niño 3.4 on the relative (RONI) scale, from the Monday ENSO update PDF; raw = traditional weekly value
-    weekly:{ v:2.3, week:'Sept 30', raw:3.2 },
+    updated:'Dec 18', updatedLong:'Dec 18, 2026', updatedISO:'2026-12-18',
+    // NOAA CPC weekly Niño 3.4 on the relative (RONI) scale, from the Monday ENSO update; raw = traditional weekly value (rawwk = its week)
+    weekly:{ v:2.5, week:'Dec 9', raw:3.5, rawwk:'Dec 2' },
     // ONI (older index) for the latest observed RONI season
-    oni:2.16,
-    // NOAA's chance that a 3-month RONI season reaches +2.5°C or more (beyond any event since 1950), from the monthly ENSO discussion
-    record:{ pct:83, season:'OND', issued:'Oct 8' },
-    outlookIssued:'October 2026',
-    coastal:{ big:'Extraordinary', text:'warming off Peru and Ecuador, the driver of coastal floods' },
-    phaseNow:'Ecuador and Peru are on rain alert, and drought impacts are reported in the Dry Corridor, the Amazon and the Caribbean.',
-    seesawLine:'The same shift in winds explains this year\'s hurricane see-saw: the Atlantic\'s first hurricane came only on Oct 8, while the eastern Pacific has had 10.',
+    oni:2.73,
+    // NOAA's chance that a 3-month RONI season reaches +2.5°C or more (NOAA's 'historic strength' mark), from the monthly ENSO discussion
+    record:{ pct:25, season:'NDJ', issued:'Dec 10', prev:83, prevSeason:'OND', prevIssued:'Oct 8' },
+    outlookIssued:'December 2026',
+    coastal:{ big:'Extraordinary', text:'warming off Peru and Ecuador, expected to last until March (ENFEN)' },
+    phaseNow:'Rain has killed 63 people in Ecuador and 5 in Piura, Peru, drought emergencies cover '+FACT.amz.mun+' of Amazonas state\'s '+FACT.amz.of+' municipalities, the Panama Canal cuts its draft limit on Dec 27, and southern Brazil is flooding.',
+    seesawLine:'The same shift in winds explains this year\'s hurricane see-saw: the Atlantic had a single hurricane all season, while the eastern and central Pacific set a record for storm energy.',
     // "Coming up" list in Explained. go = region id for the Map button; src = [link text, url]
     coming:[
-      { t:'Oct 15', b:'Peru\'s next ENFEN communiqué', d:'on the coastal El Niño, last rated 88% likely to be "extraordinary" in October and 85% in November.', who:['NGO','Policy'], go:'peru', src:['ENFEN','https://enfen.imarpe.gob.pe/comunicados/'] },
-      { t:'Oct 15', b:'Panama Canal adds a 33rd daily transit slot', d:'after raising the draft limit back to 49 ft on Sept 28. A water deficit remains in the watershed.', who:['Supply chain'], go:'panama', src:['Source','https://www.hellenicshippingnews.com/panama-canal-announces-increase-in-draft-and-daily-transit/'] },
-      { t:'Oct–Dec', b:'Above-normal rain forecast for Peru\'s north and central coast.', d:'ENFEN urges authorities at every level to apply INDECI\'s risk scenarios now.', who:['NGO','Policy'], go:'peru', src:['Source','https://agendapais.com/actualidad/enfen-alerta-el-nino-extraordinario-hasta-2027/'] },
-      { t:'Nov 12', b:'NOAA\'s next monthly ENSO update', d:'(second Thursday of each month): new odds for the peak and a possible record.', who:['All'], src:['NOAA CPC','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'] },
-      { t:'Nov 30', b:'Atlantic and Pacific hurricane seasons end:', d:'final tally for this year\'s see-saw.', who:['Supply chain'], go:'atlantic' },
+      { t:'Dec 27', b:'Panama Canal cuts its maximum draft to 49 ft', d:'for the largest locks, after the driest November in its records.', who:['Supply chain'], go:'panama', src:['gCaptain','https://gcaptain.com/panama-canal-cuts-draft-limit-after-record-low-november-rainfall/'] },
+      { t:'Dec 30', b:'Peru\'s ENFEN issues its next communiqué', d:'after extending the "extraordinary" coastal El Niño to March 2027.', who:['NGO','Policy'], go:'peru', src:['Infobae (Spanish)','https://www.infobae.com/peru/2026/12/15/magnitud-extraordinaria-sin-precedentes-de-el-nino-costero-podria-extenderse-hasta-marzo-del-2027/'] },
+      { t:'Jan 14', b:'NOAA\'s next monthly ENSO update', d:'(second Thursday of each month): new odds for the peak and a possible record.', who:['All'], src:['NOAA CPC','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'] },
+      { t:'Jan–Mar', b:'Stormier U.S. South and a wet California', d:'with heavy rain and flood risk, per The Weather Company\'s Dec 17 outlook.', who:['All'], go:'gulf', src:['The Weather Company','https://weather.com/2026/12/17/forecast/national/january-february-march-2027-outlook-el-nino'] },
       { t:'Dec–Apr', b:'Colombia power-rationing risk window', d:'around Bogotá, per the grid operator XM, when the dry season meets low reservoirs.', who:['Supply chain','Policy'], go:'colombia-grid', src:['Source','https://www.riotimesonline.com/colombia-el-guavio-chivor-maintenance-el-nino-blackouts-2026'] },
       { t:'Jan–Apr', b:'Peak flood season on the coasts of Peru and Ecuador,', d:'historically when the worst floods have hit.', who:['NGO'], go:'nw-sa' },
-      { t:'Jan–Apr', b:'Panama\'s dry season, the real test for the canal.', d:'El Niño tends to weaken the following dry season; the canal\'s summer cuts were meant partly to protect water for it.', who:['Supply chain'], go:'panama', src:['Source','https://blogs.tradlinx.com/panama-canal-eases-restrictions-what-changes-for-october-and-november-cargo/'] }
+      { t:'Jan–Apr', b:'Panama\'s dry season, the real test for the canal.', d:'It starts with Gatun Lake already short after a record-dry November.', who:['Supply chain'], go:'panama', src:['gCaptain','https://gcaptain.com/panama-canal-cuts-draft-limit-after-record-low-november-rainfall/'] },
+      { t:'Mar–Aug', b:'Central America\'s lean season,', d:'when FEWS NET expects El Niño-driven food needs to peak in 2027.', who:['NGO'], go:'dry-corridor', src:['FEWS NET','https://fews.net/global/special-report/october-2026'] },
+      { t:'May 2027', b:'Colombia\'s water, power and gas savings run at least until May,', d:'per the government; Peru\'s anchovy stock may also start to recover then.', who:['Supply chain','Policy'], go:'colombia-grid', src:['Portafolio (Spanish)','https://www.portafolio.co/energia/colombia-debera-mantener-ahorro-de-agua-energia-y-gas-hasta-mayo-de-2027-ante-la-intensidad-historica-de-el-nino-508071'] }
     ]
   };
   // NOAA RONI (°C). s26 = observed seasons so far; fc = official RONI outlook percentiles by season index
@@ -764,11 +777,12 @@
     s82:[0.11,0.22,0.23,0.46,0.74,0.84,0.89,1.14,1.64,2.03,2.24,2.36,2.40,2.15,1.67,1.30],
     s97:[-0.21,-0.03,0.17,0.47,0.83,1.20,1.50,1.84,2.07,2.22,2.25,2.28,2.13,1.82,1.22,0.81],
     s15:[0.54,0.47,0.59,0.72,0.89,1.02,1.27,1.54,1.80,2.03,2.18,2.25,2.14,1.81,1.30,0.65],
-    s26:[-0.91,-0.76,-0.44,-0.04,0.49,0.97,1.36,1.69],
-    fc:[ { i:9, med:2.47, p5:2.18, p25:2.35, p75:2.59, p95:2.76 },
-         { i:10, med:2.74, p5:2.25, p25:2.54, p75:2.94, p95:3.23 },
-         { i:11, med:2.65, p5:2.00, p25:2.39, p75:2.92, p95:3.31 },
-         { i:12, med:2.36, p5:1.58, p25:2.04, p75:2.68, p95:3.14 } ]
+    s26:[-0.91,-0.76,-0.44,-0.04,0.49,0.97,1.36,1.69,2.01,2.15],
+    fc:[ { i:11, med:2.31, p5:1.97, p25:2.17, p75:2.45, p95:2.65 },
+         { i:12, med:2.20, p5:1.65, p25:1.97, p75:2.42, p95:2.75 },
+         { i:13, med:1.77, p5:1.16, p25:1.52, p75:2.02, p95:2.38 },
+         { i:14, med:1.23, p5:0.66, p25:1.00, p75:1.46, p95:1.80 },
+         { i:15, med:0.79, p5:0.24, p25:0.57, p75:1.02, p95:1.34 } ]
   };
   // ===================== end of weekly update block =====================
 
@@ -778,7 +792,7 @@
   function num(v, d){ return (v>=0?'+':'−')+Math.abs(v).toFixed(d==null?2:d); }
   function sgn(v, d){ return num(v, d)+'°C'; }
   function aN(n){ return /^(8|11|18)/.test(String(n)) ? 'an' : 'a'; }
-  function roniCat(v){ return v>=2.5 ? 'Record' : v>=2 ? 'Very strong' : v>=1.5 ? 'Strong' : v>=1 ? 'Moderate' : v>=0.5 ? 'Weak' : 'Neutral'; }
+  function roniCat(v){ return v>=2.5 ? 'Historic' : v>=2 ? 'Very strong' : v>=1.5 ? 'Strong' : v>=1 ? 'Moderate' : v>=0.5 ? 'Weak' : 'Neutral'; }
   function lastObs(){ var i = RONI.s26.length-1; return { i:i, v:RONI.s26[i], code:sCode(i) }; }
   function peakFc(){ return RONI.fc.reduce(function(a, b){ return b.med > a.med ? b : a; }); }
   (function renderLive(){
@@ -786,16 +800,17 @@
     var Lo = lastObs(), Pk = peakFc(), W = LIVE.weekly, pk = sCode(Pk.i);
     function pos(v){ return Math.max(0, Math.min(100, (v-0.5)/2.5*100)); }
     $id('upd').textContent = LIVE.updated;
-    var rg = $id('g-range'); rg.style.left = pos(Pk.p5).toFixed(1)+'%'; rg.style.width = (pos(Pk.p75)-pos(Pk.p5)).toFixed(1)+'%';
-    rg.title = 'NOAA forecast range for '+SEASON_SHORT[pk]+' (95% chance above the left edge, 25% chance beyond the right)';
+    var rg = $id('g-range'); rg.style.left = pos(Pk.p5).toFixed(1)+'%'; rg.style.width = (pos(Pk.p95)-pos(Pk.p5)).toFixed(1)+'%';
+    var ri = $id('g-range-in'); ri.style.left = pos(Pk.p25).toFixed(1)+'%'; ri.style.width = (pos(Pk.p75)-pos(Pk.p25)).toFixed(1)+'%';
+    rg.title = 'NOAA forecast for '+SEASON_SHORT[pk]+': 90% of outcomes '+num(Pk.p5)+' to '+num(Pk.p95)+' (dashed); middle half '+num(Pk.p25)+' to '+num(Pk.p75)+' (solid)'; ri.title = rg.title;
     $id('g-avg').style.left = pos(Lo.v).toFixed(1)+'%'; $id('g-now').style.left = pos(W.v).toFixed(1)+'%'; $id('g-peak').style.left = pos(Pk.med).toFixed(1)+'%';
-    var nowCat = roniCat(W.v) + (W.v>=2.5 ? ' territory' : ' range');
+    var nowCat = W.v>=2.5 ? 'At the historic mark' : roniCat(W.v)+' range';
     $id('g-legend').innerHTML = '<span><i class="avg"></i>'+SEASON_SHORT[Lo.code]+' average <b>'+roniCat(Lo.v)+'</b></span>'+
       '<span><i class="now"></i>This week <b>'+nowCat+'</b></span>'+
       '<span><i class="peak"></i>Forecast peak, '+SEASON_SHORT[pk]+' <b>'+roniCat(Pk.med)+'</b></span>';
     $id('gauge').setAttribute('aria-label', 'How strong is this El Niño? '+SEASON_LONG[Lo.code]+' average '+sgn(Lo.v)+', '+roniCat(Lo.v).toLowerCase()+'. This week '+sgn(W.v,1)+', '+nowCat.toLowerCase()+'. Forecast peak '+sgn(Pk.med)+' for '+SEASON_LONG[pk]+', '+roniCat(Pk.med).toLowerCase()+'.');
-    $id('hc-odds').textContent = LIVE.record.pct+'%';
-    $id('hc-odds-t').textContent = 'chance this becomes the strongest El Niño since 1950';
+    $id('hc-odds').innerHTML = LIVE.record.pct+'%'+(LIVE.record.prev ? '<small class="delta">▼ from '+LIVE.record.prev+'% in Oct</small>' : '');
+    $id('hc-odds-t').textContent = 'chance '+SEASON_SHORT[LIVE.record.season]+' beats every El Niño since 1950';
     $id('hc-coast').textContent = LIVE.coastal.big; $id('hc-coast-t').textContent = LIVE.coastal.text;
     $id('seesaw-line').textContent = LIVE.seesawLine;
     $id('coming').innerHTML = LIVE.coming.map(function(c){
@@ -804,9 +819,11 @@
     }).join('');
     var v97 = RONI.s97[Lo.i], d97 = Lo.v - v97;
     $id('h-lead').textContent = 'Three-month averages on NOAA\'s official index (RONI), so every event is measured the same way. 2026 climbed out of La Niña faster than any past event; by '+SEASON_LONG[Lo.code]+' it stood at '+sgn(Lo.v)+', '+(d97<0 ? (d97>-0.3 ? 'just behind' : 'behind') : 'ahead of')+' 1997 at the same point ('+sgn(v97)+'). The dashed line is NOAA\'s median forecast.';
-    $id('h-cav').textContent = 'Shaded area: NOAA\'s middle 50% of outcomes. For '+SEASON_LONG[pk]+', NOAA gives a 95% chance of at least '+sgn(Pk.p5)+' and a 25% chance of '+sgn(Pk.p75)+' or more (the bar). This week\'s single reading ('+sgn(W.v,1)+') isn\'t plotted, because one week swings more than a three-month average.';
-    $id('peak-cav').textContent = 'NOAA gives '+aN(LIVE.record.pct)+' '+LIVE.record.pct+'% chance that the '+SEASON_LONG[LIVE.record.season]+' average reaches +2.5°C or more, beyond any event since 1950 (outlook of '+LIVE.record.issued+').';
-    $id('dd-weekly').textContent = 'NOAA\'s weekly Niño 3.4 value on the same relative scale as RONI: '+sgn(W.v,1)+' for the week of '+W.week+'. It shows where the ocean is right now, but one week swings more than a three-month average, so it isn\'t used to rank events. The older, raw weekly figure reads higher, about '+sgn(W.raw,1)+'.';
+    var recMax = Math.max.apply(null, RONI.s82.concat(RONI.s97, RONI.s15));
+    $id('h-title').textContent = Pk.med > recMax ? 'NOAA\'s forecast puts this event past every one since 1950' : 'A very strong event, just short of the record so far';
+    $id('h-cav').textContent = 'Shaded: NOAA\'s middle half of outcomes. Bar: 90% of outcomes for '+SEASON_LONG[pk]+' ('+sgn(Pk.p5)+' to '+sgn(Pk.p95)+'). October to December isn\'t published yet, so the dashed line jumps from '+SEASON_SHORT[Lo.code]+' to '+SEASON_SHORT[sCode(RONI.fc[0].i)]+'.';
+    $id('peak-cav').textContent = 'NOAA gives '+aN(LIVE.record.pct)+' '+LIVE.record.pct+'% chance that the '+SEASON_LONG[LIVE.record.season]+' average reaches +2.5°C or more, beyond any event since 1950 (outlook of '+LIVE.record.issued+', down from '+LIVE.record.prev+'% in '+LIVE.record.prevIssued.split(' ')[0]+').';
+    $id('dd-weekly').textContent = 'NOAA\'s weekly Niño 3.4 value on the same relative scale as RONI: '+sgn(W.v,1)+' for the week of '+W.week+'. It shows where the ocean is right now, but one week swings more than a three-month average, so it isn\'t used to rank events. The older, raw weekly figure reads higher, about '+sgn(W.raw,1)+(W.rawwk ? ' (week of '+W.rawwk+')' : '')+'.';
     $id('dd-oni').textContent = 'The same three-month average without removing background warming. It reads higher for recent events: '+sgn(LIVE.oni)+' for '+SEASON_LONG[Lo.code]+' 2026, versus '+sgn(Lo.v)+' on RONI.';
     $id('src-lead').textContent = 'Index values from NOAA\'s Climate Prediction Center: the RONI record (1950 through the '+SEASON_LONG[Lo.code]+' 2026 season), the official RONI outlook issued '+LIVE.outlookIssued+', and weekly Niño 3.4 readings through the week of '+W.week+'.';
   })();
@@ -830,107 +847,116 @@
   var regions = [
     { id:'peru', name:'Peru', short:'Peru', x:282.5, y:377.5, side:'l', tier:'critical', status:'now', rain:'much', zoom:'south',
       countries:['Peru'],
-      line:'Coastal El Niño rated "extraordinary"; early rains already breaking records.',
-      summary:'Peru\'s flood risk is driven by the warm water right off its coast (the Niño 1+2 region), which Peru\'s official El Niño commission, ENFEN, now expects to be "extraordinary" through January 2027. ENFEN forecasts above-normal rain on the north and central coast from October to December, and the rains have started early. A separate coastal El Niño already caused deadly floods from December to February; the main rainy season peaks from January to April.',
-      figs:[['88%','chance of an "extraordinary" coastal El Niño in October (ENFEN, Sept 28)'],['Oct 15','next ENFEN official update']] },
+      line:'Piura counts 5 deaths and 20,000+ affected; ENFEN now expects "extraordinary" coastal warming until March.',
+      summary:'Peru\'s flood risk is driven by the warm water right off its coast (the Niño 1+2 region). On Dec 14 Peru\'s official El Niño commission, ENFEN, said this coastal El Niño could stay "extraordinary" until March 2027, a month longer than its earlier forecast, weaken to strong in April and May, and end around July or August. It expects summer rain far above normal on the coast and western Andes, with possible records on the north coast. The rains are already severe: SENAMHI put Tumbes, Piura and Lambayeque on red alert for extreme rain in early December, Piura had its second-heaviest rain in 50 years on Dec 10, and by Dec 11 Tumbes had already received about 90% of the rain of the whole 2017 coastal El Niño. In Piura, INDECI\'s preliminary count on Dec 17 was 5 deaths and more than 20,000 people affected. A 60-day emergency declared on Nov 3 covers 1,380 districts. A separate coastal El Niño already caused deadly floods from December 2025 to February 2026; the main rainy season peaks from January to April.',
+      figs:[['Mar 2027','"extraordinary" coastal El Niño expected to last until then (ENFEN, Dec 14)'],['5','deaths in Piura, with 20,000+ affected (INDECI, Dec 17)']] },
+    { id:'altiplano', name:'Southern Peruvian Andes and Altiplano', short:'Altiplano', x:311.7, y:393.3, side:'r', tier:'moderate', status:'now', rain:'drier', zoom:'south',
+      countries:['Peru','Bolivia'],
+      line:'Bolivia under a national El Niño emergency; drought hits 182,000+ families.',
+      summary:'El Niño tends to dry the high Andes of southern Peru and Bolivia while it soaks Peru\'s north coast. Bolivia is under a national El Niño emergency: its civil defense counted 182,261 families hit by drought in 98 municipalities by Nov 30, and 158 municipalities were on alert for river floods in the east. ENFEN\'s Dec 14 outlook expects near or below-normal summer rain in Peru\'s southern highlands and the Lake Titicaca basin. SENAMHI\'s Puno office puts the chance of a drier than normal January to March on the Altiplano at 41–46%, against 19% for a wetter one, and Lake Titicaca fell 59 cm at Bolivia\'s Huatajata gauge between April and mid-October. SENAMHI stresses that El Niño does not guarantee widespread drought.',
+      figs:[['182,261','Bolivian families hit by drought in 98 municipalities (Civil Defense, to Nov 30)'],['41–46%','chance of below-normal Jan–Mar rain on the Altiplano (SENAMHI Puno)']] },
     { id:'dry-corridor', name:'Central American Dry Corridor', short:'Dry Corridor', x:240.7, y:269.3, side:'l', tier:'critical', status:'now', rain:'drier', zoom:'central',
       countries:['Honduras','Guatemala','El Salvador','Nicaragua','Belize','Costa Rica','Panama'],
-      line:'Harvests already failing; millions facing acute hunger.',
-      summary:'Drought linked to El Niño is already under way. A UN-reported assessment found nearly all surveyed maize farmers lost their spring (Primera) harvest, with near-total losses in eastern El Salvador, eastern Guatemala and southern Honduras. The next harvest now depends on autumn rains that El Niño tends to suppress. FEWS NET now names El Niño the main driver of hunger in Central America, with needs peaking in the March to August 2027 lean season.',
-      figs:[['3.2M','in acute food insecurity in Guatemala, Jul to Sep'],['1.8M','in Honduras, possibly 2.2M by year-end']] },
-    { id:'north-sa', name:'Amazon and northern South America', short:'Amazon basin', x:358.5, y:315.3, side:'r', tier:'high', status:'now', rain:'drier', zoom:'south',
+      line:'FAO and WFP list it as a hunger hotspot: 3.2M in crisis in Guatemala, 1.9M in Honduras.',
+      summary:'Drought linked to El Niño wrecked this year\'s harvests. A UN-reported assessment found nearly all surveyed maize farmers lost their spring (Primera) harvest, with near-total losses in eastern El Salvador, eastern Guatemala and southern Honduras, and in October many families had maize reserves for only about three weeks. The FAO–WFP hunger hotspots report issued in December names the Dry Corridor among 16 hotspots for December 2026 to May 2027: about 3.2 million people in Guatemala are projected in crisis-level hunger or worse from October to February, 176,000 of them at emergency level, and nearly 1.9 million in Honduras, 105,000 at emergency level. In the trinational Lempa River basin, 183,000 people (26%) are projected in crisis or worse from November to March. FEWS NET names El Niño the main driver of hunger in Central America, with needs peaking in the March to August 2027 lean season.',
+      figs:[['3.2M','in crisis-level hunger or worse in Guatemala, Oct–Feb (FAO–WFP)'],['1.9M','in Honduras, 105,000 at emergency level']] },
+    { id:'north-sa', name:'Amazon and northern South America', short:'Amazon basin', x:358.5, y:315.3, side:'r', tier:'critical', status:'now', rain:'drier', zoom:'south',
       countries:['Venezuela','Colombia','Guyana','Suriname','Brazil'],
-      line:'Fires and falling rivers already reported; drought likely to deepen.',
-      summary:'Dry conditions are already hitting the Brazilian Amazon: rivers are dropping early, wildfire smoke blanketed Manaus in September, and by Oct 1 Amazonas state had declared a drought emergency in 22 of its 62 municipalities. El Niño generally dries Colombia, Venezuela and the Guianas too, and Brazilian agencies have warned the drought could rival or exceed 2015.',
-      figs:[['22 of 62','Amazonas state municipalities in drought emergency (Oct 1)'],['18','more on alert']] },
-    { id:'nw-sa', name:'Coastal Ecuador', short:'Coastal Ecuador', x:270.6, y:336.9, side:'l', tier:'high', status:'outlook', rain:'much', zoom:'south',
+      line:'Drought emergency now covers '+FACT.amz.mun+' of Amazonas state\'s '+FACT.amz.of+' municipalities.',
+      summary:'Dry conditions have hit the Brazilian Amazon hard: rivers dropped early, wildfire smoke blanketed Manaus in September and Parintins in November, and Amazonas state\'s drought emergency spread from 22 of its 62 municipalities on Oct 1 to 47 by Nov 2 and '+FACT.amz.mun+' by '+FACT.amz.date+', with '+FACT.amz.fam+' families affected. The other 7, including Manaus, are on alert, and the Rio Negro at Manaus stood at 16.54 m on Dec 15. El Niño generally dries Colombia, Venezuela and the Guianas too, and Brazilian agencies warned the drought could rival or exceed 2015. Brazil\'s El Niño panel (led by INMET) also forecast below-average rain in the Northeast, and Peru\'s SENAMHI expected lighter rain than usual in its Amazon regions.',
+      figs:[[FACT.amz.mun+' of '+FACT.amz.of,'Amazonas state municipalities in drought emergency ('+FACT.amz.date+')'],[FACT.amz.fam,'families affected by the drought ('+FACT.amz.date+')']] },
+    { id:'nw-sa', name:'Coastal Ecuador', short:'Coastal Ecuador', x:270.6, y:336.9, side:'l', tier:'critical', status:'now', rain:'much', zoom:'south',
       countries:['Ecuador'],
-      line:'Flood alert for Oct 10–15; the main rainy season runs December to April.',
-      summary:'Ecuador\'s El Niño committee (ERFEN) issued a heavy-rain and flood alert for Oct 10 to 15 in Esmeraldas, Manabí, Santo Domingo de los Tsáchilas, Los Ríos and Guayas, with sea temperatures off the coast up to +4.7°C above normal. Strong El Niños historically bring heavy rain, flooding and landslides to the Pacific coast, mostly in the December to April rainy season. The driver is the same coastal warming (Niño 1+2) that Peru\'s ENFEN rates "extraordinary".',
-      figs:[['+4.7°C','sea temperature anomaly off the coast (ERFEN, Oct 7)'],['Oct 10–15','heavy-rain and flood alert, five coastal provinces']] },
+      line:'63 deaths and 234,000+ people affected or left homeless since late August.',
+      summary:'Rain linked to the unusually warm sea has caused damage across the country since the national red alert of Aug 29. By Dec 13 the national risk agency (SNGR) counted 63 deaths, 82 injured, 111,404 people affected and 123,434 left homeless or displaced, 234,838 in all, with 63,616 homes damaged and 281 destroyed, 17 bridges collapsed and 19,564 hectares of crops lost in 3,052 rain-related events across all 24 provinces. Guayas (13 deaths), Manabí (11), Los Ríos (7) and Santo Domingo de los Tsáchilas (5) have the most deaths. On Nov 6 the El Niño committee (ERFEN) said the event could reach "very strong or extraordinary" intensity, comparable with 1982–83 and 1997–98. Strong El Niños historically bring the worst flooding to the Pacific coast from January to April. The driver is the same coastal warming (Niño 1+2) that Peru\'s ENFEN rates "extraordinary".',
+      figs:[['63','deaths from rain since Aug 29 (SNGR, Dec 13)'],['234,838','people affected or left homeless (SNGR, Dec 13)']] },
     { id:'gulf', name:'U.S. Gulf Coast', short:'Gulf Coast', x:221.0, y:205.5, side:'r', tier:'high', status:'outlook', rain:'much', zoom:'north',
       states:true,
       line:'Strongly favors a cooler, stormier winter.',
-      summary:'One of the most reliable El Niño responses anywhere. An energized subtropical jet strongly favors a cooler, stormier winter, historically delivered in multi-day storm episodes.',
-      figs:[['130–180%','of normal winter rain in past strong events']] },
+      summary:'One of the most reliable El Niño responses anywhere. An energized subtropical jet strongly favors a cooler, stormier winter, historically delivered in multi-day storm episodes. NOAA\'s winter outlook favors wetter than average conditions across the South and Southeast, with odds above 70% in parts of the far Southeast and northern Florida. The Weather Company\'s January to March outlook (Dec 17) expects a stormier than normal South with a raised risk of heavy rain, flooding and severe weather, and possible cold-air outbreaks in February.',
+      figs:[['130–180%','of normal winter rain in past strong events'],['70%+','odds of above-normal rain in parts of the far Southeast (NOAA, Oct 15)']] },
     { id:'caribbean', name:'Caribbean and Greater Antilles', short:'Caribbean', x:274.3, y:238.7, side:'l', tier:'moderate', status:'now', rain:'drier', zoom:'central',
       countries:['Cuba','Jamaica','Dominican Republic','The Bahamas','Puerto Rico'],
-      line:'Drought and water rationing already under way; likely to persist into 2027.',
-      summary:'Drought is already causing water restrictions in Jamaica and rationing in Puerto Rico, and St. Thomas in the U.S. Virgin Islands reached exceptional drought in early October. El Niño wasn\'t the main cause at first, but regional forecasters expect below-normal rainfall across most of the Caribbean into early 2027. One nuance: in winter, Cuba and the Bahamas often turn wetter during El Niño, as the southern storm track reaches them.',
+      line:'Drought and water rationing under way; likely to persist into 2027.',
+      summary:'Drought caused water restrictions in Jamaica and rationing in Puerto Rico, and St. Thomas in the U.S. Virgin Islands reached exceptional drought in early October. El Niño wasn\'t the main cause at first, but regional forecasters expect below-normal rainfall across most of the Caribbean into early 2027. On Nov 2 the Caribbean Climate Outlook Forum (CariCOF) warned that the very strong El Niño could expand or intensify drought from November to January, with long-term drought imminent in St Lucia and agricultural drought evolving in northern Belize, Dominica and Martinique. One nuance: in winter, Cuba and the Bahamas often turn wetter during El Niño, as the southern storm track reaches them.',
       figs:[] },
     { id:'haiti', name:'Haiti', short:'Haiti', x:301.4, y:249.4, side:'r', tier:'moderate', status:'outlook', rain:'drier', zoom:'central',
       countries:['Haiti'],
       line:'Same drier outlook as its neighbors, landing on the region\'s most vulnerable population.',
-      summary:'The weather signal here is no worse than elsewhere in the Caribbean: El Niño favors a drier season. What makes Haiti different is who it lands on. More than half the population already faces crisis-level hunger, over 1.4 million people have been displaced by armed violence, and the south is still recovering from Hurricane Melissa in late 2025. INFORM rates Haiti the highest-risk country in Latin America and the Caribbean.',
-      figs:[['52%','of Haitians (5.83M) in crisis-level hunger or worse (IPC, 2026)'],['1.8M','in emergency-level hunger']] },
+      summary:'The weather signal here is no worse than elsewhere in the Caribbean: El Niño favors a drier season. What makes Haiti different is who it lands on. The latest IPC analysis found 5.94 million people, 53% of the population, in crisis-level hunger or worse, with 6.35 million projected in the coming months, and nearly 1.5 million people have been displaced by armed violence. The FAO–WFP hunger hotspots report for December to May puts Haiti at the highest level of concern, and El Niño is expected to add to needs. INFORM rates Haiti the highest-risk country in Latin America and the Caribbean.',
+      figs:[['53%','of Haitians (5.94M) in crisis-level hunger or worse (IPC)'],['6.35M','projected in crisis or worse in the coming months']] },
     { id:'panama', name:'Panama Canal', short:'Panama Canal', x:271.5, y:290.0, side:'r', tier:'moderate', status:'now', rain:'drier', zoom:'central',
-      line:'Limits eased for now; the January–April dry season is the real test.',
-      summary:'The canal\'s locks run on rainwater stored in Gatun Lake. After tightening limits in steps over the summer, the canal authority raised the maximum draft for its largest locks back to 49 ft on Sept 28 and adds a 33rd daily slot from Oct 15, as near-average rain let the lake recover. A cut to 47.5 ft planned for Oct 1 was postponed on Sept 4. A water deficit remains, though, and El Niño tends to weaken the January to April dry season, when the canal\'s water is scarcest.',
-      figs:[['49 ft','maximum draft for the largest locks since Sept 28, back to its late-July level'],['33','daily transit slots from Oct 15, up from 32']] },
+      line:'Draft limit cut to 49 ft on Dec 27 after the driest November on record.',
+      summary:'The canal\'s locks run on rainwater stored in Gatun Lake. After tightening limits over the summer, the canal authority eased them in the autumn and restored a 50 ft maximum draft for its largest locks in November, with 34 daily slots. Then November 2026 set a new low in the canal\'s rainfall records, and on Dec 2 the authority announced the maximum draft will drop to 49 ft from Dec 27, citing current and projected water levels; daily slots are unchanged for now. El Niño tends to make the January to April dry season even drier, when the canal\'s water is already scarcest.',
+      figs:[['49 ft','maximum draft for the largest locks from Dec 27, down from 50 ft'],['Nov 2026','driest November in the canal\'s rainfall records']] },
     { id:'colombia-grid', name:'Colombia water and power', short:'Colombia grid', x:294.4, y:308.3, side:'l', tier:'high', status:'now', rain:'drier', zoom:'south',
-      line:'Water rationing in Medellín; power-rationing risk Dec–Apr.',
-      summary:'Colombia gets most of its electricity from hydropower, so falling reservoirs threaten both taps and lights. Medellín began water rationing in September, while Bogotá\'s main supply, the Chingaza system, was still 92% full on Oct 9. The grid operator has warned of a power-rationing risk around Bogotá from December to April, and projects national reservoirs could fall to 36% by April 2027 in a dry scenario. Maintenance at the country\'s largest dam was postponed on Sept 26 to reduce that risk.',
-      figs:[['~65–70%','of Colombia\'s electricity comes from hydropower'],['Dec–Apr','window of highest power-rationing risk']] },
-    { id:'peru-fishery', name:'Peru anchovy fishery', short:'Anchovy fishery', x:253.5, y:366.0, side:'l', tier:'high', status:'now', rain:null, icon:'wave', zoom:'south',
-      line:'Season cut short by warm water; fishmeal prices at record highs.',
-      summary:'Warm coastal water pushed anchovy deeper and filled catches with juveniles, so Peru suspended and then cancelled the rest of its first 2026 season. Peru\'s anchovy is the world\'s largest single-species fishery and supplies about a fifth of global fishmeal, a key feed for fish farms worldwide.',
-      figs:[['1M+ t','of anchovy quota left uncaught'],['$2,500/t','record fishmeal price']] },
-    { id:'south-sa', name:'Southern South America', short:'Chile & Argentina', x:335.9, y:472.8, side:'l', tier:'moderate', status:'outlook', rain:'wetter', zoom:'south',
+      line:'Reservoirs at about '+FACT.colRes.pct+', short of the '+FACT.colRes.target+' target; power-rationing risk Dec–Apr.',
+      summary:'Colombia gets most of its electricity from hydropower, so falling reservoirs threaten both taps and lights. Medellín began water rationing in September, and Chingaza, Bogotá\'s main supply, had fallen to 72.4% by Dec 10. November brought the weakest inflows for the month since 1982, and on '+FACT.colRes.date+' reservoirs stood at '+FACT.colRes.pct+', short of the '+FACT.colRes.target+' target for '+FACT.colRes.by+'. The grid operator XM has warned of a power-rationing risk around Bogotá from December to April and asked for more thermal generation and energy saving; it projects firm energy 8.3% short of demand from December 2026 to November 2027. The government says water, power and gas savings must continue at least until May 2027; no rationing has been ordered.',
+      figs:[[FACT.colRes.pct,'reservoir level on '+FACT.colRes.date+', against an '+FACT.colRes.target+' target for '+FACT.colRes.by],['Dec–Apr','window of highest power-rationing risk']] },
+    { id:'peru-fishery', name:'Peru anchovy fishery', short:'Anchovy fishery', x:253.5, y:366.0, side:'l', tier:'high', status:'now', rain:null, icon:null, zoom:'south',
+      line:'No second season this year; fishing may not resume until about May 2027.',
+      summary:'Warm coastal water pushed anchovy deeper and filled catches with juveniles, so Peru suspended and then cancelled the rest of its first 2026 season, and in October ruled out a second season in the main north-central zone. In November the production minister said the stock could recover around May 2027 and announced support for about 50,000 workers; the central bank projects the fishing sector will shrink 30.7% in 2026. Peru\'s anchovy is the world\'s largest single-species fishery and supplies about a fifth of global fishmeal, a key feed for fish farms worldwide.',
+      figs:[['−30.7%','projected fall in Peru\'s fishing sector in 2026 (BCRP)'],['$2,500/t','record fishmeal price']] },
+    { id:'south-sa', name:'Southern South America', short:'Chile & Argentina', x:335.9, y:472.8, side:'l', tier:'moderate', status:'now', rain:'wetter', zoom:'south',
       countries:['Chile','Argentina','Uruguay'],
-      line:'Wetter than normal favored across Chile, Argentina and Uruguay.',
-      summary:'Above-normal rainfall is favored across southern South America. That can help farming, but it raises local flood risk along rivers. Upstream in southern Brazil, MetSul expects up to 300–500 mm of rain in October around the headwaters of the Uruguay River, which flows on to Argentina and Uruguay.',
-      figs:[] },
+      line:'Uruguay River floods São Borja after up to 300 mm of rain.',
+      summary:'Above-normal rainfall is favored across southern South America through the summer. That can help farming, but it raises flood risk along rivers, and the floods have started: up to 300 mm of rain fell in northwestern Rio Grande do Sul, Brazil, on Dec 13 and 14, and on Dec 17 the Uruguay River reached 10.9 m at São Borja, nearly 2 m over flood level and its 16th flood of 2026 (some of which may predate El Niño\'s onset around mid-year), with Itaqui and Uruguaiana expected to flood next. MetSul links the repeated floods to El Niño. The Uruguay River also forms the border with Argentina and Uruguay downstream.',
+      figs:[['10.9 m','Uruguay River at São Borja, Dec 17 (flood level 9 m)'],['300 mm','two-day rain at Tenente Portela, Dec 13–14']] },
     { id:'pnw', name:'Pacific Northwest', short:'Pacific Northwest', x:96.6, y:130.5, side:'r', tier:'watch', status:'outlook', rain:'drier', zoom:'north',
       states:true,
       line:'Leans drier and milder as storms track farther south.',
-      summary:'Tends to run drier and milder than average, as the winter storm track shifts south toward California. Lower mountain snowpack is a common knock-on effect.',
+      summary:'Tends to run drier and milder than average, as the winter storm track shifts south toward California. Lower mountain snowpack is a common knock-on effect. NOAA\'s winter outlook favors a warmer winter here and drought developing or worsening in eastern Washington and northeastern Oregon.',
       figs:[] },
     { id:'ohio', name:'Ohio Valley', short:'Ohio Valley', x:251.8, y:165.7, side:'r', tier:'watch', status:'outlook', rain:'drier', zoom:'north',
       states:true,
-      line:'Leans drier than average.',
-      summary:'Tends to run drier than average as the jet stream reorganizes and storms favor the southern U.S. instead.',
+      line:'Leans drier historically; NOAA\'s winter outlook shows equal chances.',
+      summary:'Tends to run drier than average as the jet stream reorganizes and storms favor the southern U.S. instead. NOAA\'s winter outlook, though, gives the Ohio Valley equal chances of a wet or dry winter.',
       figs:[] },
     { id:'sw-us', name:'Southwestern U.S.', short:'Southwest U.S.', x:155.3, y:186.9, side:'l', tier:'helps', status:'outlook', rain:'wetter', zoom:'north',
       states:true,
       line:'Best odds of drought relief in years.',
-      summary:'Arizona and New Mexico lean toward above-median rain this winter, the best drought-relief opportunity for the Colorado River basin since 2019–20.',
-      figs:[['50–60%','chance of above-median rain']] },
+      summary:'NOAA\'s outlook gives Arizona and New Mexico higher than usual odds of a wetter than normal winter, the best drought-relief opportunity for the Colorado River basin since 2019–20. NOAA\'s winter outlook favors a wetter than average Southwest and drought improvement or removal there, and The Weather Company\'s January to March outlook (Dec 17) expects a wet California with heavy Sierra snow.',
+      figs:[] },
     { id:'atlantic', name:'Atlantic hurricane basin', short:'Atlantic: quiet', x:385.1, y:236.6, side:'r', tier:'helps', status:'now', rain:null, icon:'storm', zoom:'all', seesaw:true,
-      line:'One hurricane so far: the latest first hurricane of the satellite era.',
-      summary:'El Niño strengthens the winds high over the tropical Atlantic, and that wind shear tears storms apart before they can organize. After eight tropical storms, the season\'s first hurricane, Isaias, formed only on Oct 8, the latest of the satellite era. Quiet is not the same as harmless: Isaias found a pocket of weaker shear over the Gulf and hit the Florida Panhandle as a Category 2 on Oct 9, killing at least four people, and earlier tropical storms brought serious flooding to the Gulf Coast.',
-      figs:[['1','Atlantic hurricane by Oct 10, versus about 7 in an average full season'],['Oct 8','first hurricane: the latest of the satellite era']] },
-    { id:'epac', name:'Eastern Pacific hurricanes', short:'Pacific: very active', x:147.1, y:265.6, side:'l', tier:'moderate', status:'now', rain:null, icon:'storm', zoom:'all', seesaw:true,
-      line:'A hyperactive season, including one of the strongest Pacific hurricanes on record.',
-      summary:'The other side of the see-saw. Warm water and weak wind shear have made the eastern and central Pacific hyperactive. Hurricane Polo jumped from a tropical storm to Category 5 within a day and became the second most intense Pacific hurricane on record. Most storms stayed at sea, but several brought deadly floods, dangerous surf and damage to Mexico, Central America, California beaches and Hawaii.',
-      figs:[['10','hurricanes by Oct 1, 7 of them major'],['4th','highest storm energy (ACE) on record for the basin so far']] }
+      line:'Season over: 10 named storms and a single hurricane.',
+      summary:'El Niño strengthens the winds high over the tropical Atlantic, and that wind shear tears storms apart before they can organize. The season ended on Nov 30 with 10 named storms and one hurricane, Isaias, the first season in a century with just one hurricane. Isaias formed only on Oct 7, the latest first hurricane of the satellite era. Quiet is not the same as harmless: Isaias found a pocket of weaker shear over the Gulf and hit the Florida Panhandle as a Category 2 on Oct 9, killing at least four people, and earlier tropical storms brought serious flooding to the Gulf Coast. Totals are preliminary until postseason analysis.',
+      figs:[['1','Atlantic hurricane all season, versus about 7 in an average year'],['10','named storms, versus about 14 on average']] },
+    { id:'epac', name:'Eastern Pacific hurricanes', short:'Pacific: record', x:147.1, y:265.6, side:'l', tier:'moderate', status:'now', rain:null, icon:'storm', zoom:'all', seesaw:true,
+      line:'A record season for storm energy: 359.5 across the eastern and central Pacific.',
+      summary:'The other side of the see-saw. Warm water and weak wind shear made the eastern and central Pacific hyperactive. The eastern Pacific had 20 named storms, 10 hurricanes and 8 major hurricanes, three of them Category 5 (Genevieve, Lowell and Polo), and 5 more storms formed in the central Pacific near Hawaii, 3 of them major hurricanes. Combined storm energy (ACE) reached 359.5, beating 2018\'s record of 318. Polo became the second most intense eastern Pacific hurricane on record, and Hawaii spent a record 228 hours under tropical storm or hurricane watches and warnings. Most storms stayed at sea, but several brought deadly floods, dangerous surf and damage to Mexico, Central America, California beaches and Hawaii. Totals are preliminary.',
+      figs:[['359.5','combined eastern and central Pacific storm energy (ACE), a record'],['3','Category 5 hurricanes']] }
   ];
 
-  var CPC_UPDATE = ['NOAA CPC: ENSO status and predictions (Oct 5)','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/lanina/enso_evolution-status-fcsts-web.pdf'];
+  var CPC_UPDATE = ['NOAA CPC: ENSO status and predictions (Dec 14)','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/lanina/enso_evolution-status-fcsts-web.pdf'];
   var PAHO = ['PAHO: El Niño raises health risks across the Americas (Sept 18)','https://www.paho.org/en/news/18-9-2026-paho-strengthening-nino-raises-growing-health-risks-across-americas'];
   var NA_GUIDE = ['El Niño Guide: effects on North America, 2026','https://elninoguide.com/articles/el-nino-effects-north-america-2026'];
+  var NOAA_WINTER = ['The Watchers: NOAA\'s 2026–27 U.S. winter outlook (Oct 16)','https://watchers.news/2026/10/16/very-strong-el-nino-favors-wetter-south-and-warmer-north-in-noaas-2026-27-winter-outlook-u-s/'];
+  var TWC = ['The Weather Company: January to March 2027 outlook (Dec 17)','https://weather.com/2026/12/17/forecast/national/january-february-march-2027-outlook-el-nino'];
+  var HOTSPOTS = ['El Diario de Hoy: FAO–WFP hunger hotspots include the Dry Corridor (Dec 9, Spanish)','https://www.eldiariodehoy.com/noticias/nacionales/el-fenomeno-de-el-nino-empuja-al-corredor-seco-de-america-central-a-la-lista-mundial-de-focos-de-hambre/103108/2026/'];
   var SOURCES = {
-    'peru':[['ENFEN: official communiqués (latest Sept 28)','https://enfen.imarpe.gob.pe/comunicados/'],['La República: early rains break records (Sept 29, Spanish)','https://larepublica.pe/sociedad/2026/09/29/el-nino-extraordinario-adelanta-las-lluvias-enfen-advierte-episodios-intensos-desde-octubre-y-mayor-frecuencia-en-verano-2159108'],['AP: Peru declares emergency after coastal El Niño floods (Feb 25)','https://www.lmtonline.com/news/world/article/peru-declares-a-state-of-emergency-for-hundreds-21941044.php'],['Africanews: 68 deaths linked to floods since December','https://www.africanews.com/2026/02/26/peru-under-state-of-emergency-after-el-nino-floods-hit-arequipa/']],
-    'dry-corridor':[['FEWS NET: 2026–27 El Niño food security impacts (Oct 6)','https://fews.net/global/special-report/october-2026'],['UN OCHA: Latin America & Caribbean situation update (Sept 4)','https://www.unocha.org/publications/report/el-salvador/latin-america-caribbean-weekly-situation-update-4-september-2026'],['Rio Times: SESAN and UNAH food-insecurity estimates','https://www.riotimesonline.com/el-nino-food-crisis-honduras-guatemala-2026/'],PAHO],
-    'north-sa':[['Gazeta da Amazônia: Drought puts 22 municipalities in emergency (Oct 2, Portuguese)','https://gazetadaamazonia.com.br/02/10/2026/seca-no-amazonas-emergencia/'],['Bloomberg: Strong El Niño raises Amazon drought risk (Sept 9)','https://www.bloomberg.com/news/articles/2026-09-09/brazil-s-amazon-faces-return-of-drought-as-new-el-nino-builds'],['Gazeta da Amazônia: El Niño speeds river decline (Sept 29, Portuguese)','https://gazetadaamazonia.com.br/29/09/2026/el-nino-amazonia-rios-energia'],['Cenarium: Brazilian agencies warn of drought worse than 2015','https://revistacenarium.com.br/en/el-nino-2026-may-trigger-a-drought-worse-than-the-2015-drought-in-the-amazon/']],
-    'nw-sa':[['Teleamazonas: ERFEN heavy-rain alert for the coast, Oct 10–15 (Oct 7, Spanish)','https://www.teleamazonas.com/actualidad/noticias/ecuador/alerta-nino-10-15-octubre-preve-intensas-lluvias-costas-ecuador-129875/'],PAHO],
-    'gulf':[NA_GUIDE,CPC_UPDATE],
-    'caribbean':[['Drought.gov: Puerto Rico and U.S. Virgin Islands drought update (Oct 8)','https://www.drought.gov/drought-status-updates/drought-update-puerto-rico-and-us-virgin-islands-2026-10-08'],['Climate Centre: No relief in sight for drought-hit farmers (Aug 31)','https://www.climatecentre.org/17702/no-relief-in-sight-for-caribbeans-drought-hit-farmers/'],['World Weather Attribution: Puerto Rico and Jamaica drought study','https://www.worldweatherattribution.org/climate-change-is-reducing-early-wet-season-rainfall-in-puerto-rico-and-jamaica/'],['CIMH: Caribbean drought, May to July 2026','https://rcc.cimh.edu.bb/looking-back-may-to-july-2026/']],
-    'panama':[['Hellenic Shipping News: Canal raises draft to 49 ft and adds a slot (Sept 29)','https://www.hellenicshippingnews.com/panama-canal-announces-increase-in-draft-and-daily-transit/'],['Tradlinx: What changes for October and November cargo (Sept 30)','https://blogs.tradlinx.com/panama-canal-eases-restrictions-what-changes-for-october-and-november-cargo/'],['Container News: Canal postpones the 47.5 ft cut (Sept 7)','https://container-news.com/panama-canal-postpones-neopanamax-draft-reduction/'],['gCaptain: Canal tightens draft limits again (Aug 6)','https://gcaptain.com/panama-canal-to-tighten-draft-limits-again-as-water-levels-continue-to-fall/'],['Supply Chain Dive: Canal trims daily slots, shifts draft dates (Aug 21)','https://www.supplychaindive.com/news/panama-canal-to-trim-daily-shipping-slots-due-to-el-nino/828505/'],['DTN: El Niño raises dryness concern for the canal (Jul 1)','https://www.dtnpf.com/agriculture/web/ag/news/article/2026/07/01/el-nino-development-raises-dryness']],
-    'colombia-grid':[['Alerta Bogotá: Bogotá reservoir levels (Oct 10, Spanish)','https://bogota.alerta.com.co/servicios/nivel-de-embalses-de-bogota-hoy-10-de-octubre-de-2026-252650'],['Portafolio: XM projects reservoirs could fall to 36.3% (Sept 11, Spanish)','https://www.portafolio.co/energia/el-nino-presiona-la-energia-reservas-hidricas-podrian-caer-al-36-3-y-gobierno-activa-plan-de-ahorro-desde-octubre-502286'],['Rio Times: Dam repairs delayed to avert blackouts (Sept 27)','https://www.riotimesonline.com/colombia-el-guavio-chivor-maintenance-el-nino-blackouts-2026'],['Rio Times: Medellín starts water rationing (Sept 1)','https://www.riotimesonline.com/medellin-water-rationing-el-nino-reservoirs-2026/'],['Colombia One: Government moves to prevent power rationing (Sept 7)','https://colombiaone.com/2026/09/07/de-la-espriella-el-nino-power-rationing/']],
-    'peru-fishery':[['SeafoodSource: Peru ends North-Central anchovy season','https://www.seafoodsource.com/news/peru-ends-north-central-anchovy-season-after-lengthy-pause'],['The Conversation: A super El Niño could devastate fishing','https://theconversation.com/a-super-el-nino-has-the-power-to-devastate-fishing-and-leave-seals-and-sea-lions-starving-285108'],['Grist: El Niño is already scrambling Pacific fisheries','https://grist.org/economics/el-nino-scrambling-fisheries-throughout-the-pacific/']],
-    'atlantic':[['Fox Weather: Isaias\'s path across Florida and the Gulf Coast (Oct 10)','https://www.foxweather.com/weather-news/deadly-isaias-start-finish-trail-destruction-gulf-coast'],['EarthSky: Isaias is the first hurricane of the Atlantic season (Oct 9)','https://earthsky.org/earth/tropical-storm-hurricane-isaias-oct-2026/'],['ABC News: Atlantic peaks with no hurricanes (Sept 10)','https://abcnews.com/US/atlantic-hurricane-season-peaks-hurricanes-el-nino-suppresses/story?id=136341807'],['USA Today via Yahoo: Two oceans historically out of whack (Sept 27)','https://www.yahoo.com/news/weather-news/articles/hurricane-season-broken-two-oceans-090514928.html'],['KPRC: Is El Niño delivering on its hurricane forecast? (Sept 28)','https://www.click2houston.com/weather/2026/09/28/is-el-nino-delivering-on-its-hurricane-forecast/']],
-    'epac':[['6abc: El Niño behind a record-low Atlantic and busy Pacific season (Oct 1)','https://6abc.com/post/how-el-nino-is-contributing-record-low-2026-atlantic-hurricane-season-average-pacific/19896794/'],['Boston Globe: Atlantic quiet while Pacific roars (Sept 22)','https://www.bostonglobe.com/2026/09/22/metro/record-quiet-2026-atlantic-hurricane-season/'],['USA Today via Yahoo: Two oceans historically out of whack (Sept 27)','https://www.yahoo.com/news/weather-news/articles/hurricane-season-broken-two-oceans-090514928.html'],['PBS NewsHour: Where have all the Atlantic hurricanes gone? (Sept 12)','https://www.pbs.org/newshour/science/where-have-all-the-atlantic-hurricanes-gone-el-nino-might-bring-record-slow-storm-season']],
-    'haiti':[['FAO: More than half of Haitians face acute food insecurity (IPC update)','https://www.fao.org/north-america/news/details/more-than-half-of-haitians-still-facing-acute-food-insecurity--government-and-partners-urge-intensified-efforts-to-safeguard-progress/en'],['WFP: Protect fragile gains in Haiti (Apr 2026)','https://www.wfp.org/news/wfp-urges-support-protect-gains-fight-against-entrenched-food-insecurity-haiti'],['INFORM: Latin America and Caribbean risk index report','https://drmkc.jrc.ec.europa.eu/inform-index/Portals/0/InfoRM/2020/Subnational/LAC/LAC_INFORM_2020_v007_MainResults_Eng.pdf']],
-    'south-sa':[['Elonce: MetSul forecasts up to 500 mm in October at the Uruguay River headwaters (Oct 3, Spanish)','https://www.elonce.com/sociedad/octubre-tendria-lluvias-extremas-de-hasta-500-mm-en-las-nacientes-del-rio-uruguay.htm'],['CARE: How El Niño affects communities','https://www.care.org/our-work/climate/el-nino/']],
-    'pnw':[NA_GUIDE],
-    'ohio':[NA_GUIDE],
-    'sw-us':[NA_GUIDE,['Drought.gov: Can El Niño end drought in the Southern Plains?','https://www.drought.gov/news/el-nino-horizon-can-warm-phase-end-six-years-drought-southern-plains-us-2026-03-11']]
+    'peru':[['El Comercio: Piura rains leave 5 dead and 20,000+ affected (Dec 17, Spanish)','https://elcomercio.pe/peru/piura/lluvias-en-piura-dejan-cinco-fallecidos-y-mas-de-20000-afectados-indeci-advierte-que-las-precipitaciones-continuarian-fenomeno-el-nino-ultimas-noticia/'],['Infobae: ENFEN says the extraordinary coastal El Niño could last until March 2027 (Dec 15, Spanish)','https://www.infobae.com/peru/2026/12/15/magnitud-extraordinaria-sin-precedentes-de-el-nino-costero-podria-extenderse-hasta-marzo-del-2027/'],['Infobae: Piura\'s second-heaviest rain in 50 years (Dec 12, Spanish)','https://www.infobae.com/peru/2026/12/12/piura-soporto-su-segunda-lluvia-mas-intensa-en-50-anos-ministro-vinelli-advierte-por-el-avance-de-las-lluvias/'],['El Peruano: Tumbes has had 90% of the 2017 rain (Dec 11, Spanish)','https://elperuano.pe/noticia/310845-vinelli-en-tumbes-ya-ha-llovido-el-90-de-lo-que-llovio-durante-todo-el-nino-de-2017'],['El Búho: Red alert for Tumbes, Piura and Lambayeque (Dec 7, Spanish)','https://elbuho.pe/2026/12/el-nino-alerta-roja-para-tumbes-piura-y-lambayeque-por-lluvias-de-intensidad-extrema-y-naranja-para-la-libertad/'],['Primicias: Peru declares a 60-day emergency in 1,380 districts (Nov 3, Spanish)','https://www.primicias.ec/internacional/peru-emergencia-fenomeno-nino-municipios-lluvias-inundaciones-136308/'],['ENFEN: official communiqués','https://enfen.imarpe.gob.pe/comunicados/'],['Infobae: Tumbes rain tops 100 mm, flooding in the north (Nov 2, Spanish)','https://www.infobae.com/peru/2026/11/02/lluvias-en-tumbes-superan-los-100-milimetros-y-dejan-zonas-inundadas-en-el-norte-del-peru-por-el-fenomeno-el-nino/'],['AP: Peru declares emergency after coastal El Niño floods (Feb 25)','https://www.lmtonline.com/news/world/article/peru-declares-a-state-of-emergency-for-hundreds-21941044.php']],
+    'dry-corridor':[HOTSPOTS,['Infobae: Maize reserves for three weeks in the Dry Corridor (Oct 14, Spanish)','https://www.infobae.com/el-salvador/2026/10/14/reservas-de-maiz-para-tres-semanas-y-cosechas-arrasadas-la-crisis-silenciosa-que-devora-al-corredor-seco-centroamericano/'],['FEWS NET: 2026–27 El Niño food security impacts (Oct 6)','https://fews.net/global/special-report/october-2026'],['UN OCHA: Latin America & Caribbean situation update (Sept 4)','https://www.unocha.org/publications/report/el-salvador/latin-america-caribbean-weekly-situation-update-4-september-2026'],PAHO],
+    'north-sa':[['Fato Amazônico: Drought hits 205,000+ families, 55 municipalities in emergency (Dec 15, Portuguese)','https://fatoamazonico.com.br/estiagem-atinge-mais-de-205-mil-familias-e-deixa-55-dos-62-municipios-do-amazonas-em-emergencia/'],['NC News: 55 municipalities still in drought emergency (Dec 9, Portuguese)','https://ncnews.com.br/2026/12/09/amazonas-recebe-alerta-de-chuva-enquanto-55-municipios-ainda-enfrentam-emergencia-por-estiagem/'],['O Chefão da Notícia: 160,000+ families affected, 49 municipalities in emergency (Nov 9, Portuguese)','https://ochefaodanoticia.com.br/meio-ambiente/mais-de-160-mil-familias-sofrem-os-impactos-da-estiagem-no-amazonas-49-municipios-estao-em-emergencia/'],['CNN Brasil: El Niño panel bulletin on drought and rain extremes in Brazil (Oct 1, Portuguese)','https://www.cnnbrasil.com.br/nacional/brasil/novo-boletim-sobre-o-el-nino-alerta-para-extremos-de-seca-e-chuva-no-brasil/'],['Bloomberg: Strong El Niño raises Amazon drought risk (Sept 9)','https://www.bloomberg.com/news/articles/2026-09-09/brazil-s-amazon-faces-return-of-drought-as-new-el-nino-builds'],['Cenarium: Brazilian agencies warn of drought worse than 2015','https://revistacenarium.com.br/en/el-nino-2026-may-trigger-a-drought-worse-than-the-2015-drought-in-the-amazon/']],
+    'nw-sa':[['Radio Centro: Ecuador counts 63 deaths and 234,000+ affected (Dec 14, Spanish)','https://radiocentro.com.ec/ecuador-cuenta-63-fallecidos-y-234-mil-afectados-el-nino/'],['Radio Pichincha: Rain deaths rise to 63 (Dec 14, Spanish)','https://www.radiopichincha.com/el-nino-ecuador-63-fallecidos-lluvias/'],['Extra: Deaths rise to 60; worst-hit provinces (Dec 12, Spanish)','https://www.extra.ec/noticia/ecuador/sube-60-victimas-nino-ecuador-cifra-afectados-tambien-aumenta-170665.html'],['Primicias: ERFEN says El Niño could become very strong or extraordinary (Nov 6, Spanish)','https://www.primicias.ec/sociedad/fenomeno-elnino-ecuador-informe-erfen-intensidad-efectos-pronosticos-lluvias-136596/'],['Prensa Latina: Rain leaves 12 dead and 57,000+ affected (Nov 9, Spanish)','https://www.prensa-latina.cu/2026/11/09/lluvias-dejan-12-muertos-y-mas-de-57-mil-afectados-en-ecuador/'],PAHO],
+    'gulf':[TWC,NOAA_WINTER,NA_GUIDE,CPC_UPDATE],
+    'caribbean':[['Jamaica Observer: CariCOF warns drought could intensify (Nov 2)','https://www.jamaicaobserver.com/2026/11/02/caribbean-warned-possible-intensification-existing-drought-situation/'],['Drought.gov: Puerto Rico and U.S. Virgin Islands drought update (Oct 8)','https://www.drought.gov/drought-status-updates/drought-update-puerto-rico-and-us-virgin-islands-2026-10-08'],['Climate Centre: No relief in sight for drought-hit farmers (Aug 31)','https://www.climatecentre.org/17702/no-relief-in-sight-for-caribbeans-drought-hit-farmers/'],['CIMH: Caribbean drought, May to July 2026','https://rcc.cimh.edu.bb/looking-back-may-to-july-2026/']],
+    'panama':[['gCaptain: Canal cuts draft limit after record-low November rainfall (Dec 3)','https://gcaptain.com/panama-canal-cuts-draft-limit-after-record-low-november-rainfall/'],['ICIS: Canal to lower draft limits on Dec 27 (Dec 3)','https://www.icis.com/explore/resources/news/2026/12/03/11244524/panama-canal-to-lower-draft-limits-on-27-december-after-dryest-november-on-record/'],['IndexBox: October rain lifts Gatun Lake toward normal (Nov 3)','https://www.indexbox.io/blog/october-rainfall-lifts-panama-canal-lake-levels-toward-normal/'],['Hellenic Shipping News: Canal raises draft to 49 ft and adds a slot (Sept 29)','https://www.hellenicshippingnews.com/panama-canal-announces-increase-in-draft-and-daily-transit/'],['DTN: El Niño raises dryness concern for the canal (Jul 1)','https://www.dtnpf.com/agriculture/web/ag/news/article/2026/07/01/el-nino-development-raises-dryness']],
+    'colombia-grid':[['Portafolio: Savings must last until May 2027; reservoirs at 74.69% (Dec 10, Spanish)','https://www.portafolio.co/energia/colombia-debera-mantener-ahorro-de-agua-energia-y-gas-hasta-mayo-de-2027-ante-la-intensidad-historica-de-el-nino-508071'],['Publimetro: Chingaza falls to 72.38% (Dec 11, Spanish)','https://www.publimetro.co/noticias/2026/12/11/embalses-de-cundinamarca-siguen-a-la-baja-chingaza-y-tomine-los-mas-afectados/'],['La FM: XM warns of supply risk; weakest November inflows since 1982 (Dec 2, Spanish)','https://www.lafm.com.co/economia/embalses-energia-colombia-alerta-xm-fenomeno-el-nino-418971'],['El Heraldo: XM projects a firm-energy shortfall for 2027 (Nov 9, Spanish)','https://www.elheraldo.co/atlantico/2026/11/09/colombia-comenzaria-el-2027-con-deficit-de-energia-firme-en-medio-de-los-efectos-de-el-nino/'],['Rio Times: Dam repairs delayed to avert blackouts (Sept 27)','https://www.riotimesonline.com/colombia-el-guavio-chivor-maintenance-el-nino-blackouts-2026'],['Rio Times: Medellín starts water rationing (Sept 1)','https://www.riotimesonline.com/medellin-water-rationing-el-nino-reservoirs-2026/']],
+    'peru-fishery':[['Infobae: Anchovy fishing may resume around May 2027 (Nov 19, Spanish)','https://www.infobae.com/peru/2026/11/19/la-pesca-de-anchoveta-podria-retomarse-recien-hacia-mayo-de-2027-produce-alista-paquete-de-bonos-para-50-mil-pescadores/'],['Forbes Perú: No second anchovy season in the north-central zone (Oct 16, Spanish)','https://forbes.pe/economia-y-finanzas/2026-10-16/produce-descarta-segunda-temporada-de-pesca-de-anchoveta-en-la-zona-norte-centro'],['SeafoodSource: Peru ends North-Central anchovy season','https://www.seafoodsource.com/news/peru-ends-north-central-anchovy-season-after-lengthy-pause'],['The Conversation: A super El Niño could devastate fishing','https://theconversation.com/a-super-el-nino-has-the-power-to-devastate-fishing-and-leave-seals-and-sea-lions-starving-285108']],
+    'atlantic':[['AMS: Super El Niño dominated the hurricane season (Dec 8)','https://headlines.ametsoc.org/2026/12/08/super-el-nino-dominated-hurricane-season/'],['WeatherNation: A quiet Atlantic and a record-breaking Pacific (Dec 7)','https://www.weathernationtv.com/news/hurricane-season-wrap-up-a-quiet-atlantic-and-a-record-breaking-pacific'],['Fox Weather: Bryan Norcross says no further development is likely (Nov 8)','https://foxweather.com/weather-news/bryan-norcross-hurricane-analysis-november-8-2026'],['Fox Weather: Isaias\'s path across Florida and the Gulf Coast (Oct 10)','https://www.foxweather.com/weather-news/deadly-isaias-start-finish-trail-destruction-gulf-coast']],
+    'epac':[['AMS: Super El Niño dominated the hurricane season (Dec 8)','https://headlines.ametsoc.org/2026/12/08/super-el-nino-dominated-hurricane-season/'],['WeatherNation: A quiet Atlantic and a record-breaking Pacific (Dec 7)','https://www.weathernationtv.com/news/hurricane-season-wrap-up-a-quiet-atlantic-and-a-record-breaking-pacific'],['Swellnet: Eastern Pacific breaks storm-energy record (Oct 14)','https://www.swellnet.com/news/swellnet-dispatch/2026/10/14/eastern-pacific-breaks-hurricane-record'],['CBS News: Hurricane Trudy brings heavy rain to Mexico\'s Pacific coast (Oct 18)','https://www.cbsnews.com/news/hurricane-trudy-mexico-pacific-coast-life-threatening-flooding-mudslides/']],
+    'haiti':[['CARE: IPC finds 6.35 million Haitians projected in acute food insecurity (Nov 3)','https://news.fundsforngos.org/2026/11/03/care-ipc-analysis-haiti-6-35-million-acute-food-insecurity/'],HOTSPOTS,['UN News: Haiti\'s farmers rebuild amid violence, hunger and El Niño (Nov 2026)','https://news.un.org/en/story/2026/11/1168834'],['INFORM: Latin America and Caribbean risk index report','https://drmkc.jrc.ec.europa.eu/inform-index/Portals/0/InfoRM/2020/Subnational/LAC/LAC_INFORM_2020_v007_MainResults_Eng.pdf']],
+    'altiplano':[['Correo del Sur: Climate events hit 215 municipalities in Bolivia (Dec 3, Spanish)','https://correodelsur.com/sociedad/20261203/fenomenos-climaticos-afectan-a-215-municipios-y-se-preven-danos-mayores-por-el-super-nino.html'],['Infobae: ENFEN outlook, drier around Lake Titicaca (Dec 15, Spanish)','https://www.infobae.com/peru/2026/12/15/magnitud-extraordinaria-sin-precedentes-de-el-nino-costero-podria-extenderse-hasta-marzo-del-2027/'],['Infobae: SENAMHI on which regions get more rain and which face drought (Oct 20, Spanish)','https://www.infobae.com/peru/2026/10/20/senamhi-revela-que-regiones-tendran-mas-lluvias-y-cuales-enfrentaran-sequia-por-el-mega-nino/'],['Ecoticias: Lake Titicaca down 59 cm at Huatajata (Oct 25, Spanish)','https://www.ecoticias.com/eco-america/lago-titicaca-baja-59-centimetros-huatajata']],
+    'south-sa':[['MetSul: Flooding worsens on Rio Grande do Sul\'s western border (Dec 17, Portuguese)','https://metsul.com/2026-12-17-enchente-rio-uruguai/'],['MetSul: Rivers rise after 300 mm of rain (Dec 15, Portuguese)','https://metsul.com/2026-12-15-enchente-chuva-rios/'],['MetSul: November outlook with El Niño near its peak (Oct 30, Portuguese)','https://metsul.com/como-sera-o-clima-em-novembro-com-o-el-nino-perto-do-pico-2/'],['CARE: How El Niño affects communities','https://www.care.org/our-work/climate/el-nino/']],
+    'pnw':[NOAA_WINTER,NA_GUIDE],
+    'ohio':[NOAA_WINTER,NA_GUIDE],
+    'sw-us':[TWC,NOAA_WINTER,NA_GUIDE,['Drought.gov: Can El Niño end drought in the Southern Plains?','https://www.drought.gov/news/el-nino-horizon-can-warm-phase-end-six-years-drought-southern-plains-us-2026-03-11']]
   };
   var PAST = {
     'peru':{ event:'1997–98 and 1982–83 El Niños', stats:[['~4.5%','of GDP lost to extreme weather in 1997–98'],['~7%','of GDP lost in 1982–83']],
-      note:'Peru\'s government put 1997–98 infrastructure damage at about US$3.5 billion.',
+      note:'Peru\'s government put 1997–98 infrastructure damage at about US$3.5 billion (in 1998 dollars).',
       src:[['Climate.gov: extreme El Niño in the eastern Pacific (citing CAF, 2000)','https://www.climate.gov/news-features/blogs/enso/one-forecaster%E2%80%99s-view-extreme-el-ni%C3%B1o-eastern-pacific'],['FocusEconomics: Peru and El Niño','https://www.focus-economics.com/blog/peru-el-nino-still-on-economic-radar/']] },
-    'nw-sa':{ event:'1997–98 El Niño', stats:[['286+','deaths in Ecuador'],['4.8%','of GDP: farm damage alone, up to US$966M']],
+    'nw-sa':{ event:'1997–98 El Niño', stats:[['286+','deaths in Ecuador'],['4.8%','of GDP: farm damage alone, up to US$966M (1998 dollars)']],
       note:'Estimates of Ecuador\'s total losses vary widely by method; the farm figure is ECLAC\'s.',
       src:[['IDB: Economic and social effects of El Niño in Ecuador, 1997–98','https://webimages.iadb.org/publications/english/document/Economic-and-Social-Effects-of-El-Ni%C3%B1o-in-Ecuador-1997-1998.pdf']] },
     'panama':{ event:'2023–24 El Niño drought', stats:[['−20%','ship transits in fiscal 2024'],['$500–700M','toll revenue the canal expected to lose']],
@@ -947,9 +973,9 @@
       '<ul class="dsrc">'+p.src.map(function(x){ return '<li><a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a></li>'; }).join('')+'</ul></div>';
   }
   var SEESAW = [
-    { label:'Hurricanes', atl:1, pac:10, atlT:'1', pacT:'10', note:'Atlantic as of Oct 10; Pacific as of Oct 1' },
-    { label:'Major hurricanes', atl:1, pac:7, atlT:'1', pacT:'7', note:'Category 3 or stronger' },
-    { label:'Named storms', atl:9, pac:20, atlT:'9', pacT:'20', note:'Atlantic as of Oct 10; Pacific as of Oct 1' }
+    { label:'Hurricanes', atl:1, pac:10, atlT:'1', pacT:'10', note:'Final, preliminary (averages: 7 and 8)' },
+    { label:'Major hurricanes', atl:1, pac:8, atlT:'1', pacT:'8', note:'Category 3 or stronger' },
+    { label:'Named storms', atl:10, pac:20, atlT:'10', pacT:'20', note:'Averages: 14 and 15' }
   ];
   function seesawHtml(){
     var rows = SEESAW.map(function(r){
@@ -975,17 +1001,17 @@
       text:'Trade winds weaken and the Pacific starts to warm. Early dryness often shows up in Central America and the Caribbean.',
       y2026:'The official index crossed the El Niño threshold in May to July (+0.97°C). Most Dry Corridor farmers surveyed lost their spring harvest.',
       regions:['dry-corridor','caribbean','peru-fishery'] },
-    { id:'develop', name:'Development', months:'Aug–Nov', step:'now',
+    { id:'develop', name:'Development', months:'Aug–Nov', step:'done',
       text:'Ocean and atmosphere lock together and the event strengthens. Atlantic hurricanes tend to be suppressed. Drought pressure builds in the Amazon dry season and on Central America\'s second harvest, while southern South America often turns wetter.',
-      y2026:'NOAA\'s weekly reading is '+sgn(LIVE.weekly.v,1)+'. '+LIVE.phaseNow,
+      y2026:'The index passed the very strong mark (+2.0°C) in August to October and reached '+sgn(RONI.s26[9])+' in September to November. The Atlantic had a single hurricane, the Pacific a record season, and drought emergencies spread across the Amazon.',
       regions:['dry-corridor','caribbean','haiti','north-sa','atlantic','epac','south-sa','panama','colombia-grid','peru-fishery','peru'] },
-    { id:'peak', name:'Peak', months:'Nov–Feb', step:'next',
+    { id:'peak', name:'Peak', months:'Nov–Feb', step:'now',
       text:'Ocean warmth usually peaks. The winter storm track shifts: a stormier, wetter U.S. South, a drier north. Rains build on the coasts of Ecuador and Peru, and drought continues across the Amazon and northern South America.',
-      y2026:'NOAA\'s median forecast peaks at '+sgn(peakFc().med)+' for '+SEASON_LONG[sCode(peakFc().i)]+', with '+aN(LIVE.record.pct)+' '+LIVE.record.pct+'% chance that '+(LIVE.record.season===sCode(peakFc().i) ? 'season' : SEASON_LONG[LIVE.record.season])+' beats every event since 1950.',
-      regions:['gulf','sw-us','pnw','ohio','south-sa','nw-sa','peru','north-sa','caribbean','haiti','panama','colombia-grid'] },
-    { id:'decay', name:'Decay', months:'Feb–May', step:'later',
+      y2026:'NOAA\'s median forecast peaks at '+sgn(peakFc().med)+' for '+SEASON_LONG[sCode(peakFc().i)]+', with '+aN(LIVE.record.pct)+' '+LIVE.record.pct+'% chance that '+(LIVE.record.season===sCode(peakFc().i) ? 'season' : SEASON_LONG[LIVE.record.season])+' reaches +2.5°C, NOAA\'s mark for a historic event. '+LIVE.phaseNow,
+      regions:['gulf','sw-us','pnw','ohio','south-sa','nw-sa','peru','altiplano','north-sa','caribbean','haiti','panama','colombia-grid'] },
+    { id:'decay', name:'Decay', months:'Feb–May', step:'next',
       text:'The ocean cools, but some serious impacts can land late. Coastal floods in Peru and Ecuador have often peaked between January and April, and failed harvests turn into food shortages months after the rain fails.',
-      y2026:'NOAA expects El Niño to last through March to May 2027, with a 55% chance of neutral conditions by April to June.',
+      y2026:'NOAA expects the event to weaken during spring 2027, with neutral conditions most likely by April to June (58%). Peru\'s ENFEN expects its coastal El Niño to stay extraordinary until March, then weaken to strong in April and May.',
       regions:['peru','nw-sa','dry-corridor'] }
   ];
   var PHASE = {}; PHASES.forEach(function(p){ PHASE[p.id]=p; });
@@ -1030,7 +1056,7 @@
   function vulnHtml(r){
     var cs = vulnCountries(r), v = vulnOf(r), p = priorityOf(r);
     if(v==null) return '<div class="vuln"><div class="past-h"><span>Who is exposed</span>Not rated</div><p class="past-note">INFORM\'s regional index covers Latin America and the Caribbean only, so this area has no comparable vulnerability score here.</p></div>';
-    var rows = cs.slice().sort(function(a,b){ return INFORM[b]-INFORM[a]; }).map(function(c){ var k=vclass(INFORM[c]); return '<li><span>'+c+'</span><b style="color:'+k.color+'">'+INFORM[c].toFixed(1)+'</b><em>'+k.label+'</em></li>'; }).join('');
+    var rows = cs.slice().sort(function(a,b){ return INFORM[b]-INFORM[a]; }).map(function(c){ var k=vclass(INFORM[c]); return '<li><span>'+c+'</span><b><i class="vdot" style="background:'+k.color+'"></i>'+INFORM[c].toFixed(1)+'</b><em>'+k.label+'</em></li>'; }).join('');
     var h = HUNGER[r.id] ? '<p class="vuln-h">'+HUNGER[r.id]+'</p>' : '';
     return '<div class="vuln"><div class="past-h"><span>Who is exposed</span>Hazard × vulnerability = '+HSCORE[r.tier]+' × '+v.toFixed(1)+' = <b style="color:'+pclass(p).color+'">'+p.toFixed(1)+'</b> ('+pclass(p).label.toLowerCase()+')</div>'+h+
       '<ul class="vlist">'+rows+'</ul><p class="past-note">Vulnerability is INFORM\'s 0–10 risk score, which combines exposure, vulnerability and weak coping capacity; the region takes its highest national score. From INFORM\'s latest regional release (2020): scores move slowly, but check current conditions.</p>'+
@@ -1040,9 +1066,34 @@
 
   // ---------- weekly issue ("This week") ----------
   var NEWS = {
-    issue:'Week of Oct 12, 2026', no:2,
+    issue:'Week of Dec 14, 2026', no:7,
     // Archive: newest first. Each week, move the outgoing issue's no, issue and top here.
     past:[
+      { no:6, issue:'Week of Nov 9, 2026', top:[
+        'NOAA\'s three-month index reached about +2.0°C for August to October (1.97°C), a tenth of a degree behind 1997 at the same point, while the latest weekly reading eased to +2.3°C. NOAA\'s new odds of a record come Thursday, Nov 12.',
+        'The coastal rains are getting deadlier: Ecuador now counts 12 deaths and 57,625 people affected, its ERFEN committee says the event could become "very strong or extraordinary", and Peru declared a 60-day emergency in 1,380 districts.',
+        'The dry side keeps spreading: 49 of Amazonas state\'s 62 municipalities are in drought emergency, and Colombia\'s grid operator projects firm energy 8.3% short of demand for the year from December.'
+      ], note:'Update: NOAA later revised August to October to +2.01°C. Issues for the weeks of Nov 16 to Dec 7 were not published on this dashboard; their main developments are covered in issue 7.' },
+      { no:5, issue:'Week of Nov 2, 2026', top:[
+        'The coastal flood season has started early: Tumbes in northern Peru recorded more than 100 mm of rain in the Nov 1–2 storm, and Ecuador now counts 9 deaths and 36,000+ people affected by rain since late August.',
+        'Peru\'s ENFEN now expects its "extraordinary" coastal El Niño to last until February, a month longer than it forecast two weeks earlier, before easing toward June 2027.',
+        'The dry side keeps spreading: 47 of Amazonas state\'s 62 municipalities are in drought emergency, and the Caribbean\'s climate forum warns drought could expand through January. NOAA\'s next odds of a record come Nov 12.'
+      ] },
+      { no:4, issue:'Week of Oct 26, 2026', top:[
+        'The ocean is still warming: NOAA\'s weekly reading rose again to +2.5°C, and NOAA says the event continues to strengthen. Its next monthly update, with new odds of a record, comes Nov 12.',
+        'Floods are spreading along the coast: Piura in northern Peru saw its first El Niño flooding on Oct 20, and Ecuador reported 11 rivers and streams overflowing on Oct 22.',
+        'The drought keeps growing: 46 of Amazonas state\'s 62 municipalities are now in emergency, and Colombia\'s reservoirs sit at about 76%, short of the 80% they need by Nov 30.'
+      ] },
+      { no:3, issue:'Week of Oct 19, 2026', top:[
+        'The ocean is still warming: NOAA\'s weekly reading rose to +2.4°C, and its outlook still gives an 83% chance that October to December beats every El Niño since 1950. New odds come Nov 12.',
+        'The rains have reached the coast: parts of Guayaquil flooded on Oct 19 and Ecuador warns of heavy rain through Oct 22, while Peru\'s ENFEN expects "extraordinary" coastal warming to last until January.',
+        'The dry side is deepening too: drought emergencies now cover 40 of Amazonas state\'s 62 municipalities, and Colombia\'s grid operator warns its reservoirs could fall below 30%.'
+      ] },
+      { no:2, issue:'Week of Oct 12, 2026', top:[
+        'NOAA now gives an 83% chance that October to December beats every El Niño since 1950, up from 75% a month ago, and its median forecast for that season rose to +2.74°C.',
+        'The coast of Ecuador and Peru is where it lands first: Ecuador put five coastal provinces on heavy-rain and flood alert for Oct 10 to 15, and Peru\'s ENFEN updates its "extraordinary" coastal forecast on Oct 15.',
+        'El Niño\'s wind shield bent but held: the Atlantic\'s first hurricane, Isaias, formed only on Oct 8 and hit the Florida Panhandle, while the eastern Pacific has had 10.'
+      ], note:'Update: ENFEN\'s communiqué came on Oct 16, not Oct 15.' },
       { no:1, issue:'Week of Sept 28, 2026', top:[
         'The Pacific keeps warming: NOAA\'s weekly reading rose to +2.2°C, and the forecast still points to a record peak around October to December.',
         'Peru\'s coast is the hot spot: its official El Niño commission now puts the odds of an "extraordinary" coastal El Niño at 88% for October, and early rains are already breaking records.',
@@ -1050,21 +1101,23 @@
       ], note:'Correction: the Panama Canal\'s Oct 1 draft cut had been postponed on Sept 4, and the canal eased its limits on Sept 28.' }
     ],
     top:[
-      'NOAA now gives an 83% chance that October to December beats every El Niño since 1950, up from 75% a month ago, and its median forecast for that season rose to +2.74°C.',
-      'The coast of Ecuador and Peru is where it lands first: Ecuador put five coastal provinces on heavy-rain and flood alert for Oct 10 to 15, and Peru\'s ENFEN updates its "extraordinary" coastal forecast on Oct 15.',
-      'El Niño\'s wind shield bent but held: the Atlantic\'s first hurricane, Isaias, formed only on Oct 8 and hit the Florida Panhandle, while the eastern Pacific has had 10.'
+      'El Niño is at or near its peak: NOAA\'s index reached +2.15°C for September to November, but NOAA now puts the chance of a record at about 25%, down from 83% in October, with a median peak of +2.31°C for November to January.',
+      'The coastal floods have turned deadly: Ecuador counts 63 deaths and 234,838 people affected or left homeless, Piura in Peru has 5 deaths, and Peru\'s ENFEN now expects its extraordinary coastal El Niño to last until March.',
+      'The dry side is hitting infrastructure: 55 of Amazonas state\'s 62 municipalities are in drought emergency, Colombia\'s reservoirs are stuck near 75%, and the Panama Canal cuts its draft limit on Dec 27.'
     ],
     items:[
-      { st:'up', region:null, date:'Oct 8', title:'NOAA raises the odds of a record El Niño to 83%', spark:{ v:[75,83], l:['Sept','Oct'], f:function(x){ return x+'%'; } }, why:'That is the chance October to December averages +2.5°C or more on NOAA\'s official index, beyond any event since 1950. The median forecast for that season rose from +2.67°C to +2.74°C.', src:['NOAA CPC discussion','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'], primary:true },
-      { st:'up', region:null, date:'Oct 5', title:'Weekly reading edges up to +2.3°C; the three-month index reaches +1.69°C', spark:{ v:[1.8,1.8,1.8,1.8,2.0,2.1,2.2,2.3], l:['Aug','Sept 30'], f:function(x){ return '+'+x.toFixed(1)+'°C'; } }, why:'July to September puts the event in the "strong" range on the index used to rank events. Off Ecuador and Peru, the coastal Niño 1+2 region reads +4.5°C.', src:['NOAA CPC weekly update','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/lanina/enso_evolution-status-fcsts-web.pdf'], primary:true },
-      { st:'new', region:'nw-sa', date:'Oct 7', title:'Ecuador issues a heavy-rain and flood alert for its coast, Oct 10–15', why:'Its El Niño committee (ERFEN) warns of a high chance of rivers overflowing in Esmeraldas, Manabí, Santo Domingo, Los Ríos and Guayas, with sea temperatures off the coast up to +4.7°C above normal.', src:['Teleamazonas (Spanish)','https://www.teleamazonas.com/actualidad/noticias/ecuador/alerta-nino-10-15-octubre-preve-intensas-lluvias-costas-ecuador-129875/'], primary:false },
-      { st:'next', region:'peru', date:'Oct 15', title:'Peru\'s ENFEN updates its "extraordinary" coastal forecast', spark:{ v:[82,88], l:['Sept 14','Sept 28'], f:function(x){ return x+'%'; } }, why:'Its Sept 28 communiqué put the odds of an extraordinary coastal El Niño at 88% for October and 85% for November, with above-normal rain forecast on the north and central coast through December.', src:['Agenda País (Spanish)','https://agendapais.com/actualidad/enfen-alerta-el-nino-extraordinario-hasta-2027/'], primary:false },
-      { st:'new', region:'atlantic', date:'Oct 9', title:'Isaias becomes the Atlantic\'s first hurricane, the latest of the satellite era, and hits Florida', why:'It formed in a pocket of weaker wind shear over the Gulf and came ashore near Destin as a Category 2, killing at least four people. El Niño suppresses Atlantic hurricanes; it doesn\'t eliminate them.', src:['Fox Weather','https://www.foxweather.com/weather-news/deadly-isaias-start-finish-trail-destruction-gulf-coast'], primary:false },
-      { st:'new', region:'dry-corridor', date:'Oct 6', title:'FEWS NET names El Niño the main driver of hunger in Central America', why:'Drier, erratic rains have cut harvests in the Dry Corridor. Needs will peak in the March to August 2027 lean season, so food aid has to be lined up now.', src:['FEWS NET special report','https://fews.net/global/special-report/october-2026'], primary:true },
-      { st:'up', region:'north-sa', date:'Oct 1', title:'Drought puts 22 of Amazonas state\'s 62 municipalities in emergency', why:'Another 18 are on alert, per the state\'s civil defense bulletin. Falling rivers cut riverside towns off from food, fuel and water.', src:['Gazeta da Amazônia (Portuguese)','https://gazetadaamazonia.com.br/02/10/2026/seca-no-amazonas-emergencia/'], primary:false },
-      { st:'up', region:'caribbean', date:'Oct 8', title:'Exceptional drought in St. Thomas; rationing continues in Puerto Rico', why:'NOAA expects drought to persist through early winter in the U.S. Virgin Islands and eastern and southern Puerto Rico, in line with a strong El Niño.', src:['Drought.gov','https://www.drought.gov/drought-status-updates/drought-update-puerto-rico-and-us-virgin-islands-2026-10-08'], primary:true },
-      { st:'down', region:'panama', date:'Sept 28', title:'Panama Canal eases limits: 49 ft draft now, a 33rd daily slot from Oct 15', why:'Near-average rain let Gatun Lake recover. Correction: the 47.5 ft cut listed for Oct 1 in last week\'s issue had been postponed on Sept 4. The test comes in the January to April dry season.', src:['Hellenic Shipping News','https://www.hellenicshippingnews.com/panama-canal-announces-increase-in-draft-and-daily-transit/'], primary:false },
-      { st:'next', region:'south-sa', date:'Oct 3', title:'Southern Brazil braces for up to 500 mm of rain in October', why:'MetSul expects two to three times normal October rain in parts of Rio Grande do Sul, Santa Catarina and Paraná, around the headwaters of the Uruguay River that flows on to Argentina and Uruguay.', src:['Elonce / MetSul (Spanish)','https://www.elonce.com/sociedad/octubre-tendria-lluvias-extremas-de-hasta-500-mm-en-las-nacientes-del-rio-uruguay.htm'], primary:false }
+      { st:'down', region:null, date:'Dec 10', title:'NOAA cuts the odds of a record to about 1 in 4', why:'NOAA\'s December outlook gives about a 25% chance that November to January reaches +2.5°C, down from about 60% in November and 83% for October to December in October. Its median peak is +2.31°C for November to January, still very strong; a strong to very strong event remains more than 81% likely through January to March, weakening in spring.', src:['NOAA CPC discussion','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'], primary:true },
+      { st:'up', region:null, date:'Dec 14', title:'Index reaches +2.15°C for September to November', spark:{ v:[1.36,1.69,2.01,2.15], l:['Jun–Aug','Sep–Nov'], f:function(x){ return '+'+x.toFixed(2); } }, why:'NOAA\'s weekly update puts the latest three-month RONI at 2.2°C (2.15°C), with August to October revised up to 2.01°C. The weekly Niño 3.4 reading is +2.5°C and the coastal Niño 1+2 reading +5.8°C. The older ONI index reached +2.73°C, the highest since records began in 1950.', src:['NOAA CPC weekly update','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/lanina/enso_evolution-status-fcsts-web.pdf'], primary:true },
+      { st:'up', region:'nw-sa', date:'Dec 13', title:'Ecuador: 63 deaths and 234,838 affected or homeless', why:'The national risk agency\'s report 143 counts 111,404 people affected and 123,434 left homeless or displaced since Aug 29, with 63,616 homes damaged, 281 destroyed and 17 bridges collapsed. Guayas (13 deaths) and Manabí (11) are worst hit. This dashboard now rates coastal Ecuador as critical, up from high.', src:['Radio Centro (Spanish)','https://radiocentro.com.ec/ecuador-cuenta-63-fallecidos-y-234-mil-afectados-el-nino/'], primary:false },
+      { st:'up', region:'peru', date:'Dec 14', title:'ENFEN: extraordinary coastal El Niño could last until March', why:'Peru\'s El Niño commission extended its forecast by a month, expects summer rain far above normal with possible records on the north coast, and sees the event weakening to strong in April and May. Its next communiqué is due Dec 30.', src:['Infobae (Spanish)','https://www.infobae.com/peru/2026/12/15/magnitud-extraordinaria-sin-precedentes-de-el-nino-costero-podria-extenderse-hasta-marzo-del-2027/'], primary:false },
+      { st:'up', region:'peru', date:'Dec 17', title:'Piura rains leave 5 dead and 20,000+ affected', why:'INDECI\'s preliminary count follows Piura\'s second-heaviest rain in 50 years on Dec 10. Rain resumed on Dec 16 and could return more intensely in the coming days, the agency warned.', src:['El Comercio (Spanish)','https://elcomercio.pe/peru/piura/lluvias-en-piura-dejan-cinco-fallecidos-y-mas-de-20000-afectados-indeci-advierte-que-las-precipitaciones-continuarian-fenomeno-el-nino-ultimas-noticia/'], primary:false },
+      { st:'up', region:'north-sa', date:'Dec 15', title:'Amazonas drought: 55 of 62 municipalities in emergency', spark:{ v:[22,40,47,49,55], l:['Oct 1','Dec 15'], f:function(x){ return x+' of 62'; } }, why:'The state drought bulletin counts 205,024 families affected; the other 7 municipalities, including Manaus, are on alert, and the Rio Negro at Manaus stood at 16.54 m. This dashboard now rates the Amazon as critical, up from high.', src:['Fato Amazônico (Portuguese)','https://fatoamazonico.com.br/estiagem-atinge-mais-de-205-mil-familias-e-deixa-55-dos-62-municipios-do-amazonas-em-emergencia/'], primary:false },
+      { st:'new', region:'panama', date:'Dec 3', title:'Panama Canal cuts its draft limit to 49 ft from Dec 27', why:'November was the driest in the canal\'s rainfall records, so the authority is lowering the maximum draft for its largest locks from 50 ft just as the dry season begins. Daily slots are unchanged for now.', src:['gCaptain','https://gcaptain.com/panama-canal-cuts-draft-limit-after-record-low-november-rainfall/'], primary:false },
+      { st:'up', region:'colombia-grid', date:'Dec 10', title:'Colombia\'s reservoirs stuck near 75%; savings to last until May', why:'Reservoirs stood at 74.69% on Dec 9 after missing the 80% target for Dec 1, following the weakest November inflows since 1982. The government says water, power and gas savings must continue at least until May 2027; no rationing has been ordered.', src:['Portafolio (Spanish)','https://www.portafolio.co/energia/colombia-debera-mantener-ahorro-de-agua-energia-y-gas-hasta-mayo-de-2027-ante-la-intensidad-historica-de-el-nino-508071'], primary:false },
+      { st:'new', region:'south-sa', date:'Dec 17', title:'Uruguay River floods São Borja after 300 mm of rain', why:'Up to 300 mm fell in northwestern Rio Grande do Sul on Dec 13–14. The river reached 10.9 m at São Borja, nearly 2 m over flood level and its 16th flood of 2026, and Itaqui and Uruguaiana are expected to flood next. Southern South America is now marked as happening now.', src:['MetSul (Portuguese)','https://metsul.com/2026-12-17-enchente-rio-uruguai/'], primary:false },
+      { st:'new', region:'dry-corridor', date:'Dec 9', title:'FAO and WFP list the Dry Corridor as a hunger hotspot', why:'The December to May hotspots report projects about 3.2 million Guatemalans in crisis-level hunger or worse through February and nearly 1.9 million Hondurans, and puts Haiti at the highest level of concern.', src:['El Diario de Hoy (Spanish)','https://www.eldiariodehoy.com/noticias/nacionales/el-fenomeno-de-el-nino-empuja-al-corredor-seco-de-america-central-a-la-lista-mundial-de-focos-de-hambre/103108/2026/'], primary:false },
+      { st:'on', region:'epac', date:'Dec 8', title:'Hurricane seasons end: a record Pacific, a one-hurricane Atlantic', why:'The eastern Pacific had 20 named storms, 10 hurricanes and 8 majors, and 5 more storms formed near Hawaii; combined storm energy reached a record 359.5. The Atlantic finished with 10 named storms and one hurricane. Correction: earlier issues counted 23 Pacific named storms; the preliminary final count is 25 across the eastern and central Pacific.', src:['AMS','https://headlines.ametsoc.org/2026/12/08/super-el-nino-dominated-hurricane-season/'], primary:false },
+      { st:'next', region:null, date:'Jan 14', title:'NOAA\'s next monthly ENSO update', why:'New odds of a record (now about 25% for November to January), a new RONI outlook, and possibly confirmation that the event has peaked. Peru\'s ENFEN updates its forecast first, on Dec 30.', src:['NOAA CPC','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'], primary:true }
     ]
   };
   var NST = { up:['↑','Escalating','up'], new:['●','New','new'], on:['→','Ongoing','on'], next:['◷','Coming up','next'], down:['↓','Easing','down'] };
@@ -1079,8 +1132,8 @@
       '<circle cx="'+X(last)+'" cy="'+Y(v[last])+'" r="2.8" fill="'+col+'"/>'+
       '<text x="'+l+'" y="10" font-size="9.5" font-family="'+mono+'" fill="rgba(232,234,240,.55)">'+s.f(v[0])+'</text>'+
       '<text x="'+(W-r)+'" y="10" text-anchor="end" font-size="9.5" font-family="'+mono+'" fill="#E8EAF0">'+s.f(v[last])+'</text>'+
-      '<text x="'+l+'" y="'+(H-2)+'" font-size="8.5" font-family="'+mono+'" fill="rgba(232,234,240,.45)">'+s.l[0]+'</text>'+
-      '<text x="'+(W-r)+'" y="'+(H-2)+'" text-anchor="end" font-size="8.5" font-family="'+mono+'" fill="rgba(232,234,240,.45)">'+s.l[1]+'</text></svg>';
+      '<text x="'+l+'" y="'+(H-2)+'" font-size="8.5" font-family="'+mono+'" fill="rgba(232,234,240,.7)">'+s.l[0]+'</text>'+
+      '<text x="'+(W-r)+'" y="'+(H-2)+'" text-anchor="end" font-size="8.5" font-family="'+mono+'" fill="rgba(232,234,240,.7)">'+s.l[1]+'</text></svg>';
   }
   var NCOL = { up:'#FF2A6D', new:'#FFD700', next:'#01FFFF', on:'#8A96B0', down:'#4FB08F' };
   var CHAIN = {
@@ -1264,7 +1317,8 @@
           bg.appendChild(bc); bg.appendChild(glyph(ic, ic==='sun' ? '#FFD700' : (ic==='storm' ? '#01FFFF' : '#3DD6FF')));
           g.appendChild(bg);
         }
-        var t = document.createElementNS(NS,'text');
+        var crowd = rect.width < 560 && state.zoom === 'all' && r.tier !== 'critical' && r.tier !== 'high' && !sel;
+        var t = document.createElementNS(NS,'text'); if(crowd) t.style.display = 'none';
         t.setAttribute('x', r.side==='l' ? r.x - rad - 4*k : r.x + rad + 4*k);
         t.setAttribute('y', r.y + 3.4*k);
         t.setAttribute('text-anchor', r.side==='l' ? 'end' : 'start');
@@ -1285,7 +1339,7 @@
     var wp = WARM_POS[state.zoom] || (state.zoom==='custom' ? WARM_POS.all : null);
     if(wp){
       warmLabel.style.display = '';
-      warmLabel.textContent = 'Warm water, ~+3°C above normal';
+      warmLabel.textContent = 'Warm water, ~+3°C above normal (raw reading)';
       warmLabel.setAttribute('x', wp[0]); warmLabel.setAttribute('y', wp[1]);
       warmLabel.setAttribute('font-size', 10.5*k); warmLabel.setAttribute('stroke-width', 2.5*k);
     } else { warmLabel.style.display = 'none'; }
@@ -1325,7 +1379,7 @@
       html += '<div class="grp">Benefit</div>' + row(TIER.helps.color, 'Conditions improve');
       html += '<div class="grp">Timing</div><div class="row"><svg viewBox="-5 -5 10 10"><circle r="3.6" fill="none" stroke="#FF7AA0" stroke-width="1.2"/><circle r="1.6" fill="#FF7AA0"/></svg>Ring: happening now</div>';
       html += '<div class="grp">Icon above marker</div><div class="icons">';
-      [['sun','Drier'],['drop','Wetter'],['wave','Flood risk'],['storm','Fewer storms']].forEach(function(x){ html += '<span>'+glyphSvg(x[0])+x[1]+'</span>'; });
+      [['sun','Drier'],['drop','Wetter'],['wave','Flood risk'],['storm','Hurricanes']].forEach(function(x){ html += '<span>'+glyphSvg(x[0])+x[1]+'</span>'; });
     html += '</div>';
     if(window.jetIsOn && window.jetIsOn()) html += '<div class="grp">Jet streams</div><div class="row" style="max-width:200px">Typical El Niño winter pattern, not a forecast</div>';
     legend.innerHTML = html + '<button class="lg-toggle">Hide key</button>';
@@ -1419,7 +1473,9 @@
   // ---------- free pan & zoom: drag, wheel/trackpad, pinch, +/- buttons ----------
   (function(){
     var MINW = 55, MAXW = 760, BOUNDS = [-160, -140, 800, 900]; // x0, y0, x1, y1 limits for the view centre
-    var hint = document.getElementById('pz-hint'), raf = null, pending = null;
+    var hint = document.getElementById('pz-hint'), raf = null, pending = null, lastMarkW = state.vb[2];
+    var narrowQ = window.matchMedia ? window.matchMedia('(max-width: 860px)') : { matches:false };
+    if(hint && narrowQ.matches && window.matchMedia('(pointer: coarse)').matches) hint.textContent = 'Use two fingers to move or zoom the map';
     function hideHint(){ if(hint && !hint.classList.contains('gone')) hint.classList.add('gone'); }
     function geom(){ var r = svg.getBoundingClientRect(), vb = state.vb, s = Math.min(r.width/vb[2], r.height/vb[3]); return { r:r, s:s, ox:(r.width - vb[2]*s)/2, oy:(r.height - vb[3]*s)/2 }; }
     function clamp(vb){
@@ -1434,7 +1490,8 @@
       if(state.zoom !== 'custom'){ state.zoom = 'custom'; $$('[data-zoom]').forEach(function(b){ b.setAttribute('aria-pressed', false); }); }
       if(raf) return;
       raf = requestAnimationFrame(function(){
-        raf = null; svg.setAttribute('viewBox', state.vb.join(' ')); renderMarkers();
+        raf = null; svg.setAttribute('viewBox', state.vb.join(' '));
+        if(Math.abs(state.vb[2] - lastMarkW) > 0.01){ lastMarkW = state.vb[2]; renderMarkers(); }
         if(window.jetRedrawStatic) window.jetRedrawStatic();
       });
     }
@@ -1461,10 +1518,10 @@
       if(e.pointerType === 'mouse' && e.button !== 0) return;
       pts[e.pointerId] = { x:e.clientX, y:e.clientY };
       var ids = Object.keys(pts);
-      if(ids.length === 1){ drag = { x:e.clientX, y:e.clientY, vb:state.vb.slice(), s:geom().s }; moved = false; }
+      if(ids.length === 1){ if(e.pointerType === 'touch' && narrowQ.matches){ drag = null; moved = false; return; } drag = { x:e.clientX, y:e.clientY, vb:state.vb.slice(), s:geom().s }; moved = false; }
       else if(ids.length === 2){
         var a = pts[ids[0]], b = pts[ids[1]];
-        pinch = { d:Math.hypot(a.x-b.x, a.y-b.y) || 1, w:state.vb[2] }; drag = null; moved = true;
+        pinch = { d:Math.hypot(a.x-b.x, a.y-b.y) || 1, w:state.vb[2], mx:(a.x+b.x)/2, my:(a.y+b.y)/2 }; drag = null; moved = true;
       }
     });
     svg.addEventListener('pointermove', function(e){
@@ -1474,7 +1531,10 @@
       if(pinch && ids.length >= 2){
         var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a.x-b.x, a.y-b.y) || 1;
         var targetW = pinch.w * pinch.d / d;
-        zoomAt(targetW / state.vb[2], (a.x+b.x)/2, (a.y+b.y)/2);
+        var mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
+        zoomAt(targetW / state.vb[2], mx, my);
+        var gs = geom().s; apply([state.vb[0] - (mx - pinch.mx)/gs, state.vb[1] - (my - pinch.my)/gs, state.vb[2], state.vb[3]]);
+        pinch.mx = mx; pinch.my = my;
         return;
       }
       if(!drag) return;
@@ -1516,6 +1576,7 @@
     if(!matches(r)){ if(state.phase && PHASE[state.phase].regions.indexOf(id)<0) state.phase = null; if(!baseMatch(r)){ state.lens = 'severity'; state.sev = 'all'; } }
     update();
     if(r.zoom !== state.zoom) setZoom(r.zoom);
+    var sr = document.getElementById('sr-status'); if(sr) sr.textContent = r.name+': '+TIER[r.tier].badge+(r.status==='now' ? ', happening now' : ', outlook')+'.';
   }
 
   $$('[data-lens]').forEach(function(b){
@@ -1528,11 +1589,27 @@
   }
 
   function showView(name){
-    $$('[data-view]').forEach(function(x){ x.setAttribute('aria-selected', x.dataset.view===name); });
+    $$('[data-view]').forEach(function(x){ x.setAttribute('aria-selected', x.dataset.view===name); if(x.getAttribute('role')==='tab') x.tabIndex = x.dataset.view===name ? 0 : -1; });
     $$('.view').forEach(function(v){ v.classList.toggle('on', v.id==='view-'+name); });
     if(name==='map') renderMarkers();
   }
   $$('[data-view]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.dataset.view); }); });
+  (function(){
+    var tabs = $$('[role="tab"]');
+    tabs.forEach(function(t, i){
+      var v = t.dataset.view, panel = document.getElementById('view-'+v);
+      t.id = 'tab-'+v; t.setAttribute('aria-controls', 'view-'+v);
+      if(panel){ panel.setAttribute('aria-labelledby', 'tab-'+v); panel.tabIndex = 0; }
+      t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      t.addEventListener('keydown', function(e){
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if(!d) return;
+        e.preventDefault();
+        var n = tabs[(i + d + tabs.length) % tabs.length];
+        showView(n.dataset.view); n.focus();
+      });
+    });
+  })();
   renderTimeline();
   (function renderNews(){
     var el = document.getElementById('news');
@@ -1547,7 +1624,7 @@
       '<details class="more"><summary>Past issues</summary><div class="more-b">'+((NEWS.past||[]).length ? NEWS.past.map(function(pi){
         return '<div class="nw-past"><div class="nw-head"><span class="nw-issue">Issue '+pi.no+'</span><b>'+pi.issue+'</b></div><ol>'+pi.top.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol>'+(pi.note ? '<p class="caveat">'+pi.note+'</p>' : '')+'</div>';
       }).join('') : '<p class="caveat">Earlier issues will collect here.</p>')+'</div></details>'+
-      '<p class="caveat">Written fresh each week from the sources linked. Updated '+LIVE.updatedLong+'.</p>';
+      '<p class="caveat">Written from the sources linked. Updated '+LIVE.updatedLong+'.</p>';
     $$('#news [data-goto]').forEach(function(b){ b.addEventListener('click', function(){ state.phase=null; showView('map'); select(b.dataset.goto); ping(b.dataset.goto); }); });
     document.getElementById('tabbadge').textContent = NEWS.items.length;
   })();
@@ -1565,12 +1642,12 @@
     function el(tag, a, parent){ var n=document.createElementNS(NS,tag); for(var k in a) n.setAttribute(k,a[k]); parent.appendChild(n); return n; }
     [-1,0,1,2,3].forEach(function(v){
       el('line',{x1:x0,x2:x1,y1:py(v),y2:py(v),stroke: v===0 ? 'rgba(232,234,240,.35)' : 'rgba(232,234,240,.1)'},grid);
-      var t=el('text',{x:tx,y:py(v)+4,'font-size':fs-1,'font-family':mono,fill:'rgba(232,234,240,.5)'},grid); t.textContent=(v>0?'+':'')+v+'°C';
+      var t=el('text',{x:tx,y:py(v)+4,'font-size':fs-1,'font-family':mono,fill:'rgba(232,234,240,.72)'},grid); t.textContent=(v>0?'+':'')+v+'°C';
     });
     el('line',{x1:x0,x2:x1,y1:py(2.5),y2:py(2.5),stroke:'rgba(255,42,109,.55)','stroke-dasharray':'2 4'},grid);
     var tht=el('text',{x:x0+4,y:py(2.5)-5,'font-size':fs-1,'font-family':mono,fill:'rgba(255,122,160,.9)'},grid); tht.textContent=o.compact?'+2.5°C: beyond any since 1950':'+2.5°C: beyond any event since 1950';
     (o.compact ? [['Dec–Feb',0],['Jun–Aug',6],['Dec–Feb',12]] : [['Dec–Feb',0],['Mar–May',3],['Jun–Aug',6],['Sep–Nov',9],['Dec–Feb',12],['Mar–May',15]]).forEach(function(m){
-      var t=el('text',{x:px(m[1]),y:labY,'text-anchor':'middle','font-size':fs-1,'font-family':mono,fill:'rgba(232,234,240,.5)'},grid); t.textContent=m[0];
+      var t=el('text',{x:px(m[1]),y:labY,'text-anchor':'middle','font-size':fs-1,'font-family':mono,fill:'rgba(232,234,240,.72)'},grid); t.textContent=m[0];
     });
     var s82=RONI.s82, s97=RONI.s97, s15=RONI.s15, s26=RONI.s26, Lo=lastObs(), Pk=peakFc();
     var f26=[[Lo.i,Lo.v]].concat(RONI.fc.map(function(f){ return [f.i, f.med]; }));
@@ -1579,8 +1656,9 @@
     // NOAA's middle-50% range for each forecast season, fanning out from the latest observation
     var band=[[Lo.i,Lo.v]].concat(RONI.fc.map(function(f){ return [f.i,f.p75]; }), RONI.fc.slice().reverse().map(function(f){ return [f.i,f.p25]; }));
     el('polygon',{points:band.map(function(q){ return px(q[0]).toFixed(1)+','+py(q[1]).toFixed(1); }).join(' '),fill:'rgba(255,42,109,.32)'},lines);
-    // peak season: 5th to 75th percentile
-    el('line',{x1:px(Pk.i),x2:px(Pk.i),y1:py(Pk.p5),y2:py(Pk.p75),stroke:'rgba(255,42,109,.75)','stroke-width':o.compact?4:5,'stroke-linecap':'round'},lines);
+    // peak season: 5th to 95th percentile (thin), middle half (thick)
+    el('line',{x1:px(Pk.i),x2:px(Pk.i),y1:py(Pk.p5),y2:py(Pk.p95),stroke:'rgba(255,42,109,.5)','stroke-width':o.compact?2:3,'stroke-linecap':'round'},lines);
+    el('line',{x1:px(Pk.i),x2:px(Pk.i),y1:py(Pk.p25),y2:py(Pk.p75),stroke:'rgba(255,42,109,.9)','stroke-width':o.compact?5:6,'stroke-linecap':'round'},lines);
     add(d(s82),'#8A96B0'); add(d(s97),'#FFD700'); add(d(s15),'#3D8BFF');
     add(d(s26),'#FF2A6D',false,lw*1.5);
     add(f26.map(function(q,i){ return (i?'L':'M')+px(q[0]).toFixed(1)+','+py(q[1]).toFixed(1); }).join(' '),'#FF2A6D',true,lw*1.5);
@@ -1783,8 +1861,7 @@
   // ---------- data export ----------
   function csvCell(v){ if(v==null) return ''; var s=String(v); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
   function buildCsv(){
-    var rows = [['season','ronI_1982_83','roni_1997_98','roni_2015_16','roni_2026_27_observed','noaa_forecast_median','noaa_forecast_p25','noaa_forecast_p75','noaa_forecast_p5','noaa_forecast_p95']];
-    rows[0][1]='roni_1982_83';
+    var rows = [['season','roni_1982_83','roni_1997_98','roni_2015_16','roni_2026_27_observed','noaa_forecast_median','noaa_forecast_p25','noaa_forecast_p75','noaa_forecast_p5','noaa_forecast_p95']];
     RONI.seasons.forEach(function(s,i){
       var f = RONI.fc.filter(function(x){ return x.i===i; })[0] || {};
       rows.push([s, RONI.s82[i], RONI.s97[i], RONI.s15[i], RONI.s26[i], f.med, f.p25, f.p75, f.p5, f.p95]);
@@ -1821,15 +1898,7 @@
       try{ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type: /\.csv$/.test(filename)?'text/csv':'application/json'})); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000); st.textContent='Download started.'; }
       catch(e){ st.textContent='Downloads are not available in this view.'; }
     }
-    if(window.claude && window.claude.use){
-      window.claude.use('downloads').then(function(dl){
-        if(!dl){ fallback(); return; }
-        dl.save({ filename:filename, data:data }).then(function(){ st.textContent='Saved '+filename+'.'; }).catch(function(err){
-          var c = err && err.code;
-          st.textContent = c==='declined' ? 'Download cancelled.' : c==='rate_limited' ? 'A save prompt is already open.' : 'Downloads are not available in this view.';
-        });
-      });
-    } else { fallback(); }
+    fallback();
   }
   $$('[data-export]').forEach(function(b){ b.addEventListener('click', function(){
     if(b.dataset.export==='csv') saveFile('el-nino-americas-roni.csv', buildCsv());
@@ -1910,11 +1979,12 @@
     if(state.sel) return state.sel;
     return state.lens==='risk' ? 'vulnerability' : 'map';
   }
+  var firstHash = true;
   function setHash(){
     if(routing) return;
     var h = '#'+currentRoute();
     if(location.hash === h) return;
-    try{ history.replaceState(null, '', h); }catch(e){}
+    try{ if(firstHash){ history.replaceState(null, '', h); firstHash = false; } else history.pushState(null, '', h); }catch(e){}
   }
   function applyHash(){
     var h = decodeURIComponent((location.hash||'').replace(/^#/,''));
