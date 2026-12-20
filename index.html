@@ -424,6 +424,25 @@
     .phase small{ display:block; margin-left:0; }
     .zoom button{ font-size:11.5px; padding:4px 8px; }
   }
+  /* ---------- Readability pass: same layout and colors; text on a 12 / 13 / 14 / 15 / 16 scale, roomier lines ---------- */
+  .status, .legend .grp, .srcs li span, .tstep, .t2026 span, .past-h span, .ss-head, .ss-lab span, .rel-lv, .vlist em, .who, .lt-h, .tabbadge,
+  .nw-issue, .nw-st, .nw-src .prim, .nw-src .sec, .fo-r, .chip .n, .phase .here, .g-labels, .offmap{ font-size:12px; }
+  .brand small, .g-legend, .hcard span, .dsrc, .phase small, .ss-lab, .pscore, .wl a, .aa a, .wl button, .nw-meta, .nw-reg, .nw-src,
+  .fo-s, .pz-hint, .caveat, .legend, .lg-line, .lg-toggle, .badge, .fig span, .where, .past-note, .chain li, .hcard b small.delta{ font-size:13px; }
+  .g-q, .srcs li, .phase b, .tmonths, .t2026, .costlist li, .rel, .vuln-h, .vlist li, .lens-note, .wl time, .latest, .nw p,
+  .rlist .ln, .panel .lead, .keys, .bar .top, #finder-list li, .back{ font-size:14px; }
+  .tintro p, .tphase p, .wl li, .aa li, details.more summary, .card p.lead, dd{ font-size:15px; }
+  .how-cap p, .how-steps, .nw-top ol, .nw h3, .rlist .nm, dt{ font-size:15.5px; }
+  .summary{ font-size:16px; }
+  .finder input{ font-size:16px; }
+  .hcard b{ font-size:24px; } .hcard b.hot{ font-size:19px; }
+  .nw p, .rlist .ln, .panel .lead, .card p.lead, dd, .tphase p, .summary{ line-height:1.55; }
+  .rlist .ln{ margin-top:2px; }
+  @media (max-width: 860px){
+    .legend, .legend .grp, .offmap, .g-labels{ font-size:12px; }
+    .brand{ font-size:21px; }
+    #view-history svg text{ font-size:22px; }
+  }
 </style>
 </head>
 <body>
@@ -1427,7 +1446,7 @@
     var benefits = list.filter(function(r){ return r.tier==='helps'; });
     var title, lead;
     if(state.lens==='severity'){
-      if(state.sev==='all'){ title = 'All '+list.length+' regions'; lead = 'Risks first, most severe at the top, then the places El Niño tends to help. "Happening now" means impacts are already reported; "Outlook" means expected in the coming months.'; }
+      if(state.sev==='all'){ title = 'All '+list.length+' regions'; lead = 'Most severe first. <b>Happening now</b>: already reported. <b>Outlook</b>: expected in the coming months.'; }
       else { title = (state.sev==='helps' ? 'Benefits' : TIER[state.sev].label+' risk')+': '+list.length+' region'+(list.length===1?'':'s'); lead = SEV_LEAD[state.sev]; }
     }
     if(state.phase){
