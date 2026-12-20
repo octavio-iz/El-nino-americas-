@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Niño Américas: the 2026–27 event and what it means for the hemisphere</title>
+<meta name="description" content="How the 2026–27 El Niño is shaping weather, food, water and power across the Americas: live-sourced impacts, vulnerability and forecasts, updated weekly.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Niño Américas: the 2026–27 event and what it means for the hemisphere">
+<meta property="og:description" content="Where El Niño is hitting, who is most at risk, and how this year compares with the record events. Sourced from NOAA, ENFEN, INFORM and UN agencies.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El Niño Américas">
+<meta name="twitter:description" content="Where El Niño is hitting, who is most at risk, and how this year compares with the record events.">
+<!-- After hosting og-image.png, add its absolute URL:
+<meta property="og:image" content="https://YOUR-SITE/og-image.png">
+<meta name="twitter:image" content="https://YOUR-SITE/og-image.png"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ocean-deep:#090A0F; --ocean-water:#0B0D14; --panel:#12141C; --panel-2:#1A1D28;
+    --line: rgba(1,255,255,0.13); --line-strong: rgba(1,255,255,0.3);
+    --on-dark:#E8EAF0; --on-dark-dim: rgba(232,234,240,0.72); --on-dark-faint: rgba(232,234,240,0.46);
+    --land-neutral:#10131C; --land-line: rgba(232,234,240,0.24);
+    --warm:#FF2A6D; --cool:#3D8BFF; --cool-bright:#01FFFF; --amber:#FFD700;
+    --crit:#FF2A6D; --high:#FF7A00; --mod:#FFD700; --watch:#8A96B0; --helps:#01FFFF;
+    --accent:#01FFFF;
+    --sans:'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    box-sizing:border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --panel:#12141C; } }
+  :root[data-theme="dark"]{ --panel:#12141C; }
+  html{ scroll-padding-top: env(safe-area-inset-top, 0px); height:100%; }
+  *{ box-sizing:border-box; }
+  body{ height:100%; margin:0; background:var(--ocean-deep); color:var(--on-dark); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+  button{ font:inherit; color:inherit; }
+  :focus-visible{ outline:none; }
+  :where(button, a, [tabindex]):focus-visible{
+    background-image: linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent));
+    background-repeat:no-repeat;
+    background-size: 9px 2px, 2px 9px, 9px 2px, 2px 9px, 9px 2px, 2px 9px, 9px 2px, 2px 9px;
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  }
+
+  .app{ height:100%; max-width:1440px; margin:0 auto; padding:12px 16px 14px; display:grid; grid-template-rows:auto auto 1fr; grid-template-columns:minmax(0,1fr); gap:10px; }
+
+  .topbar{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+  .brand{ font-family:var(--sans); font-weight:600; letter-spacing:-0.01em; font-size:22px; letter-spacing:-0.01em; white-space:nowrap; }
+  .brand small{ white-space:normal; max-width:240px; display:block; font-family:var(--sans); font-weight:400; font-size:12px; color:var(--on-dark-faint); letter-spacing:0; }
+  .status{ display:inline-block; font-size:11px; font-weight:600; border-radius:2px; padding:1px 8px; margin-left:6px; vertical-align:2px; }
+  .status.now{ background:rgba(255,42,109,.16); color:#FF7AA0; border:1px solid rgba(255,42,109,.55); }
+  .status.outlook{ color:var(--on-dark-faint); border:1px solid var(--line-strong); }
+  .band-key{ width:18px; height:10px; border-radius:2px; display:inline-block; background:rgba(255,42,109,.32); }
+  .chip-sep{ width:1px; align-self:stretch; background:var(--line-strong); margin:2px 4px; }
+  .legend .grp{ font-size:11px; color:var(--on-dark-faint); margin-top:4px; }
+  .legend .grp:first-child{ margin-top:0; }
+  .legend svg{ width:14px; height:14px; flex:none; }
+  .legend .icons{ display:flex; flex-wrap:wrap; gap:4px 10px; max-width:190px; }
+  .legend .icons span{ display:inline-flex; align-items:center; gap:5px; color:var(--on-dark-dim); }
+  .app > *, .map-body > *, .topbar > *{ min-width:0; }
+  .rgroup{ font-size:12px; color:var(--on-dark-faint); margin:14px 0 6px; }
+  .offmap{ position:absolute; right:10px; bottom:10px; z-index:2; background:rgba(255,42,109,.12); border:1px solid rgba(255,42,109,.32); color:#FF9DBB; border-radius:2px; padding:7px 10px; font-size:12px; cursor:pointer; max-width:210px; text-align:left; line-height:1.35; }
+  .offmap[hidden]{ display:none; }
+  .hero{ display:grid; grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1fr); gap:8px; flex:1; min-width:0; }
+  .gauge{ background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:8px 12px 8px; min-width:0; }
+  .g-top{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:6px; }
+  .g-q{ font-size:13px; font-weight:600; color:var(--on-dark); }
+  .g-track{ position:relative; height:36px; }
+  .g-bands{ position:absolute; inset:8px 0 auto 0; display:grid; grid-template-columns:repeat(5,1fr); height:10px; }
+  .g-bands span{ position:relative; font-size:0; border-right:1px solid #090A0F; }
+  .g-bands span:nth-child(1){ background:#2B3342; } .g-bands span:nth-child(2){ background:#4A3F5E; } .g-bands span:nth-child(3){ background:#7A3A63; } .g-bands span:nth-child(4){ background:#B23264; } .g-bands span:nth-child(5){ background:#FF2A6D; border-right:0; }
+  .g-bands span::after{ content:attr(data-l); }
+  .g-range{ position:absolute; top:4px; height:18px; border:1px dashed rgba(255,122,160,.8); background:rgba(255,42,109,.12); }
+  .g-mk{ position:absolute; top:13px; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; }
+  .g-mk.avg{ border:2px solid #E8EAF0; background:#090A0F; }
+  .g-mk.now{ background:#E8EAF0; box-shadow:0 0 0 2px #090A0F; }
+  .g-mk.peak{ width:0; height:0; border-radius:0; margin:-12px 0 0 -7px; border-left:7px solid transparent; border-right:7px solid transparent; border-top:11px solid #FF2A6D; filter:drop-shadow(0 0 4px rgba(255,42,109,.6)); }
+  .g-labels{ display:grid; grid-template-columns:repeat(5,1fr); font-size:10.5px; color:var(--on-dark-faint); margin-top:1px; }
+  .g-labels span:last-child{ color:#FF7AA0; }
+  .g-legend{ display:flex; flex-wrap:wrap; gap:4px 14px; font-size:11.5px; color:var(--on-dark-dim); margin-top:4px; }
+  .g-legend b{ color:var(--on-dark); font-weight:600; margin-left:3px; }
+  .g-legend i{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+  .g-legend i.avg{ border:2px solid #E8EAF0; } .g-legend i.now{ background:#E8EAF0; }
+  .g-legend i.peak{ width:0; height:0; border-radius:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:8px solid #FF2A6D; }
+  .hcard{ background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:8px 12px; text-align:left; display:flex; flex-direction:column; justify-content:center; gap:3px; min-width:0; }
+  .hcard b{ font-family:var(--mono); font-size:20px; font-weight:600; line-height:1.1; }
+  .hcard b.hot{ color:#FF2A6D; text-shadow:0 0 4px rgba(255,42,109,.5); font-size:17px; }
+  .hcard span{ font-size:12px; color:var(--on-dark-dim); line-height:1.35; }
+  .dsrc{ list-style:none; padding:0; margin:10px 0 0; font-size:12px; display:grid; gap:4px; }
+  .dsrc a, .srcs a{ color:#7FE9FF; text-decoration:underline; text-decoration-color:rgba(127,233,255,.4); text-underline-offset:2px; }
+  .srcs ul{ list-style:none; padding:0; margin:0; display:grid; gap:7px; }
+  .srcs li{ font-size:12.5px; line-height:1.4; }
+  .srcs li span{ display:block; font-size:11px; color:var(--on-dark-faint); }
+  .phases{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; }
+  .phase{ position:relative; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:6px 10px 7px; cursor:pointer; color:var(--on-dark-dim); overflow:hidden; }
+  .phase::before{ content:""; position:absolute; left:0; right:0; top:0; height:3px; background:rgba(232,234,240,.15); }
+  .phase.done::before{ background:rgba(255,42,109,.55); }
+  .phase.now::before{ background:linear-gradient(90deg, #FF2A6D 55%, rgba(232,234,240,.15) 55%); }
+  .phase b{ font-size:13px; color:var(--on-dark); font-weight:600; }
+  .phase small{ font-size:11.5px; margin-left:6px; color:var(--on-dark-faint); }
+  .phase .here{ font-size:10.5px; font-weight:700; color:#FF7AA0; margin-left:6px; letter-spacing:.02em; }
+  .phase[aria-pressed="true"]{ border-color:var(--on-dark); background:var(--panel-2); }
+  .phase:hover{ border-color:var(--line-strong); }
+  #view-timeline{ grid-template-rows:auto 1fr; gap:12px; }
+  .tintro h2{ font-family:var(--sans); font-weight:600; font-size:21px; margin:2px 0 4px; letter-spacing:-0.01em; }
+  .tintro p{ font-size:13.5px; color:var(--on-dark-dim); margin:0; max-width:80ch; line-height:1.5; }
+  .tgrid{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; min-height:0; }
+  .tphase{ position:relative; background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:16px 16px 14px; display:flex; flex-direction:column; min-height:0; overflow:auto; }
+  .tphase::before{ content:""; position:absolute; left:-1px; right:-1px; top:-1px; height:3px; background:rgba(232,234,240,.14); }
+  .tphase.done::before{ background:rgba(255,42,109,.6); }
+  .tphase.now{ border-color:rgba(1,255,255,.5); box-shadow:0 0 0 1px rgba(1,255,255,.14), 0 0 28px rgba(1,255,255,.08); background:radial-gradient(120% 60% at 50% 0%, rgba(1,255,255,.09), transparent 70%), var(--panel); }
+  .tphase.now::before{ background:linear-gradient(90deg, #FF2A6D 55%, rgba(232,234,240,.14) 55%); }
+  .tstep{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--on-dark-faint); display:flex; justify-content:space-between; }
+  .tphase.now .tstep b{ color:var(--accent); font-weight:600; }
+  .tphase h3{ font-family:var(--sans); font-weight:600; font-size:20px; margin:8px 0 0; letter-spacing:-0.01em; }
+  .tmonths{ font-family:var(--mono); font-size:13px; color:var(--on-dark-dim); margin:2px 0 10px; }
+  .tphase p{ font-size:13.5px; line-height:1.55; color:var(--on-dark-dim); margin:0 0 12px; }
+  .t2026{ font-size:13px; line-height:1.5; border-left:2px solid var(--accent); padding:6px 10px; background:rgba(1,255,255,.05); margin-bottom:12px; }
+  .t2026 span{ display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--accent); margin-bottom:2px; }
+  .showmap{ margin-top:auto; align-self:flex-start; background:transparent; border:1px solid var(--line-strong); color:var(--accent); border-radius:2px; padding:7px 12px; font-size:13px; cursor:pointer; font-family:var(--mono); }
+  .showmap:hover{ background:rgba(1,255,255,.08); }
+  @media (min-width:861px) and (max-width:1200px){ .tl-wrap{ align-content:start; } .tgrid{ grid-template-columns:repeat(2, minmax(0,1fr)); grid-auto-rows:auto; min-height:auto; } .tphase{ overflow:visible; min-height:auto; } }
+  #view-how{ grid-template-columns:minmax(0,1fr) 340px; gap:12px; }
+  .how-main{ display:flex; flex-direction:column; min-height:0; }
+  .how-head{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+  .how-ctrl{ display:flex; flex-direction:column; gap:8px; align-items:stretch; min-width:250px; }
+  .how-ctrl .lens{ display:flex; }
+  .how-ctrl .lens button{ flex:1; white-space:nowrap; }
+  .how-ctrl input[type=range]{ width:100%; accent-color:#01FFFF; }
+  .engine-wrap{ flex:1; min-height:0; display:flex; }
+  #engine{ width:100%; min-height:220px; max-height:560px; display:block; margin:6px 0; }
+  .swipe-hint{ display:none; }
+  .how-cap{ border-left:2px solid var(--accent); padding:6px 12px; background:rgba(1,255,255,.05); }
+  .how-cap b{ font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--accent); text-transform:uppercase; }
+  .how-cap p{ margin:4px 0 0; font-size:14px; line-height:1.55; color:var(--on-dark); }
+  .how-side{ display:flex; flex-direction:column; }
+  .how-steps{ margin:8px 0 12px; padding-left:20px; display:grid; gap:12px; font-size:14px; line-height:1.55; color:var(--on-dark-dim); }
+  .how-steps b{ color:var(--on-dark); }
+  .how-steps li::marker{ font-family:var(--mono); color:var(--accent); }
+  .how-side .showmap{ margin-top:auto; }
+  .past{ border:1px dashed rgba(255,215,0,.45); padding:10px 12px 8px; margin:0 0 14px; }
+  .past-h{ font-size:13px; font-weight:600; margin-bottom:8px; color:var(--on-dark); }
+  .past-h span{ display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#FFD700; margin-right:8px; }
+  .past .figs{ margin-bottom:6px; }
+  .past-note{ font-size:12px; color:var(--on-dark-faint); line-height:1.45; margin:0 0 4px; }
+  .costlist{ list-style:none; padding:0; margin:6px 0 0; display:grid; gap:10px; }
+  .costlist li{ display:grid; grid-template-columns:96px 1fr; gap:10px; align-items:baseline; font-size:13px; line-height:1.45; color:var(--on-dark-dim); }
+  .costlist b{ font-family:var(--mono); font-size:16px; color:#FFD700; font-weight:600; }
+  .costlist button{ background:none; border:0; padding:0; color:#7FE9FF; text-decoration:underline; cursor:pointer; font:inherit; }
+  .seesaw{ border:1px solid var(--line-strong); padding:12px; margin:0 0 14px; background:rgba(1,255,255,.03); }
+  .ss-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px; }
+  .ss-head span:first-child{ color:#01FFFF; } .ss-head span:last-child{ color:#FF2A6D; }
+  .ss-head b{ font-family:var(--sans); font-size:12.5px; letter-spacing:0; text-transform:none; color:var(--on-dark); font-weight:600; }
+  .ss-row{ margin-bottom:10px; }
+  .ss-lab{ font-size:12px; color:var(--on-dark-dim); margin-bottom:4px; text-align:center; }
+  .ss-lab span{ color:var(--on-dark-faint); font-size:11px; }
+  .ss-bars{ display:grid; grid-template-columns:34px 1fr 1fr 40px; gap:4px; align-items:center; }
+  .ss-v{ font-family:var(--mono); font-size:14px; font-weight:600; }
+  .ss-v.a{ color:#01FFFF; text-align:right; } .ss-v.p{ color:#FF2A6D; }
+  .ss-track{ height:10px; background:rgba(232,234,240,.08); display:flex; }
+  .ss-track.a{ justify-content:flex-end; } .ss-track i{ display:block; height:100%; }
+  .ss-track.a i{ background:#01FFFF; } .ss-track.p i{ background:#FF2A6D; box-shadow:0 0 8px rgba(255,42,109,.5); }
+  .rel{ font-size:12.5px; line-height:1.5; color:var(--on-dark-dim); margin:0 0 12px; }
+  .rel a{ color:#7FE9FF; }
+  .rel-lv{ display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; padding:1px 7px; margin-right:8px; border:1px solid currentColor; }
+  .rel-lv.high{ color:#01FFFF; } .rel-lv.medium{ color:#FFD700; } .rel-lv.low{ color:#FF7A00; } .rel-lv.mixed{ color:#FFD700; } .rel-lv.obs{ color:#FF7AA0; } .rel-lv.na{ color:var(--on-dark-faint); }
+  .vuln{ border:1px dashed rgba(185,140,255,.5); padding:10px 12px 8px; margin:0 0 14px; }
+  .vuln .past-h span{ color:#B98CFF; }
+  .vuln-h{ font-size:13px; line-height:1.5; color:var(--on-dark); margin:0 0 8px; }
+  .vlist{ list-style:none; padding:0; margin:0 0 6px; display:grid; gap:3px; }
+  .vlist li{ display:grid; grid-template-columns:1fr 40px 70px; font-size:12.5px; color:var(--on-dark-dim); }
+  .vlist b{ font-family:var(--mono); text-align:right; margin-right:10px; }
+  .vlist em{ font-style:normal; font-size:11.5px; color:var(--on-dark-faint); }
+  .pscore{ font-family:var(--mono); font-size:12px; color:#B98CFF; margin-left:6px; }
+  .lens-note{ font-size:12.5px; color:var(--on-dark-dim); max-width:520px; }
+  #view-watch{ grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); grid-template-rows:auto auto; gap:12px; overflow:auto; align-content:start; }
+  .wl{ list-style:none; margin:4px 0 0; padding:0; display:grid; gap:10px; }
+  .wl li{ display:grid; grid-template-columns:78px 1fr; gap:12px; font-size:13.5px; line-height:1.5; color:var(--on-dark-dim); border-left:1px solid var(--line-strong); padding-left:12px; }
+  .wl time{ font-family:var(--mono); font-size:12.5px; color:var(--accent); font-weight:600; }
+  .wl b{ color:var(--on-dark); font-weight:600; }
+  .wl a, .aa a{ color:#7FE9FF; font-size:12px; }
+  .wl button{ background:none; border:1px solid var(--line-strong); color:var(--on-dark-dim); font-size:11.5px; padding:1px 7px; cursor:pointer; margin-right:4px; }
+  .who{ display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.04em; text-transform:uppercase; color:#B98CFF; border:1px solid rgba(185,140,255,.45); padding:0 5px; margin-right:3px; }
+  .aa{ list-style:none; margin:4px 0 0; padding:0; display:grid; gap:12px; }
+  .aa li{ display:grid; grid-template-columns:86px 1fr; gap:10px; font-size:13.5px; line-height:1.5; color:var(--on-dark-dim); }
+  .aa > li > b{ font-family:var(--mono); font-size:16px; color:#FFD700; }
+  .aa li div b{ color:var(--on-dark); }
+  .linkbtn{ background:none; border:0; padding:0; color:#7FE9FF; text-decoration:underline; cursor:pointer; font:inherit; }
+  details.more{ border-top:1px solid var(--line); }
+  details.more:last-of-type{ border-bottom:1px solid var(--line); }
+  details.more summary{ cursor:pointer; list-style:none; padding:10px 0; font-size:13.5px; font-weight:600; color:var(--on-dark); display:flex; justify-content:space-between; align-items:center; }
+  details.more summary::-webkit-details-marker{ display:none; }
+  details.more summary::after{ content:"+"; font-family:var(--mono); color:var(--accent); font-size:16px; }
+  details.more[open] summary::after{ content:"−"; }
+  .more-b{ padding:0 0 10px; }
+  .more-b .vuln, .more-b .past, .more-b .seesaw{ margin-bottom:4px; }
+  .latest{ border-left:2px solid #FF7AA0; background:rgba(255,42,109,.06); padding:8px 10px; margin:0 0 14px; font-size:13px; line-height:1.45; color:var(--on-dark); }
+  .lt-h{ display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:#FF7AA0; margin-bottom:2px; }
+  #view-explained{ grid-template-columns:minmax(0,1fr); grid-auto-rows:auto; gap:22px; overflow:auto; align-content:start; }
+  .how-wrap{ display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:12px; min-height:560px; }
+  .tl-wrap{ display:grid; gap:12px; }
+  #view-week{ grid-template-columns:minmax(0,860px); justify-content:center; grid-auto-rows:auto; overflow:auto; align-content:start; }
+  .ex-act{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:12px; align-items:start; }
+  #view-history{ grid-template-rows:auto auto; overflow:auto; align-content:start; }
+  .terms-wrap{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:12px; }
+  .tabbadge{ font-family:var(--mono); font-size:10.5px; background:#FF2A6D; color:#090A0F; padding:0 5px; margin-left:4px; font-weight:700; }
+  .nw-head{ display:flex; align-items:baseline; gap:10px; }
+  .nw-issue{ font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:.06em; text-transform:uppercase; }
+  .nw-top{ border-left:2px solid var(--accent); background:rgba(1,255,255,.04); padding:8px 12px; margin:6px 0 14px; }
+  .nw-past{ margin:4px 0 12px; } .nw-past ol{ margin:6px 0 0; padding-left:18px; display:grid; gap:4px; font-size:13px; line-height:1.5; color:var(--on-dark-dim); } .nw-past .caveat{ margin-top:6px; }
+  .nw-top ol{ margin:4px 0 0; padding-left:18px; display:grid; gap:6px; font-size:14px; line-height:1.5; color:var(--on-dark); }
+  .nwlist{ list-style:none; margin:0 0 10px; padding:0; display:grid; gap:10px; }
+  .nw{ background:var(--panel-2); border:1px solid var(--line); padding:10px 12px; border-left:3px solid var(--watch); }
+  .nw-up{ border-left-color:#FF2A6D; } .nw-new{ border-left-color:#FFD700; } .nw-next{ border-left-color:#01FFFF; } .nw-down{ border-left-color:#4FB08F; }
+  .nw-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:11.5px; margin-bottom:4px; }
+  .nw-st{ font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--on-dark-dim); }
+  .nw-up .nw-st{ color:#FF7AA0; } .nw-new .nw-st{ color:#FFD700; } .nw-next .nw-st{ color:#01FFFF; }
+  .nw-reg{ background:none; border:1px solid var(--line-strong); color:var(--on-dark); font-size:11.5px; padding:0 6px; cursor:pointer; }
+  .nw-all{ cursor:default; color:var(--on-dark-dim); }
+  .nw-date{ font-family:var(--mono); color:var(--on-dark-faint); margin-left:auto; }
+  .nw h3{ font-size:14.5px; font-weight:600; margin:0 0 3px; line-height:1.35; }
+  .nw p{ font-size:13px; line-height:1.5; color:var(--on-dark-dim); margin:0 0 6px; }
+  .nw-src{ display:flex; gap:8px; align-items:center; font-size:12px; }
+  .nw-src a{ color:#7FE9FF; }
+  .nw-src .prim, .nw-src .sec{ font-family:var(--mono); font-size:10px; letter-spacing:.04em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; }
+  .prim{ color:#01FFFF; } .sec{ color:var(--on-dark-faint); }
+  .phasechip[hidden], #jet-toggle[hidden]{ display:none !important; }
+  .how-wrap > .card{ overflow:visible; min-height:auto; }
+  /* scrolling tabs: cards keep their natural height instead of being squeezed */
+  #view-history > .card, #view-history .terms-wrap > .card, #view-week .card, #view-explained .card, .tphase{ min-height:auto; overflow:visible; }
+  .how-wrap, .tl-wrap{ min-height:auto; }
+  #engine{ min-height:260px; }
+  /* short windows: let the page scroll and give the map a usable fixed height */
+  @media (min-width:861px) and (max-height:760px){
+    html, body{ height:auto; }
+    .app{ height:auto; }
+    .view{ overflow:visible !important; }
+    .map-body{ height:560px; }
+  }
+  .ping{ fill:none; stroke:#E8EAF0; stroke-width:2; vector-effect:non-scaling-stroke; transform-box:fill-box; transform-origin:center; animation: pingout 1.4s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes pingout{ 0%{ transform:scale(1); opacity:1; } 100%{ transform:scale(5); opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .ping{ animation:none; opacity:1; transform:scale(2.2); } }
+  .nw-body{ display:grid; grid-template-columns:minmax(0,1fr) 150px; gap:12px; align-items:center; }
+  .nw-spark{ width:150px; height:44px; display:block; }
+  .chain{ margin:0 0 14px; }
+  .chain ol{ list-style:none; margin:4px 0 0; padding:0; display:flex; flex-wrap:wrap; align-items:stretch; gap:6px 0; }
+  .chain li{ position:relative; font-size:12px; line-height:1.35; color:var(--on-dark); background:var(--panel-2); border:1px solid var(--line); padding:5px 8px; margin-right:18px; max-width:150px; }
+  .chain li.c0{ border-color:rgba(255,42,109,.55); }
+  .chain li:not(:last-child)::after{ content:"→"; position:absolute; right:-15px; top:50%; transform:translateY(-50%); color:var(--accent); font-family:var(--mono); font-size:12px; }
+  .locator{ border:1px solid var(--line); background:#0B0D14; }
+  #locator{ width:100%; display:block; }
+  #loc-land path{ fill:#161A24; stroke:rgba(232,234,240,.28); stroke-width:.8; vector-effect:non-scaling-stroke; }
+  #loc-band{ transition: fill .2s; }
+  .finder{ position:relative; margin-left:auto; min-width:240px; }
+  .finder input{ width:100%; background:var(--panel); border:1px solid var(--line-strong); border-radius:2px; color:var(--on-dark); font:inherit; font-size:13px; padding:7px 10px; }
+  .finder input::placeholder{ color:var(--on-dark-faint); }
+  .finder input:focus{ outline:none; border-color:var(--accent); }
+  #finder-list{ position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:40; list-style:none; margin:0; padding:4px 0; background:#161923; border:1px solid var(--line-strong); box-shadow:0 12px 30px rgba(0,0,0,.5); max-height:320px; overflow:auto; }
+  #finder-list li{ display:grid; grid-template-columns:1fr auto; gap:0 10px; padding:6px 10px; cursor:pointer; font-size:13px; }
+  #finder-list li[aria-selected="true"], #finder-list li:hover{ background:var(--panel-2); }
+  .fo-l{ color:var(--on-dark); font-weight:600; } .fo-s{ grid-row:2; font-size:11.5px; color:var(--on-dark-faint); }
+  .fo-r{ grid-row:1 / span 2; align-self:center; font-family:var(--mono); font-size:11px; color:var(--accent); } .fo-r.none{ color:var(--on-dark-faint); }
+  .exp-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .stage > svg{ cursor:grab; touch-action:none; }
+  .stage > svg.dragging{ cursor:grabbing; }
+  .stage > svg.dragging .mk, .stage > svg.dragging path.hit{ cursor:grabbing; }
+  .zstep{ display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:6px; }
+  .zstep button{ text-align:center; font-family:var(--mono); font-size:16px; line-height:1; padding:5px 0; }
+  .pz-hint{ position:absolute; top:10px; left:10px; z-index:2; font-size:12px; color:var(--on-dark-dim); background:rgba(9,10,15,.85); border:1px solid var(--line); padding:5px 9px; pointer-events:none; transition:opacity .6s; }
+  .pz-hint.gone{ opacity:0; }
+  .phasechip{ display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(1,255,255,.5); color:var(--accent); background:rgba(1,255,255,.06); border-radius:2px; padding:5px 10px; font-size:12.5px; cursor:pointer; font-family:var(--mono); }
+  .clearphase{ background:none; border:0; padding:0; color:#7FE9FF; cursor:pointer; font-size:13px; text-decoration:underline; }
+  .caveat{ font-size:12px; color:var(--on-dark-faint); line-height:1.5; margin:14px 0 0; }
+
+  .viewtabs{ display:flex; gap:4px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
+  .viewtabs button{ white-space:nowrap; flex:none; }
+  .viewtabs button{ background:none; border:0; padding:8px 14px 9px; font-size:14px; color:var(--on-dark-dim); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .viewtabs button[aria-selected="true"]{ color:var(--on-dark); border-bottom-color:var(--amber); font-weight:600; }
+
+  .view{ min-height:0; display:none; }
+  .view.on{ display:grid; }
+
+  #view-map{ grid-template-rows:auto 1fr; grid-template-columns:minmax(0,1fr); gap:10px; }
+  .toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+  .lens{ display:inline-flex; background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:3px; }
+  .lens button{ border:0; background:none; padding:6px 14px; border-radius:2px; font-size:13.5px; cursor:pointer; color:var(--on-dark-dim); }
+  .lens button[aria-pressed="true"]{ background:var(--on-dark); color:var(--ocean-deep); font-weight:600; }
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .chip{ white-space:nowrap; flex:none; display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line-strong); background:transparent; border-radius:2px; padding:5px 11px; font-size:13px; cursor:pointer; color:var(--on-dark-dim); }
+  .chip .dot{ width:9px; height:9px; border-radius:50%; }
+  .chip .n{ font-family:var(--mono); font-size:10.5px; color:var(--on-dark-faint); }
+  .chip[aria-pressed="true"]{ background:var(--panel-2); border-color:var(--on-dark); color:var(--on-dark); }
+
+  .map-body{ display:grid; grid-template-columns: minmax(0,1fr) 340px; gap:12px; min-height:0; }
+  .stage{ position:relative; background:var(--ocean-water); border:1px solid var(--line); border-radius:2px; overflow:hidden; min-height:0; }
+  .stage > svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  path.land{ fill:var(--land-neutral); stroke:var(--land-line); stroke-width:0.8; stroke-linejoin:round; vector-effect:non-scaling-stroke; transition: fill .3s, opacity .3s; }
+  path.state{ fill:transparent; stroke:transparent; stroke-width:0.6; vector-effect:non-scaling-stroke; transition: fill .3s; }
+  path.hit{ cursor:pointer; }
+  path.hit:hover{ filter:brightness(1.12); }
+  .mk{ cursor:pointer; }
+  .mk text{ font-family:var(--sans); font-weight:600; fill:var(--on-dark); paint-order:stroke; stroke:var(--ocean-deep); stroke-linejoin:round; pointer-events:none; }
+  .mk .ring{ fill:none; stroke-width:1.5; vector-effect:non-scaling-stroke; }
+  .pulse{ animation: pulse 2.2s ease-out infinite; transform-box: fill-box; transform-origin:center; }
+  @keyframes pulse{ 0%{ opacity:.9; transform:scale(1);} 100%{ opacity:0; transform:scale(2.6);} }
+  .radar{ animation: spin 2.6s linear infinite; transform-box: fill-box; transform-origin:center; opacity:.9; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .ripple{ transform-box: fill-box; transform-origin:center; animation: ripple 6s ease-out infinite; opacity:0; }
+  .ripple.r2{ animation-delay:3s; }
+  @keyframes ripple{ 0%{ transform:scale(1); opacity:.7; } 100%{ transform:scale(2.05); opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .pulse{ animation:none; opacity:1; transform:scale(1.8); stroke-width:2; } .radar, .ripple{ animation:none; display:none; } }
+  .lens button[aria-pressed="true"]:focus-visible{ --accent:#090A0F; }
+  @media (forced-colors: active){ :where(button, a, [tabindex]):focus-visible{ outline:2px solid CanvasText; outline-offset:3px; } }
+  .mk:focus-visible{ outline:none; }
+  .mk:focus-visible .core{ stroke:#01FFFF; }
+
+  .zoom{ position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:4px; z-index:2; }
+  .zoom button{ background:rgba(9,10,15,.85); border:1px solid var(--line-strong); border-radius:2px; padding:5px 10px; font-size:12.5px; text-align:left; cursor:pointer; color:var(--on-dark-dim); }
+  .zoom button[aria-pressed="true"]{ color:var(--on-dark); border-color:var(--on-dark); }
+  #wind-layer{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+  .jetbtn{ margin-top:6px; }
+  .zoom button.jetbtn[aria-pressed="true"]{ color:#090A0F; background:var(--accent); border-color:var(--accent); }
+  .legend{ position:absolute; left:10px; bottom:10px; background:rgba(9,10,15,.88); border:1px solid var(--line); border-radius:2px; padding:8px 10px; font-size:12px; display:grid; gap:4px; z-index:2; }
+  .legend:not(.open){ display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; max-width:calc(100% - 20px); }
+  .lg-line{ display:inline-flex; align-items:center; gap:4px; color:var(--on-dark-dim); font-size:12px; }
+  .lg-line .sw{ width:10px; height:10px; }
+  .lg-line svg{ width:13px; height:13px; }
+  .lg-toggle{ background:none; border:0; padding:0; color:#7FE9FF; font-size:12px; text-decoration:underline; cursor:pointer; justify-self:start; margin-top:2px; }
+  .legend .row{ display:flex; align-items:center; gap:8px; color:var(--on-dark-dim); }
+  .legend .sw{ width:12px; height:12px; border-radius:2px; flex:none; }
+
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:16px; overflow:auto; min-height:0; }
+  .panel h2{ font-family:var(--sans); font-weight:600; letter-spacing:-0.01em; font-size:21px; line-height:1.2; margin:0 0 4px; }
+  .panel .lead{ font-size:13px; color:var(--on-dark-dim); margin:0 0 14px; line-height:1.5; }
+  .rlist{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+  .rlist button{ width:100%; text-align:left; background:var(--panel-2); border:1px solid transparent; border-radius:2px; padding:9px 11px; cursor:pointer; display:grid; grid-template-columns:12px 1fr; gap:3px 10px; align-items:start; }
+  .rlist button:hover{ border-color:var(--line-strong); }
+  .rlist .dot{ width:10px; height:10px; border-radius:50%; margin-top:5px; }
+  .rlist .nm{ font-weight:600; font-size:14px; }
+  .rlist .ln{ grid-column:2; font-size:12.5px; color:var(--on-dark-dim); line-height:1.4; }
+  .back{ background:none; border:0; padding:0; font-size:13px; color:var(--on-dark-dim); cursor:pointer; margin-bottom:10px; }
+  .back:hover{ color:var(--on-dark); }
+  .badges{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px; }
+  .badge{ font-size:12px; border-radius:2px; padding:3px 10px; border:1px solid var(--line-strong); color:var(--on-dark-dim); }
+  .badge.tier{ color:var(--ocean-deep); border:0; font-weight:600; }
+  .summary{ font-size:14.5px; line-height:1.6; margin:0 0 14px; }
+  .figs{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+  .fig{ background:var(--panel-2); border-radius:2px; padding:10px; }
+  .fig b{ display:block; font-family:var(--mono); font-size:21px; font-weight:600; line-height:1.15; }
+  .fig span{ font-size:12px; color:var(--on-dark-dim); line-height:1.35; display:block; margin-top:3px; }
+  .where{ font-size:12.5px; color:var(--on-dark-faint); line-height:1.5; }
+
+  #view-history{ grid-template-columns:minmax(0,1fr) 340px; gap:12px; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:18px; min-height:0; overflow:auto; }
+  .card h2{ font-family:var(--sans); font-weight:600; letter-spacing:-0.01em; font-size:21px; margin:0 0 4px; }
+  .card p.lead{ font-size:13.5px; color:var(--on-dark-dim); margin:0 0 12px; max-width:70ch; line-height:1.5; }
+  .keys{ display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--on-dark-dim); margin-top:8px; }
+  .keys span{ display:inline-flex; align-items:center; gap:7px; }
+  .keys i{ width:18px; height:3px; border-radius:2px; display:inline-block; }
+  .bars{ display:grid; gap:12px; margin-top:6px; }
+  .bar .top{ display:flex; justify-content:space-between; font-size:13px; margin-bottom:5px; }
+  .bar .top b{ font-family:var(--mono); font-size:15px; }
+  .bar .track{ height:10px; background:var(--panel-2); border-radius:2px; overflow:hidden; }
+  .bar .fill{ height:100%; border-radius:2px; background:var(--cool); }
+  .bar.now .fill{ background:repeating-linear-gradient(90deg, var(--warm) 0 8px, #FF2A6D 8px 12px); }
+
+  #view-terms{ grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:12px; align-content:start; overflow:auto; }
+  dl{ margin:0; } dt{ font-weight:600; font-size:14.5px; margin-top:12px; } dt:first-child{ margin-top:0; }
+  dd{ margin:3px 0 0; font-size:13.5px; line-height:1.55; color:var(--on-dark-dim); }
+  .tierdef dt{ display:flex; align-items:center; gap:8px; }
+  .tierdef dt i{ width:10px; height:10px; border-radius:50%; }
+
+  @media (max-width: 860px){
+    html, body{ height:auto; }
+    .app{ height:auto; }
+    .brand{ font-size:19px; }
+    .map-body, #view-history{ grid-template-columns:1fr; }
+    .stage{ height:64vh; min-height:400px; }
+    .panel{ overflow:visible; }
+    .legend{ font-size:10.5px; padding:6px 8px; left:8px; right:8px; bottom:8px; display:flex; flex-wrap:wrap; gap:3px 10px; }
+    .legend .grp{ display:inline; margin:0 2px 0 0; font-size:10px; }
+    .legend .grp:not(:first-child){ padding-left:8px; border-left:1px solid var(--line-strong); }
+    .legend .icons{ display:contents; }
+    .legend .icons span{ gap:4px; }
+    .offmap{ bottom:auto; top:10px; left:10px; right:auto; }
+    .topbar{ flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:10px; }
+      .toolbar .chips{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px; }
+    .toolbar{ flex-direction:column; align-items:flex-start; }
+    .toolbar .chips, .toolbar .lens{ max-width:100%; }
+    .toolbar .lens{ overflow-x:auto; scrollbar-width:none; }
+    .lens button{ white-space:nowrap; flex:none; padding:6px 12px; }
+    .offmap{ max-width:160px; font-size:11px; }
+      .hero{ grid-template-columns:1fr 1fr; }
+    .gauge{ grid-column:1 / -1; }
+    .g-labels{ font-size:9.5px; }
+    .tgrid{ grid-template-columns:1fr; }
+    #view-week, .how-wrap, .ex-act{ grid-template-columns:1fr; }
+    .finder{ margin-left:0; width:100%; min-width:0; }
+    .nw-body{ grid-template-columns:1fr; }
+    .locator{ max-width:320px; }
+    .how-wrap, .tl-wrap{ min-height:auto; }
+      .wl li{ grid-template-columns:64px 1fr; }
+    #view-how{ grid-template-columns:1fr; }
+    .engine-wrap{ overflow-x:auto; margin:0 -18px; padding:0 18px; }
+    #engine{ min-height:0; min-width:720px; }
+    #engine text{ font-size:15px; }
+    .swipe-hint{ display:block; font-size:12px; color:var(--on-dark-faint); margin:2px 0 10px; }
+    .viewtabs button{ padding:8px 10px 9px; font-size:13.5px; }
+    .tphase{ overflow:visible; }
+    .phases{ grid-template-columns:repeat(4, minmax(118px,1fr)); overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px; }
+    .phase small{ display:block; margin-left:0; }
+    .zoom button{ font-size:11.5px; padding:4px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">El Niño Américas<small>The 2026–27 event and what it means for the hemisphere. Updated <span id="upd"></span>.</small></div>
+    <div class="hero">
+      <div class="gauge" id="gauge" role="group" aria-label="How strong is this El Niño?">
+        <div class="g-top"><span class="g-q">How strong is this El Niño?</span></div>
+        <div class="g-track">
+          <div class="g-bands"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span class="rec">Record</span></div>
+          <div class="g-range" id="g-range"></div>
+          <div class="g-labels" style="position:absolute;top:20px;left:0;right:0"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span>Record</span></div>
+          <i class="g-mk avg" id="g-avg"></i><i class="g-mk now" id="g-now"></i><i class="g-mk peak" id="g-peak"></i>
+        </div>
+        <div class="g-legend" id="g-legend"></div>
+      </div>
+      <div class="hcard"><b id="hc-odds"></b><span id="hc-odds-t"></span></div>
+      <div class="hcard"><b class="hot" id="hc-coast"></b><span id="hc-coast-t"></span></div>
+    </div>
+  </header>
+
+  <nav class="viewtabs" role="tablist" aria-label="Dashboard views">
+    <button role="tab" data-view="map" aria-selected="true">Map</button>
+    <button role="tab" data-view="week" aria-selected="false">This week <span class="tabbadge" id="tabbadge"></span></button>
+    <button role="tab" data-view="explained" aria-selected="false">Explained</button>
+    <button role="tab" data-view="history" aria-selected="false">History &amp; data</button>
+  </nav>
+
+  <section class="view on" id="view-map" role="tabpanel">
+    <div class="toolbar">
+      <div class="lens" role="group" aria-label="Color the map by">
+        <button data-lens="severity" aria-pressed="true">Hazard</button>
+        <button data-lens="risk" aria-pressed="false">Vulnerability</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="finder">
+        <input type="search" id="finder" placeholder="Find a country, U.S. state or city" aria-label="Find a country, U.S. state or city" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="finder-list">
+        <ul id="finder-list" role="listbox" hidden></ul>
+      </div>
+      <span id="phasechip"></span>
+      <button class="phasechip" id="jet-toggle" aria-pressed="false" hidden>Jet streams: typical winter pattern ×</button>
+    </div>
+    <div class="map-body">
+      <div class="stage">
+        <svg id="mapsvg" viewBox="0 0 480 588" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Map of the Americas shaded by El Niño impact. Each region below is a button.">
+          <defs>
+            <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="rgba(1,255,255,.07)" stroke-width="0.4"/></pattern>
+            <radialGradient id="vig-g" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fff" stop-opacity="1"/><stop offset="70%" stop-color="#fff" stop-opacity=".55"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <mask id="vignette" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1300" height="1400"><rect x="0" y="0" width="480" height="588" fill="url(#vig-g)"/></mask>
+            <radialGradient id="g-warm" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FF2A6D" stop-opacity="0.35"/>
+              <stop offset="60%" stop-color="#FF2A6D" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#FF2A6D" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="-400" y="-400" width="1300" height="1400" fill="#0B0D14"/>
+          <rect x="-400" y="-400" width="1300" height="1400" fill="url(#grid)" mask="url(#vignette)"/>
+          <g id="contours" aria-hidden="true" fill="none">
+            <ellipse cx="140" cy="334" rx="175" ry="60" fill="url(#g-warm)" stroke="none"/>
+            <ellipse cx="140" cy="334" rx="175" ry="60" stroke="rgba(255,42,109,.22)" stroke-width="0.8" vector-effect="non-scaling-stroke"/>
+            <ellipse cx="152" cy="336" rx="132" ry="44" stroke="rgba(255,42,109,.38)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+            <ellipse cx="166" cy="338" rx="90" ry="29" stroke="rgba(255,42,109,.58)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <ellipse cx="180" cy="340" rx="50" ry="15" stroke="rgba(255,42,109,.85)" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+            <ellipse class="ripple" cx="166" cy="338" rx="90" ry="29" stroke="rgba(255,42,109,.7)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <ellipse class="ripple r2" cx="166" cy="338" rx="90" ry="29" stroke="rgba(255,42,109,.7)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <ellipse cx="262" cy="355" rx="34" ry="50" stroke="rgba(255,42,109,.35)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+            <ellipse cx="258" cy="352" rx="18" ry="28" stroke="rgba(255,42,109,.65)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          </g>
+          <line x1="-400" y1="327.8" x2="900" y2="327.8" stroke="rgba(232,234,240,.35)" stroke-width="0.8" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>
+          <g id="deco" aria-hidden="true" font-family="Space Grotesk, Segoe UI, Helvetica, Arial, sans-serif" fill="rgba(232,234,240,.45)" style="transition:opacity .3s">
+            <text x="30" y="282" font-size="10">Pacific Ocean</text>
+            <text x="405" y="282" font-size="10">Atlantic Ocean</text>
+            <text x="8" y="336" font-size="7">Equator</text>
+          </g>
+          <text id="warm-label" aria-hidden="true" x="40" y="358" font-size="9" font-weight="600" fill="#FF7AA0" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" style="paint-order:stroke" stroke="#0B0D14" stroke-width="2.5">Warm Pacific water, ~+3°C above normal</text>
+          <g id="land" aria-hidden="true">
+<path class="land" data-country="Argentina" d="M316.9,555.1 L316.9,545.9 L320.5,550.9 L325.8,553.4 L331.6,554.4 L329.7,556.5 L316.9,555.1 Z M334.3,422.2 L335.9,418.9 L340.6,419.1 L348.8,426.7 L352.2,427.3 L361.4,432.0 L362.0,433.9 L358.0,440.2 L366.7,441.9 L370.0,441.2 L373.7,438.1 L374.4,434.4 L376.4,433.6 L378.4,436.0 L378.4,439.3 L372.2,443.3 L362.0,453.0 L358.5,470.4 L363.7,474.0 L363.1,476.8 L365.7,478.7 L365.5,480.7 L361.5,486.0 L355.5,488.2 L342.7,488.7 L343.5,496.3 L341.0,497.8 L336.8,498.3 L332.9,496.8 L331.3,497.9 L331.9,502.0 L334.6,503.3 L336.9,502.0 L338.1,504.1 L334.3,505.4 L331.0,508.0 L329.5,514.4 L325.6,514.4 L322.4,516.5 L321.2,519.6 L325.2,522.7 L329.1,523.5 L327.7,527.2 L322.9,529.6 L320.2,534.4 L316.5,536.1 L314.8,538.0 L316.1,542.3 L318.9,544.7 L303.4,543.3 L301.7,540.9 L301.8,537.8 L299.0,538.0 L297.6,536.5 L297.2,532.1 L300.4,530.3 L301.7,527.7 L301.2,525.6 L303.4,522.0 L304.9,516.6 L304.5,514.1 L306.2,513.3 L305.8,511.8 L303.9,510.9 L305.3,509.2 L303.4,507.6 L302.4,502.9 L304.1,502.0 L303.4,497.0 L305.5,489.0 L307.9,487.5 L306.7,479.7 L309.8,477.0 L309.7,473.5 L312.0,469.5 L312.0,465.6 L311.0,464.9 L309.1,457.7 L311.6,453.5 L311.2,449.5 L312.7,445.7 L318.3,439.2 L317.0,437.6 L317.9,436.3 L317.8,429.4 L322.2,427.3 L323.6,423.0 L323.1,422.0 L326.6,418.2 L331.9,419.2 L334.3,422.2 Z"/>
+          <path class="land" data-country="Belize" d="M233.2,253.2 L233.9,253.6 L235.4,251.1 L237.0,251.7 L235.9,259.2 L233.6,261.9 L232.4,261.9 L233.2,253.2 Z"/>
+          <path class="land" data-country="Bolivia" d="M335.9,418.9 L334.3,422.2 L331.9,419.2 L326.6,418.2 L323.1,422.0 L320.2,422.5 L316.4,412.2 L317.7,408.2 L315.5,406.4 L315.0,403.4 L312.9,400.6 L315.5,396.1 L313.8,392.6 L314.7,391.3 L314.0,389.7 L315.6,387.6 L315.9,381.2 L316.7,379.8 L313.2,373.1 L318.4,373.4 L325.0,368.9 L330.4,368.2 L330.1,375.7 L334.6,379.4 L339.2,380.1 L345.3,383.7 L347.8,383.6 L350.2,384.8 L351.3,390.2 L350.1,390.3 L351.6,395.1 L359.5,395.3 L359.4,399.3 L361.6,400.5 L362.6,403.1 L360.7,408.1 L361.1,410.5 L359.8,411.4 L359.8,410.1 L355.9,408.0 L345.0,409.1 L343.0,412.8 L341.3,420.0 L340.6,419.1 L335.9,418.9 Z"/>
+          <path class="land" data-country="Brazil" d="M372.2,443.3 L378.4,439.3 L378.4,436.0 L376.4,433.6 L374.4,434.4 L375.7,427.3 L374.2,426.5 L371.2,427.0 L369.5,420.4 L366.8,419.3 L365.1,420.1 L360.8,419.3 L361.0,413.7 L359.8,411.4 L361.1,410.5 L360.7,408.1 L362.6,403.1 L361.6,400.5 L359.4,399.3 L359.5,395.3 L351.6,395.1 L350.1,390.3 L351.3,390.2 L350.2,384.8 L347.8,383.6 L345.3,383.7 L339.2,380.1 L334.6,379.4 L330.1,375.7 L330.4,368.2 L325.0,368.9 L318.4,373.4 L309.0,373.4 L309.3,367.1 L305.9,369.5 L302.3,369.4 L300.7,367.2 L298.0,367.0 L298.9,365.2 L294.9,358.9 L296.0,358.2 L296.0,356.4 L298.5,355.2 L298.0,353.0 L299.4,349.6 L308.0,345.4 L311.7,345.6 L313.6,332.4 L313.0,330.0 L311.2,328.5 L311.2,325.5 L314.3,325.3 L314.5,323.7 L312.1,323.2 L312.0,320.6 L320.0,320.7 L321.4,319.3 L323.3,323.1 L324.1,322.6 L326.3,324.7 L329.5,324.5 L330.3,323.2 L335.1,321.6 L335.5,319.8 L338.5,318.6 L338.3,317.8 L334.8,317.4 L334.4,312.0 L332.5,310.9 L339.6,312.1 L348.3,309.0 L349.8,307.4 L349.3,306.2 L351.4,306.0 L352.4,307.0 L351.8,308.8 L354.2,311.3 L352.4,316.3 L353.8,320.3 L356.3,322.3 L358.3,322.5 L363.2,319.7 L368.7,320.2 L368.8,317.3 L372.4,317.3 L376.6,319.0 L377.8,317.9 L379.3,319.2 L381.3,318.9 L386.5,310.5 L387.9,310.3 L391.2,319.9 L393.4,320.6 L393.6,323.4 L390.5,326.8 L391.7,328.1 L399.0,328.7 L399.1,332.9 L402.3,330.2 L414.2,334.2 L416.2,336.6 L415.6,338.9 L420.3,337.6 L428.3,339.8 L434.5,339.7 L440.5,343.1 L445.8,347.7 L452.4,349.1 L453.9,350.4 L456.0,358.2 L454.4,365.0 L446.5,373.5 L440.8,381.8 L439.8,381.9 L438.7,384.9 L439.0,392.7 L437.4,401.8 L436.1,403.4 L435.4,409.0 L431.2,414.4 L430.5,418.7 L427.2,420.5 L426.2,422.9 L421.8,422.9 L415.3,424.5 L407.8,427.6 L403.0,430.9 L399.5,435.0 L398.9,438.1 L399.6,440.4 L397.9,446.6 L395.0,448.9 L390.5,456.2 L384.1,461.4 L382.2,465.3 L379.5,467.7 L378.4,465.3 L380.2,463.4 L377.8,460.6 L364.7,452.5 L362.0,453.0 L372.2,443.3 Z"/>
+          <path class="land" data-country="Canada" d="M340.2,135.4 L344.0,135.3 L340.5,137.3 L335.3,135.5 L334.3,134.1 L335.8,132.8 L337.3,134.8 L340.2,135.4 Z M337.6,123.0 L333.8,121.1 L340.6,121.8 L344.9,124.3 L337.6,123.0 Z M89.6,127.3 L82.9,125.4 L77.2,121.3 L73.0,120.6 L71.4,118.3 L71.8,117.4 L82.5,119.3 L85.9,122.7 L90.0,124.4 L91.7,126.7 L89.6,127.3 Z M365.4,121.3 L368.1,119.9 L370.9,120.8 L369.4,122.3 L373.1,123.4 L375.0,122.4 L379.1,123.7 L377.8,126.7 L380.7,126.0 L382.5,130.8 L380.7,134.4 L376.2,133.8 L377.1,130.4 L375.9,129.9 L371.2,133.5 L368.7,133.3 L371.6,131.4 L367.7,130.4 L355.3,130.5 L354.7,129.3 L357.2,127.8 L355.5,126.7 L358.9,124.2 L363.1,117.6 L365.7,115.2 L371.1,114.0 L365.4,121.3 Z M57.9,103.5 L56.6,108.2 L60.2,111.5 L58.6,111.5 L52.5,106.4 L52.0,103.3 L57.9,103.5 Z M271.6,72.3 L268.7,70.8 L270.5,69.2 L273.2,70.2 L271.6,72.3 Z M257.6,70.2 L254.7,70.1 L253.8,68.9 L256.9,67.0 L262.5,67.1 L262.4,67.9 L257.6,70.2 Z M249.8,57.5 L251.9,56.8 L263.5,60.6 L263.8,62.6 L266.9,62.3 L269.8,63.7 L266.2,65.0 L259.8,64.0 L257.5,62.1 L247.6,66.5 L246.1,64.0 L240.6,64.4 L244.2,62.4 L246.1,55.3 L249.0,55.7 L249.8,57.5 Z M282.6,49.7 L281.6,47.7 L283.3,45.3 L287.1,44.8 L290.3,45.9 L289.9,48.3 L287.2,49.5 L282.6,49.7 Z M203.5,42.8 L197.9,41.6 L194.6,42.0 L189.0,40.2 L195.5,37.1 L202.3,39.0 L206.0,41.4 L203.5,42.8 Z M226.9,44.0 L232.4,40.7 L237.3,43.4 L236.1,46.5 L240.1,49.3 L244.3,46.3 L247.3,42.7 L247.6,38.2 L259.5,39.1 L265.0,41.1 L265.2,43.2 L262.2,45.4 L265.1,47.6 L264.5,49.6 L256.5,52.5 L250.8,53.2 L246.5,51.9 L240.2,59.3 L235.4,62.1 L229.5,62.4 L226.3,64.1 L226.0,66.8 L221.3,67.4 L216.2,70.7 L211.8,75.4 L210.2,78.7 L210.0,83.5 L216.0,84.2 L219.8,91.2 L225.5,90.4 L233.1,92.2 L240.2,95.7 L249.7,98.6 L260.9,99.2 L260.2,102.8 L261.5,107.0 L264.5,111.6 L270.6,115.5 L273.7,114.2 L276.0,109.9 L273.8,103.4 L270.9,101.2 L277.5,99.3 L282.1,96.4 L284.4,93.5 L284.1,90.7 L281.3,87.2 L276.3,84.1 L281.2,79.7 L278.0,69.5 L280.8,68.5 L292.1,70.1 L295.5,69.0 L304.4,72.8 L305.6,74.4 L312.9,74.7 L314.2,83.4 L317.9,84.1 L320.9,86.5 L326.8,84.2 L333.5,77.7 L346.6,91.7 L344.9,94.3 L354.1,99.0 L363.2,101.4 L364.9,104.9 L368.1,105.4 L369.7,107.0 L370.0,111.7 L364.1,114.7 L357.3,116.1 L352.2,119.5 L345.2,120.2 L326.0,119.6 L322.6,122.6 L317.4,124.4 L306.7,133.7 L310.2,133.0 L316.8,127.6 L325.4,124.1 L331.5,123.7 L335.2,125.8 L331.3,128.5 L333.9,136.1 L339.3,138.2 L346.1,137.6 L350.2,132.9 L350.5,136.0 L353.1,137.5 L348.0,140.2 L334.9,144.3 L330.3,147.3 L327.2,147.0 L327.0,143.5 L334.1,140.1 L323.0,140.7 L320.3,138.4 L320.3,132.7 L318.5,131.5 L315.8,132.2 L314.4,131.1 L311.3,134.3 L308.6,139.4 L305.5,140.2 L305.1,141.2 L291.3,141.3 L283.3,147.0 L275.5,147.0 L273.6,147.6 L274.6,150.1 L259.2,155.0 L257.4,153.4 L261.5,147.2 L259.8,139.8 L255.5,137.9 L256.0,137.1 L254.3,136.6 L253.2,135.0 L251.3,135.3 L250.2,133.4 L235.8,127.6 L232.2,128.8 L225.8,127.7 L222.5,128.3 L211.4,126.1 L210.1,125.4 L209.4,123.1 L208.0,123.1 L208.0,124.7 L93.9,124.7 L83.0,118.8 L75.6,117.1 L73.3,113.4 L73.9,110.9 L68.6,109.1 L67.9,105.8 L62.9,102.8 L62.8,100.6 L65.1,98.6 L65.0,96.0 L58.0,93.4 L51.3,85.7 L42.6,80.0 L34.5,83.6 L27.9,79.1 L24.0,78.5 L24.0,39.6 L38.3,42.2 L46.9,39.2 L53.0,39.7 L65.9,36.9 L68.7,38.6 L71.8,37.6 L72.7,35.7 L75.5,36.1 L82.5,39.8 L87.9,37.0 L88.5,40.2 L93.5,39.5 L95.1,38.3 L100.0,38.5 L115.9,41.8 L125.6,42.2 L131.1,44.3 L125.3,46.4 L132.8,47.2 L147.3,46.0 L151.7,48.5 L156.2,46.4 L152.0,44.7 L154.6,43.2 L162.9,42.6 L170.3,45.9 L174.9,45.6 L182.2,47.4 L194.5,46.9 L194.1,44.3 L197.7,43.6 L204.1,45.0 L204.0,48.9 L206.7,45.6 L210.0,45.7 L211.8,41.5 L202.6,37.3 L203.0,32.7 L207.8,29.7 L213.2,30.4 L217.4,32.2 L223.0,36.9 L219.3,38.9 L226.9,39.7 L226.9,44.0 Z M154.5,30.8 L156.3,29.4 L167.5,29.4 L169.8,33.6 L184.1,37.6 L183.7,39.4 L176.9,39.7 L179.6,41.3 L178.2,42.8 L163.7,41.1 L133.5,43.7 L131.3,41.8 L125.7,40.7 L122.0,41.1 L117.0,37.8 L137.2,36.1 L129.3,35.2 L114.7,35.4 L112.5,33.9 L122.0,32.2 L108.5,31.2 L111.0,29.4 L153.4,29.4 L154.5,30.8 Z M293.9,30.3 L294.4,32.2 L302.1,31.2 L306.3,33.9 L316.2,35.5 L319.8,37.2 L323.7,41.0 L316.2,43.0 L332.3,46.6 L338.2,50.4 L344.7,50.7 L343.4,53.6 L336.2,58.4 L331.2,56.6 L324.7,52.6 L319.4,53.2 L318.9,55.5 L330.5,60.9 L333.1,65.0 L331.7,68.0 L316.3,63.6 L326.3,69.7 L327.0,71.1 L307.1,67.0 L302.1,65.0 L303.5,63.9 L291.4,59.7 L291.5,60.9 L279.6,61.6 L276.1,60.2 L278.9,57.1 L295.0,56.5 L293.6,55.0 L300.4,48.9 L299.3,47.1 L297.7,45.7 L291.4,43.7 L283.1,42.2 L285.7,41.2 L281.4,38.6 L274.5,37.0 L272.3,38.2 L264.9,38.7 L249.9,37.8 L234.6,36.0 L231.2,34.5 L235.5,32.6 L229.6,32.6 L228.6,29.4 L290.4,29.4 L293.9,30.3 Z M201.6,30.8 L194.9,32.4 L190.9,32.0 L183.7,29.4 L201.9,29.4 L201.6,30.8 Z M93.4,33.9 L91.2,32.1 L81.7,29.9 L82.3,29.4 L105.5,29.4 L104.2,30.1 L104.2,31.9 L93.4,33.9 Z"/>
+          <path class="land" data-country="Chile" d="M316.9,555.1 L323.7,555.2 L322.4,556.9 L318.9,558.2 L307.1,555.9 L297.8,551.4 L292.1,546.7 L306.7,551.8 L310.2,547.1 L313.9,545.4 L316.9,545.9 L316.9,555.1 Z M320.2,422.5 L323.1,422.0 L323.6,423.0 L322.2,427.3 L317.8,429.4 L317.9,436.3 L317.0,437.6 L318.3,439.2 L312.7,445.7 L311.2,449.5 L311.6,453.5 L309.1,457.7 L311.0,464.9 L312.0,465.6 L312.0,469.5 L309.7,473.5 L309.8,477.0 L306.7,479.7 L307.9,487.5 L305.5,489.0 L303.4,497.0 L304.1,502.0 L302.4,502.9 L303.4,507.6 L305.3,509.2 L303.9,510.9 L305.8,511.8 L306.2,513.3 L304.5,514.1 L304.9,516.6 L303.4,522.0 L301.2,525.6 L301.7,527.7 L300.4,530.3 L297.2,532.1 L297.6,536.5 L299.0,538.0 L301.8,537.8 L301.7,540.9 L303.4,543.3 L317.1,544.5 L313.5,544.5 L307.8,547.0 L307.1,550.8 L305.4,550.9 L300.8,549.6 L291.0,544.3 L289.7,541.7 L290.8,539.3 L288.8,536.5 L288.2,529.5 L290.0,525.5 L294.3,522.3 L288.1,521.1 L292.0,517.4 L293.4,510.5 L298.0,512.0 L300.1,503.4 L297.4,502.3 L296.1,507.5 L293.5,506.9 L296.2,493.3 L298.1,490.4 L296.5,481.7 L298.3,481.6 L305.4,462.1 L304.4,455.9 L305.6,452.5 L305.1,447.4 L307.5,442.3 L310.9,416.4 L309.7,403.8 L311.8,402.7 L312.9,400.6 L315.0,403.4 L315.5,406.4 L317.7,408.2 L316.4,412.2 L320.2,422.5 Z"/>
+          <path class="land" data-country="Colombia" d="M285.4,326.0 L284.3,326.7 L280.8,326.1 L279.8,324.3 L274.9,322.0 L274.4,320.7 L275.9,320.4 L275.7,318.4 L276.7,316.9 L278.7,316.6 L282.0,311.8 L280.5,310.8 L281.3,308.4 L280.3,304.6 L281.2,303.5 L280.6,300.0 L278.9,297.8 L279.4,295.8 L280.8,296.1 L281.5,294.9 L281.1,291.8 L283.2,292.0 L288.0,288.6 L288.8,283.7 L291.1,281.8 L293.7,281.7 L294.0,280.9 L297.2,281.2 L304.1,276.2 L305.5,276.5 L306.6,277.6 L305.8,279.0 L303.2,279.6 L299.3,284.4 L297.7,289.8 L299.8,290.1 L301.2,292.9 L301.2,297.0 L303.2,298.8 L310.9,298.9 L313.8,302.5 L320.7,301.8 L322.2,302.5 L320.2,309.1 L322.3,314.0 L320.2,316.1 L322.8,318.4 L324.1,322.6 L323.3,323.1 L321.4,319.3 L320.0,320.7 L312.0,320.6 L312.1,323.2 L314.5,323.7 L314.3,325.3 L311.2,325.5 L311.2,328.5 L313.0,330.0 L313.6,332.4 L311.7,345.6 L309.6,343.4 L308.4,343.3 L311.1,339.0 L307.9,337.1 L298.7,337.3 L296.2,333.0 L290.3,328.0 L289.2,328.4 L285.4,326.0 Z"/>
+          <path class="land" data-country="Costa Rica" d="M255.8,292.7 L255.0,291.9 L255.3,290.2 L251.2,287.9 L249.8,286.0 L249.3,288.1 L247.0,286.6 L247.0,283.2 L245.8,282.6 L247.4,281.3 L254.2,283.3 L255.2,282.4 L259.8,288.1 L258.2,288.5 L259.1,290.8 L258.1,293.7 L255.8,292.7 Z"/>
+          <path class="land" data-country="Cuba" d="M267.7,232.0 L273.2,234.9 L277.0,234.5 L284.5,239.9 L288.3,240.7 L288.0,241.8 L291.0,242.0 L294.1,243.7 L293.6,244.7 L290.9,245.2 L279.4,245.5 L282.2,243.2 L277.9,241.8 L275.5,238.2 L273.2,238.4 L261.3,235.0 L262.9,233.9 L258.8,233.7 L253.6,237.0 L249.8,237.0 L254.7,233.3 L260.9,231.7 L267.7,232.0 Z"/>
+          <path class="land" data-country="Dominican Republic" d="M308.0,245.4 L311.5,246.3 L312.2,247.8 L314.5,247.7 L314.3,249.0 L318.2,250.6 L316.6,252.3 L311.5,251.4 L309.1,252.4 L308.5,251.4 L307.2,252.0 L305.5,254.8 L304.5,254.2 L303.3,250.6 L304.3,249.9 L304.2,246.1 L308.0,245.4 Z"/>
+          <path class="land" data-country="Ecuador" d="M271.2,338.8 L270.3,337.0 L268.7,338.9 L266.3,337.1 L267.1,335.9 L266.4,332.1 L267.8,331.5 L270.1,326.3 L269.9,324.6 L274.9,322.0 L279.8,324.3 L280.8,326.1 L284.3,326.7 L285.4,326.0 L289.2,328.4 L289.8,331.5 L288.5,334.2 L284.0,338.6 L279.1,340.2 L275.8,346.6 L273.5,348.3 L271.8,346.2 L268.4,346.1 L268.3,344.6 L269.5,343.6 L269.0,341.9 L271.2,338.8 Z"/>
+          <path class="land" data-country="El Salvador" d="M237.8,273.3 L235.4,273.2 L228.8,270.8 L231.8,268.0 L235.3,270.4 L238.0,270.2 L237.8,273.3 Z"/>
+          <path class="land" data-country="Guatemala" d="M222.3,269.2 L220.0,267.5 L220.0,264.5 L222.0,261.2 L227.3,261.2 L227.4,259.7 L223.2,256.3 L225.1,256.2 L225.1,253.9 L232.7,254.0 L232.4,261.9 L236.5,262.6 L232.7,265.3 L232.7,266.9 L228.8,270.8 L222.3,269.2 Z"/>
+          <path class="land" data-country="Guyana" d="M358.5,297.3 L358.6,299.4 L360.2,299.5 L364.0,303.0 L363.3,306.7 L360.9,307.8 L360.3,310.9 L362.1,313.9 L363.5,313.9 L366.5,319.9 L363.2,319.7 L358.3,322.5 L356.3,322.3 L353.8,320.3 L352.4,316.3 L354.2,311.3 L351.8,308.8 L352.4,307.0 L351.4,306.0 L349.3,306.2 L346.5,303.1 L347.6,301.9 L347.5,300.0 L351.1,298.6 L349.7,297.0 L350.0,295.5 L353.3,293.1 L358.5,297.3 Z"/>
+          <path class="land" data-country="Haiti" d="M304.2,246.1 L304.3,249.9 L303.3,250.6 L304.3,253.0 L297.1,252.3 L295.2,253.0 L293.0,251.7 L293.3,250.4 L300.2,251.3 L301.7,250.4 L299.8,248.6 L299.8,247.0 L297.2,246.4 L298.2,245.2 L304.2,246.1 Z"/>
+          <path class="land" data-country="Honduras" d="M238.2,272.3 L238.0,270.2 L235.3,270.4 L231.8,268.0 L232.7,265.3 L236.5,262.6 L249.8,261.5 L252.3,262.1 L257.3,265.6 L252.0,267.2 L250.0,266.5 L246.4,270.4 L245.2,269.6 L244.3,270.7 L242.5,270.8 L242.6,272.8 L240.2,273.9 L238.2,272.3 Z"/>
+          <path class="land" data-country="Jamaica" d="M283.0,251.5 L285.8,253.6 L281.7,254.4 L277.0,252.2 L277.5,251.3 L283.0,251.5 Z"/>
+          <path class="land" data-country="Mexico" d="M197.6,227.2 L196.9,234.7 L197.6,237.0 L199.7,242.2 L205.0,249.7 L209.3,250.8 L211.0,252.6 L223.4,249.5 L226.0,247.8 L228.0,240.7 L235.2,238.7 L241.3,238.5 L242.3,239.4 L242.1,241.3 L238.9,246.3 L239.7,247.1 L238.1,252.1 L237.0,251.0 L235.4,251.1 L233.9,253.6 L225.1,253.9 L225.1,256.2 L223.2,256.3 L227.4,259.7 L227.3,261.2 L222.0,261.2 L220.0,264.5 L220.0,267.5 L213.3,261.7 L209.9,260.6 L202.3,262.9 L184.7,256.6 L180.3,253.5 L173.8,251.9 L167.7,247.7 L164.6,243.1 L166.0,242.7 L166.5,239.0 L163.4,233.4 L153.7,223.4 L150.1,221.7 L149.4,220.7 L150.0,218.2 L145.5,215.2 L144.5,212.3 L142.3,212.0 L138.0,207.8 L134.1,200.2 L134.2,198.6 L127.5,196.0 L126.9,197.7 L127.9,202.8 L140.5,217.3 L144.4,227.1 L146.4,227.2 L149.5,230.9 L147.0,233.2 L145.9,230.7 L138.2,225.2 L137.7,220.0 L128.8,215.3 L126.4,212.9 L128.4,212.8 L129.9,211.2 L130.0,209.4 L124.5,205.3 L117.9,192.9 L127.7,192.2 L127.4,193.0 L142.9,197.9 L154.3,197.9 L154.3,196.2 L161.4,196.2 L167.5,200.8 L169.9,205.2 L172.0,206.5 L175.4,207.7 L178.0,204.4 L181.3,204.3 L184.2,206.0 L190.1,213.6 L192.2,218.5 L199.9,220.5 L197.6,227.2 Z"/>
+          <path class="land" data-country="Nicaragua" d="M238.8,274.3 L242.6,272.8 L242.5,270.8 L244.3,270.7 L245.2,269.6 L246.4,270.4 L250.0,266.5 L252.0,267.2 L257.3,265.6 L255.8,271.5 L256.0,276.3 L254.4,280.6 L255.2,282.4 L254.2,283.3 L251.0,281.8 L246.8,281.8 L238.8,274.3 Z"/>
+          <path class="land" data-country="Panama" d="M276.7,294.4 L277.7,293.3 L273.8,290.5 L272.0,290.7 L271.2,292.2 L268.7,293.4 L268.3,294.2 L270.2,296.5 L268.5,297.6 L266.6,297.8 L265.9,295.4 L264.0,295.8 L263.2,294.1 L258.7,293.4 L258.5,294.3 L258.1,293.7 L259.1,290.8 L258.2,288.5 L259.8,288.1 L261.2,290.5 L263.2,290.3 L264.3,291.3 L272.0,287.9 L278.2,289.4 L281.1,291.8 L281.5,294.9 L280.8,296.1 L279.4,295.8 L278.9,297.8 L276.7,294.4 Z"/>
+          <path class="land" data-country="Paraguay" d="M343.0,412.8 L345.0,409.1 L355.9,408.0 L359.8,410.1 L361.0,413.7 L360.8,419.3 L365.1,420.1 L366.8,419.3 L369.5,420.4 L371.2,427.0 L374.2,426.5 L375.7,427.3 L373.7,438.1 L370.0,441.2 L366.7,441.9 L358.0,440.2 L362.0,433.9 L361.4,432.0 L352.2,427.3 L348.8,426.7 L341.3,420.0 L343.0,412.8 Z"/>
+          <path class="land" data-country="Peru" d="M311.8,402.7 L309.7,403.8 L305.6,401.4 L305.3,399.7 L297.1,395.5 L286.6,388.5 L284.9,385.0 L285.6,383.8 L271.2,357.6 L265.1,353.2 L266.4,351.3 L264.4,347.4 L265.7,344.5 L269.0,341.9 L269.5,343.6 L268.3,344.6 L268.4,346.1 L271.8,346.2 L273.5,348.3 L275.8,346.6 L279.1,340.2 L284.0,338.6 L288.5,334.2 L289.8,331.5 L289.2,328.4 L290.3,328.0 L296.2,333.0 L298.7,337.3 L307.9,337.1 L311.1,339.0 L308.4,343.3 L309.6,343.4 L311.7,345.6 L308.0,345.4 L299.4,349.6 L298.0,353.0 L298.5,355.2 L296.0,356.4 L296.0,358.2 L294.9,358.9 L298.9,365.2 L298.0,367.0 L300.7,367.2 L302.3,369.4 L305.9,369.5 L309.3,367.1 L309.0,373.4 L313.2,373.1 L316.7,379.8 L315.9,381.2 L315.6,387.6 L314.0,389.7 L314.7,391.3 L313.8,392.6 L315.5,396.1 L311.8,402.7 Z"/>
+          <path class="land" data-country="Puerto Rico" d="M329.4,252.2 L328.3,253.3 L322.8,253.4 L323.2,251.0 L329.4,252.2 Z"/>
+          <path class="land" data-country="Suriname" d="M368.9,303.8 L372.7,302.8 L377.1,303.9 L375.0,307.5 L375.3,310.3 L376.9,312.8 L374.8,318.2 L368.8,317.3 L368.7,320.2 L366.5,319.9 L363.5,313.9 L362.1,313.9 L360.3,310.9 L360.9,307.8 L363.3,306.7 L364.0,303.0 L368.9,303.8 Z"/>
+          <path class="land" data-country="The Bahamas" d="M279.3,229.5 L276.8,225.9 L277.6,223.3 L278.9,223.4 L280.3,229.3 L279.3,229.5 Z M274.7,218.3 L274.4,216.7 L279.0,216.5 L279.2,217.6 L274.7,218.3 Z M281.8,220.5 L281.1,217.8 L279.3,215.7 L282.5,217.6 L281.8,220.5 Z"/>
+          <path class="land" data-country="Trinidad and Tobago" d="M348.6,282.8 L348.5,285.9 L344.3,285.9 L345.5,284.8 L345.4,283.2 L348.6,282.8 Z"/>
+          <path class="land" data-country="United States of America" d="M210.1,125.4 L211.4,126.1 L222.5,128.3 L225.8,127.7 L232.2,128.8 L235.8,127.6 L250.2,133.4 L251.3,135.3 L253.2,135.0 L254.3,136.6 L256.0,137.1 L255.5,137.9 L259.8,139.8 L261.5,147.2 L257.4,153.4 L259.2,155.0 L274.6,150.1 L273.6,147.6 L275.5,147.0 L283.3,147.0 L291.3,141.3 L305.1,141.2 L305.5,140.2 L308.6,139.4 L311.3,134.3 L314.4,131.1 L315.8,132.2 L318.5,131.5 L320.3,132.7 L320.3,138.4 L323.7,142.1 L310.8,146.7 L307.9,150.1 L307.9,152.3 L309.2,154.5 L310.9,154.6 L310.5,153.1 L311.7,154.0 L311.4,155.2 L296.0,158.1 L302.1,157.4 L303.3,158.1 L297.5,159.4 L295.0,158.9 L293.8,160.0 L295.0,160.2 L294.1,163.2 L291.1,166.4 L288.6,164.1 L290.5,168.6 L286.9,173.5 L287.8,170.5 L285.7,169.0 L285.2,165.5 L284.4,167.3 L285.3,169.9 L282.6,169.3 L285.4,170.6 L285.6,174.6 L286.8,174.8 L287.8,180.4 L285.1,183.5 L280.9,184.7 L278.2,187.2 L274.1,189.0 L273.5,190.3 L269.0,193.0 L264.7,197.5 L264.1,200.4 L264.8,203.3 L270.0,216.4 L269.7,220.8 L268.7,223.3 L267.4,223.8 L265.4,223.3 L259.1,213.8 L258.5,212.2 L259.3,209.4 L258.2,207.2 L253.4,203.1 L249.3,204.9 L244.0,201.8 L232.5,202.1 L230.9,202.8 L232.4,206.4 L231.6,206.9 L230.1,206.3 L225.6,207.0 L222.5,204.8 L218.9,205.3 L215.9,204.3 L209.9,205.6 L199.9,212.4 L198.9,217.1 L199.9,220.5 L198.3,220.7 L192.2,218.5 L190.1,213.6 L184.2,206.0 L181.3,204.3 L178.0,204.4 L175.4,207.7 L172.0,206.5 L169.9,205.2 L167.5,200.8 L161.4,196.2 L154.3,196.2 L154.3,197.9 L142.9,197.9 L127.4,193.0 L127.7,192.2 L117.9,192.9 L117.2,190.8 L112.6,187.9 L112.1,186.7 L103.5,184.3 L103.0,182.1 L99.0,177.9 L95.8,171.2 L90.8,166.3 L90.2,163.0 L88.0,160.7 L88.8,153.7 L87.5,150.5 L89.1,146.6 L90.1,139.1 L89.3,133.5 L86.8,128.1 L87.3,127.3 L93.3,128.7 L95.5,132.6 L96.5,131.5 L94.4,124.7 L208.0,124.7 L208.0,123.1 L209.4,123.1 L210.1,125.4 Z M27.9,79.1 L34.5,83.6 L42.6,80.0 L51.3,85.7 L58.0,93.4 L65.0,96.0 L65.1,98.6 L62.8,100.6 L57.0,97.8 L55.8,94.2 L50.5,90.8 L48.3,86.9 L37.8,86.5 L33.0,85.3 L24.5,81.0 L24.0,80.9 L24.0,78.5 L27.9,79.1 Z"/>
+          <path class="land" data-country="Uruguay" d="M364.7,452.5 L377.8,460.6 L380.2,463.4 L378.4,465.3 L379.5,467.7 L377.7,470.3 L373.1,472.6 L367.8,472.2 L364.0,470.4 L361.3,470.6 L358.8,468.3 L362.0,453.0 L364.7,452.5 Z"/>
+          <path class="land" data-country="Venezuela" d="M305.7,279.9 L303.3,280.4 L304.6,282.3 L304.6,284.5 L302.7,286.9 L304.3,290.2 L306.1,289.9 L307.0,286.9 L305.7,285.4 L305.5,282.3 L310.6,280.6 L310.1,278.7 L311.5,277.4 L313.0,280.3 L315.8,280.3 L318.5,282.6 L318.7,284.0 L326.7,283.6 L329.1,285.5 L332.2,286.0 L334.5,284.7 L334.6,283.7 L344.6,283.3 L341.1,284.6 L342.5,286.5 L345.8,286.8 L348.9,288.9 L349.5,292.2 L353.3,293.1 L350.0,295.5 L349.7,297.0 L351.1,298.6 L347.5,300.0 L347.6,301.9 L346.5,303.1 L349.8,307.4 L348.3,309.0 L339.6,312.1 L332.5,310.9 L334.4,312.0 L334.8,317.4 L338.3,317.8 L338.5,318.6 L335.5,319.8 L335.1,321.6 L330.3,323.2 L329.5,324.5 L326.3,324.7 L324.1,322.6 L322.8,318.4 L320.2,316.1 L322.3,314.0 L320.2,309.1 L322.2,302.5 L320.7,301.8 L313.8,302.5 L310.9,298.9 L303.2,298.8 L301.2,297.0 L301.2,292.9 L299.8,290.1 L297.7,289.8 L299.3,284.4 L303.2,279.6 L305.8,279.0 L305.7,279.9 Z"/>
+          </g>
+          <g id="states" aria-hidden="true">
+<path class="state" data-region="gulf" data-state="Alabama" d="M247.2,182.8 L248.9,191.6 L250.2,194.1 L249.5,194.6 L249.1,195.8 L249.7,199.3 L239.0,199.3 L240.0,201.7 L238.8,202.4 L237.8,201.7 L237.3,200.6 L236.8,202.1 L235.8,201.9 L235.5,195.6 L237.0,183.2 L236.6,182.7 L247.2,182.8 Z"/>
+<path class="state" data-region="sw-us" data-state="Arizona" d="M151.0,197.9 L142.7,197.9 L127.4,193.1 L127.7,192.2 L128.8,191.6 L128.5,190.9 L128.0,190.9 L127.7,189.3 L128.5,188.7 L128.5,187.1 L130.1,185.6 L128.1,183.2 L128.3,182.1 L127.7,178.1 L129.2,178.0 L130.1,178.5 L130.5,177.8 L130.5,174.4 L151.0,174.4 L151.0,197.9 Z"/>
+<path class="state" data-region="gulf" data-state="Florida" d="M249.7,199.3 L250.2,200.5 L261.1,201.1 L261.3,202.0 L261.8,201.9 L262.2,200.0 L264.3,200.5 L265.1,204.3 L268.1,209.8 L267.9,211.3 L270.1,216.7 L269.6,221.1 L268.2,223.3 L265.8,223.6 L264.7,220.7 L263.3,220.7 L261.8,217.9 L261.8,216.4 L261.3,216.2 L261.0,216.9 L259.2,214.0 L260.4,212.4 L259.1,213.0 L258.5,212.2 L259.4,208.0 L258.7,207.0 L256.3,205.4 L255.3,203.9 L253.7,203.0 L252.3,203.2 L252.4,203.8 L248.4,204.7 L248.0,203.7 L244.4,201.9 L239.4,202.3 L240.0,201.7 L239.0,199.3 L249.7,199.3 Z"/>
+<path class="state" data-region="pnw" data-state="Idaho" d="M122.3,128.9 L123.6,130.1 L123.6,131.2 L125.3,131.9 L128.2,134.5 L129.4,134.5 L128.7,137.0 L129.1,137.6 L128.4,138.1 L128.5,138.9 L129.3,139.4 L130.7,138.4 L131.5,138.8 L131.8,139.9 L132.9,141.0 L132.9,141.8 L134.3,142.2 L135.3,143.8 L137.9,143.1 L140.5,143.1 L141.4,142.3 L142.8,143.4 L142.8,153.7 L118.3,153.7 L118.3,146.1 L118.8,144.8 L117.4,143.8 L120.6,138.7 L119.3,137.9 L118.2,135.7 L118.2,124.7 L122.3,124.7 L122.3,128.9 Z"/>
+<path class="state" data-region="ohio" data-state="Indiana" d="M250.5,154.7 L250.1,165.9 L250.5,167.0 L247.9,167.2 L248.0,168.1 L246.3,169.1 L245.4,170.4 L244.4,169.6 L243.5,170.1 L243.5,170.6 L242.6,170.7 L242.3,170.3 L241.0,171.2 L239.0,170.4 L237.3,171.1 L237.6,169.1 L239.5,167.0 L238.9,165.4 L239.3,164.7 L239.3,154.9 L250.5,154.7 Z"/>
+<path class="state" data-region="ohio" data-state="Kentucky" d="M255.1,167.7 L257.3,167.7 L258.4,167.1 L259.6,168.5 L259.5,169.8 L260.0,170.6 L260.8,171.7 L262.1,172.2 L257.4,175.5 L255.1,176.1 L237.1,175.8 L237.2,176.5 L231.6,176.5 L231.8,176.0 L232.4,176.2 L232.5,174.3 L233.2,173.5 L235.1,174.1 L235.7,173.8 L235.4,172.8 L237.1,172.4 L236.7,171.7 L237.7,170.7 L239.0,170.4 L241.0,171.2 L242.3,170.3 L242.6,170.7 L243.5,170.6 L243.5,170.1 L244.4,169.6 L245.4,170.4 L246.3,169.1 L248.0,168.1 L247.9,167.2 L250.5,167.0 L250.5,165.7 L252.0,165.7 L252.9,166.9 L255.1,167.7 Z"/>
+<path class="state" data-region="gulf" data-state="Louisiana" d="M224.4,191.0 L225.1,194.2 L223.4,196.7 L223.0,196.6 L222.5,199.3 L230.2,199.3 L229.8,200.7 L231.1,202.7 L229.8,203.7 L230.8,203.9 L231.3,203.3 L232.1,203.9 L231.5,204.7 L230.6,204.5 L230.4,205.4 L233.3,206.8 L232.6,207.5 L231.9,207.4 L231.3,206.7 L229.8,206.3 L229.8,205.6 L229.1,205.8 L228.8,206.9 L226.9,206.4 L225.9,207.2 L224.7,206.8 L224.2,205.8 L222.9,205.4 L222.5,204.5 L221.5,204.6 L221.4,204.1 L219.7,205.4 L216.0,204.4 L213.4,204.7 L213.1,204.3 L214.0,202.8 L213.9,201.0 L214.7,199.5 L213.5,196.1 L212.6,195.2 L212.6,190.9 L224.4,191.0 Z"/>
+<path class="state" data-region="gulf" data-state="Mississippi" d="M237.0,183.2 L235.5,195.6 L235.8,201.9 L233.9,201.7 L231.1,202.7 L229.8,200.7 L230.2,199.3 L222.5,199.3 L223.0,196.6 L223.4,196.7 L225.1,194.2 L225.1,193.0 L224.4,192.5 L224.9,189.2 L224.1,188.7 L225.5,186.7 L225.3,186.3 L226.9,185.1 L226.8,184.3 L228.2,183.1 L227.9,182.7 L235.5,182.7 L237.0,183.2 Z"/>
+<path class="state" data-region="sw-us" data-state="New Mexico" d="M175.8,174.4 L175.6,195.1 L161.0,195.1 L161.4,196.0 L154.5,196.0 L154.5,197.9 L151.0,197.9 L151.0,174.4 L175.8,174.4 Z"/>
+<path class="state" data-region="ohio" data-state="Ohio" d="M268.1,159.3 L267.5,159.6 L267.8,160.7 L266.8,163.2 L265.2,164.5 L263.3,165.0 L262.5,166.7 L261.9,166.0 L260.7,168.4 L259.6,168.5 L258.4,167.1 L257.3,167.7 L255.1,167.7 L252.9,166.9 L252.0,165.7 L250.5,165.7 L250.5,155.0 L256.0,154.8 L260.0,156.3 L263.1,155.8 L268.1,153.8 L268.1,159.3 Z"/>
+<path class="state" data-region="pnw" data-state="Oregon" d="M94.2,136.8 L94.7,138.5 L96.9,139.0 L98.6,138.3 L101.2,138.8 L105.2,138.3 L110.2,137.1 L118.7,137.2 L120.2,138.2 L120.6,138.7 L117.4,143.8 L118.8,144.8 L118.3,146.1 L118.3,153.7 L88.8,153.7 L88.2,153.2 L88.0,151.0 L87.4,150.2 L89.0,146.2 L89.7,140.7 L89.7,137.4 L89.9,136.7 L91.5,136.0 L94.2,136.8 Z"/>
+<path class="state" data-region="gulf" data-state="Texas" d="M188.1,176.5 L188.1,184.5 L189.4,185.3 L191.2,185.2 L191.5,186.0 L195.7,186.4 L196.9,187.5 L197.6,186.9 L199.7,187.9 L200.8,187.0 L203.1,188.2 L203.9,187.5 L207.7,187.0 L211.2,188.7 L212.6,188.7 L212.6,195.2 L213.5,196.1 L214.7,199.5 L213.9,201.0 L214.0,202.8 L213.1,204.3 L213.4,204.7 L210.6,205.3 L209.9,205.0 L209.7,204.3 L208.6,205.3 L209.1,206.3 L207.1,208.1 L204.6,209.2 L201.8,208.8 L202.9,209.9 L201.4,210.0 L198.2,214.9 L198.7,214.8 L198.2,216.5 L199.6,220.0 L198.3,220.5 L197.8,219.9 L195.5,219.8 L191.5,217.8 L190.4,215.8 L190.3,213.9 L186.9,210.6 L185.4,207.1 L182.4,204.4 L178.6,204.0 L177.4,204.5 L175.4,207.6 L174.7,207.6 L169.7,204.9 L168.1,201.1 L160.9,195.6 L161.0,195.1 L175.6,195.1 L175.7,176.5 L188.1,176.5 Z"/>
+<path class="state" data-region="pnw" data-state="Washington" d="M118.2,135.7 L118.7,137.2 L110.2,137.1 L101.2,138.8 L99.8,138.3 L96.9,139.0 L94.7,138.5 L94.2,136.8 L89.4,135.8 L90.1,134.9 L89.3,134.0 L87.9,129.9 L87.1,129.3 L86.8,128.1 L87.2,127.3 L89.7,128.2 L94.6,128.5 L95.3,129.4 L95.8,129.3 L96.1,131.7 L96.5,131.5 L96.2,129.7 L96.9,128.7 L96.4,128.3 L95.9,125.7 L94.6,125.1 L94.8,124.7 L118.2,124.7 L118.2,135.7 Z"/>
+<path class="state" data-region="ohio" data-state="West Virginia" d="M268.1,163.1 L272.4,163.1 L272.3,165.3 L273.9,164.2 L275.3,163.7 L276.5,164.0 L277.7,163.3 L279.1,163.6 L279.6,164.8 L279.1,165.6 L277.0,164.2 L276.8,165.4 L274.9,167.1 L274.3,166.7 L273.0,168.6 L271.7,167.8 L269.0,171.6 L269.0,172.3 L263.3,173.6 L260.0,170.6 L259.5,169.8 L259.6,168.5 L260.7,168.4 L261.9,166.0 L262.5,166.7 L263.3,165.0 L265.2,164.5 L266.8,163.2 L267.8,160.7 L267.5,159.6 L268.1,159.3 L268.1,163.1 Z"/>
+          </g>
+          <g id="markers"></g>
+          <g id="pings" aria-hidden="true"></g>
+        </svg>
+        <canvas id="wind-layer" aria-hidden="true" hidden></canvas>
+        <div class="zoom" role="group" aria-label="Zoom to area">
+          <button data-zoom="all" aria-pressed="true">All Americas</button>
+          <button data-zoom="north" aria-pressed="false">North America</button>
+          <button data-zoom="central" aria-pressed="false">Central &amp; Caribbean</button>
+          <button data-zoom="south" aria-pressed="false">South America</button>
+          <div class="zstep"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div>
+        </div>
+        <div class="pz-hint" id="pz-hint">Drag to move · scroll or pinch to zoom</div>
+        <div class="legend" id="legend"></div>
+        <button class="offmap" id="offmap" hidden>↙ The warm Pacific water driving these shifts is south of this view. Show it</button>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="view" id="view-explained" role="tabpanel">
+    <div class="how-wrap">
+    <div class="card how-main">
+      <div class="how-head">
+        <div>
+          <h2>How warm water in the Pacific changes weather across the Americas</h2>
+          <p class="lead">A slice through the equatorial Pacific, from Indonesia to South America. Drag the slider or tap a button to compare.</p>
+        </div>
+        <div class="how-ctrl">
+          <div class="lens" role="group" aria-label="Ocean state">
+            <button data-engine="0" aria-pressed="false">Normal year</button>
+            <button data-engine="1" aria-pressed="true">El Niño year</button>
+          </div>
+          <input type="range" id="engine-t" min="0" max="100" value="100" aria-label="Blend from normal conditions to El Niño">
+        </div>
+      </div>
+      <div class="engine-wrap"><svg id="engine" viewBox="0 0 900 410" role="img" aria-label="Cross-section of the Pacific showing trade winds, warm surface water, the thermocline and where storms form" font-family="Space Grotesk, Segoe UI, Helvetica, Arial, sans-serif">
+        <defs>
+          <linearGradient id="e-warm" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FF2A6D" stop-opacity=".85"/><stop offset="1" stop-color="#FF7A00" stop-opacity=".75"/></linearGradient>
+          <marker id="e-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgba(232,234,240,.7)"/></marker>
+          <marker id="e-arrow-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#01FFFF"/></marker>
+          <marker id="e-arrow-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFD700"/></marker>
+        </defs>
+      </svg></div>
+      <p class="swipe-hint">Swipe sideways to see the whole ocean →</p>
+      <div class="how-cap"><b id="engine-cap-title"></b><p id="engine-cap"></p></div>
+    </div>
+    <div class="card how-side">
+      <div class="rgroup" style="margin-top:0">Where this slice runs</div>
+          <div class="locator">
+            <svg id="locator" viewBox="0 196 480 262" role="img" aria-label="Locator map: the cross-section runs along the equator across the Pacific to South America">
+              <rect x="-10" y="180" width="500" height="300" fill="#0B0D14"/>
+              <g id="loc-land"></g>
+              <rect id="loc-band" x="0" y="320.8" width="262" height="14" rx="2"/>
+              <text x="6" y="315" font-size="15" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" fill="rgba(232,234,240,.7)">← to Indonesia</text>
+              <text id="loc-lab" x="10" y="355" font-size="15" font-family="Space Grotesk, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">The slice shown here</text>
+            </svg>
+          </div>
+      <h2 style="margin-top:14px">From the ocean to your weather</h2>
+      <ol class="how-steps">
+        <li><b>The storms move.</b> Towering storms follow the warm water east, pumping huge amounts of heat into the atmosphere over the central Pacific.</li>
+        <li><b>The jet streams bend.</b> That heat reshapes the winds high above. In winter, the southern (subtropical) jet stream strengthens and runs across the southern U.S., while the northern jet tends to stay farther north.</li>
+        <li><b>The Americas feel it.</b> Storm tracks follow the jets: a wetter U.S. South, a drier north. Sinking dry air brings drought to Central America and the Amazon, while warm water right off the coast soaks Ecuador and Peru.</li>
+      </ol>
+      <p class="caveat">This shows the typical El Niño pattern. Each winter's details differ, which is why the map talks about odds.</p>
+      <p class="caveat"><span id="seesaw-line"></span> <button class="clearphase" id="how-seesaw">See the numbers</button></p>
+      <button class="showmap" id="jet-show" style="margin-top:auto;margin-bottom:8px">Show the jet streams on the map →</button>
+      <button class="showmap" id="engine-tomap" style="margin-top:0">See the impacts on the map →</button>
+    </div>
+    </div>
+    <div class="tl-wrap">
+    <div class="tintro">
+      <h2>Where this El Niño is in its life cycle</h2>
+      <p>El Niño events tend to follow the same four phases. Dates are typical; every event runs a little differently. Each phase shows what happened or is expected in 2026.</p>
+    </div>
+    <div class="tgrid" id="timeline"></div>
+    </div>
+    <div class="ex-act">
+    <div class="card wl-dates">
+      <h2>Coming up</h2>
+      <p class="lead">Dated moments that change decisions. Tap a place to see it on the map.</p>
+      <ol class="wl" id="coming"></ol>
+    </div>
+    <div class="card wl-aa">
+      <h2>Early action already triggered</h2>
+      <p class="lead">Pre-arranged funding released on forecasts, before the worst impacts.</p>
+      <ul class="aa">
+        <li><b>$10.5M</b><div>UN CERF anticipatory frameworks in <b>Guatemala, Honduras and El Salvador</b>, to protect up to 145,000 people (March 2026). <a href="https://www.preventionweb.net/publication/documents-and-publications/el-nino-2026-closing-window-anticipatory-action-latin" target="_blank" rel="noopener noreferrer">Source</a></div></li>
+        <li><b>22,000+</b><div>people covered by Red Cross drought Early Action Protocols activated in <b>El Salvador, Guatemala and Colombia</b> (June 11). <a href="https://www.ifrc.org/press-release/red-cross-activates-early-action-protocols-first-signs-drought-el-salvador-guatemala" target="_blank" rel="noopener noreferrer">IFRC</a></div></li>
+        <li><b>$3.8M</b><div>WFP anticipatory plan in <b>Honduras, Guatemala and El Salvador</b> (cash, grain and weather monitoring) for 75,000+ people. <a href="https://www.undrr.org/news/impact-el-nino-will-be-shaped-what-we-decide-today" target="_blank" rel="noopener noreferrer">UNDRR</a></div></li>
+        <li><b>22</b><div>countries with active or developing frameworks and $37.8M pre-arranged (March 2026). Frameworks for <b>Ecuador, Peru, Colombia, Bolivia and Venezuela</b> were flagged as underfunded, with preparation windows closing before the rains. <a href="https://www.anticipation-hub.org/news/el-nino-2026-a-closing-window-for-anticipatory-action-in-latin-america-and-the-caribbean" target="_blank" rel="noopener noreferrer">Anticipation Hub</a></div></li>
+      </ul>
+      <p class="caveat">Gap to watch: the triggered money so far is concentrated in Central America, while the coastal flood risk in Peru and Ecuador is now the most acute.</p>
+    </div>
+    </div>
+  </section>
+
+
+  <section class="view" id="view-week" role="tabpanel">
+    <div class="card news" id="news"></div>
+  </section>
+
+  <section class="view" id="view-history" role="tabpanel">
+    <div class="card">
+      <h2>NOAA's forecast puts this event past every one since 1950</h2>
+      <p class="lead" id="h-lead"></p>
+      <svg viewBox="0 0 820 300" width="100%" role="img" aria-label="Line chart of RONI for 1982 to 83, 1997 to 98, 2015 to 16 and 2026, with NOAA's forecast for 2026">
+        <g id="h-grid" font-family="JetBrains Mono, ui-monospace, Menlo, monospace" font-size="10.5" fill="rgba(232,234,240,.45)"></g>
+        <g id="h-lines"></g>
+      </svg>
+      <div class="keys">
+        <span><i style="background:#FF2A6D"></i>2026–27, observed then NOAA forecast</span>
+        <span><span class="band-key"></span>NOAA's likely range</span>
+        <span><i style="background:#8A96B0"></i>1982–83, current record</span>
+        <span><i style="background:var(--amber)"></i>1997–98</span>
+        <span><i style="background:var(--cool)"></i>2015–16</span>
+      </div>
+      <p class="caveat" id="h-cav"></p>
+    </div>
+    <div class="card">
+      <h2>Peak strength by event</h2>
+      <p class="lead">Highest three-month RONI reached. 2026–27 is NOAA's median forecast.</p>
+      <div class="bars" id="bars"></div>
+      <p class="caveat" id="peak-cav"></p>
+      <h2 style="margin-top:22px">What past events cost</h2>
+      <p class="lead">Sourced historical figures. Tap a place to see it on the map.</p>
+      <ul class="costlist">
+        <li><b>~4.5%</b><span>of <button data-costgo="peru">Peru's</button> GDP lost in 1997–98 (about 7% in 1982–83)</span></li>
+        <li><b>4.8%</b><span>of <button data-costgo="nw-sa">Ecuador's</button> GDP in farm damage alone, 1997–98</span></li>
+        <li><b>−80%</b><span><button data-costgo="peru-fishery">Peru's anchovy</button> catch in 1997–98</span></li>
+        <li><b>−20%</b><span><button data-costgo="panama">Panama Canal</button> transits in the 2023–24 drought</span></li>
+        <li><b>$6.6B</b><span>in 1998 El Niño damage across Argentina, Peru and Ecuador (IDB)</span></li>
+      </ul>
+      <p class="caveat">What past events cost, not a forecast. Losses depend on preparation as much as on ocean temperature.</p>
+    </div>
+    <div class="terms-wrap">
+    <div class="card export">
+      <h2>Take the data with you</h2>
+      <p class="lead">The numbers behind this dashboard, free to reuse with credit to the original sources listed in each file.</p>
+      <div class="exp-btns">
+        <button class="showmap" data-export="csv">⬇ RONI history and forecast (CSV)</button>
+        <button class="showmap" data-export="json">⬇ Regional risk matrix (JSON)</button>
+      </div>
+      <p class="caveat" id="exp-status" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h2>What the numbers mean</h2>
+      <dl>
+        <dt>Niño 3.4</dt><dd>A patch of the central and eastern equatorial Pacific (5°N to 5°S, 170°W to 120°W). Its temperature best predicts El Niño's weather effects around the world.</dd>
+        <dt>Niño 1+2 (the coastal index)</dt><dd>The patch of ocean right off Ecuador and northern Peru. It drives those countries' floods far more directly than Niño 3.4 does, which is why Peru's El Niño commission (ENFEN) tracks it separately. The two can differ: a "coastal El Niño" can happen with little warming in the central Pacific.</dd>
+        <dt>This week's reading</dt><dd id="dd-weekly"></dd>
+        <dt>RONI (Relative Oceanic Niño Index)</dt><dd>NOAA's official index since February 2026. It averages Niño 3.4 over three months and subtracts the warming of the whole tropical ocean, so events from different decades compare fairly. "Very strong" means +2.0°C or more.</dd>
+        <dt>ONI (the older index)</dt><dd id="dd-oni"></dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h2>Why the outlooks say "favors"</h2>
+      <dl>
+        <dt>El Niño shifts the odds</dt><dd>It tilts the atmosphere toward certain patterns, which makes some outcomes much more likely. It doesn't guarantee any one region's winter. NOAA notes that impacts are more likely in an event this strong, though not guaranteed.</dd>
+        <dt>Happening now vs. outlook</dt><dd>"Happening now" regions have impacts already reported by agencies or news outlets. "Outlook" regions describe what El Niño tends to bring in the coming months. Peru shows why the label matters: its deadly floods earlier this year came from a separate coastal El Niño, while this event's early rains have now begun and its main flood season is still ahead.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h2>How regions are ranked</h2>
+      <dl class="tierdef">
+        <dt><i style="background:var(--crit)"></i>Critical risk</dt><dd>Lives, or the livelihoods of millions of people, at serious risk.</dd>
+        <dt><i style="background:var(--high)"></i>High risk</dt><dd>Widespread flood, drought or wildfire damage is likely.</dd>
+        <dt><i style="background:var(--mod)"></i>Moderate risk</dt><dd>Noticeable disruption to water, farming or daily life is favored.</dd>
+        <dt><i style="background:var(--watch)"></i>Watch</dt><dd>A mild shift from normal. Worth knowing, unlikely to be severe.</dd>
+        <dt><i style="background:var(--helps)"></i>Benefit</dt><dd>A separate scale: places where El Niño tends to improve conditions, like drought relief or fewer hurricanes.</dd>
+      </dl>
+      <p class="lead" style="margin-top:12px">This ranking is an editorial summary of reported and expected impacts, not an official NOAA classification.</p>
+    </div>
+    <div class="card">
+      <h2>Sources and updates</h2>
+      <p class="lead"><span id="src-lead"></span> Additional context from IRI. Current impacts from UN OCHA, Guatemala's SESAN, Peru's ENFEN, the Caribbean Institute for Meteorology and Hydrology, the Panama Canal Authority's advisories and Colombia's grid operator, as reported by news outlets. Vulnerability scores from INFORM's Latin America and Caribbean index (JRC and UN partners, latest regional release 2020); hunger figures from IPC. Early-action data from UN OCHA/CERF, IFRC, WFP and the Anticipation Hub. Regional outlooks summarized from NOAA and regional briefings. This is a personal reference project, not affiliated with NOAA. The data is a snapshot, refreshed roughly weekly.</p>
+    </div>
+    </div>
+  </section>
+
+
+</div>
+
+<script>
+(function(){
+  var NS = 'http://www.w3.org/2000/svg';
+
+  // =====================================================================
+  // WEEKLY UPDATE BLOCK
+  // Each week: update LIVE and RONI here, then NEWS, SEESAW and any dated
+  // text in regions / SOURCES / CHAIN / HUNGER further down. The header,
+  // gauge, chart, captions, "Coming up", timeline and exports all read
+  // from this block, so they never need hand-editing.
+  // =====================================================================
+  var LIVE = {
+    updated:'Oct 13', updatedLong:'Oct 13, 2026', updatedISO:'2026-10-13',
+    // NOAA CPC weekly Niño 3.4 on the relative (RONI) scale, from the Monday ENSO update PDF; raw = traditional weekly value
+    weekly:{ v:2.3, week:'Sept 30', raw:3.2 },
+    // ONI (older index) for the latest observed RONI season
+    oni:2.16,
+    // NOAA's chance that a 3-month RONI season reaches +2.5°C or more (beyond any event since 1950), from the monthly ENSO discussion
+    record:{ pct:83, season:'OND', issued:'Oct 8' },
+    outlookIssued:'October 2026',
+    coastal:{ big:'Extraordinary', text:'warming off Peru and Ecuador, the driver of coastal floods' },
+    phaseNow:'Ecuador and Peru are on rain alert, and drought impacts are reported in the Dry Corridor, the Amazon and the Caribbean.',
+    seesawLine:'The same shift in winds explains this year\'s hurricane see-saw: the Atlantic\'s first hurricane came only on Oct 8, while the eastern Pacific has had 10.',
+    // "Coming up" list in Explained. go = region id for the Map button; src = [link text, url]
+    coming:[
+      { t:'Oct 15', b:'Peru\'s next ENFEN communiqué', d:'on the coastal El Niño, last rated 88% likely to be "extraordinary" in October and 85% in November.', who:['NGO','Policy'], go:'peru', src:['ENFEN','https://enfen.imarpe.gob.pe/comunicados/'] },
+      { t:'Oct 15', b:'Panama Canal adds a 33rd daily transit slot', d:'after raising the draft limit back to 49 ft on Sept 28. A water deficit remains in the watershed.', who:['Supply chain'], go:'panama', src:['Source','https://www.hellenicshippingnews.com/panama-canal-announces-increase-in-draft-and-daily-transit/'] },
+      { t:'Oct–Dec', b:'Above-normal rain forecast for Peru\'s north and central coast.', d:'ENFEN urges authorities at every level to apply INDECI\'s risk scenarios now.', who:['NGO','Policy'], go:'peru', src:['Source','https://agendapais.com/actualidad/enfen-alerta-el-nino-extraordinario-hasta-2027/'] },
+      { t:'Nov 12', b:'NOAA\'s next monthly ENSO update', d:'(second Thursday of each month): new odds for the peak and a possible record.', who:['All'], src:['NOAA CPC','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'] },
+      { t:'Nov 30', b:'Atlantic and Pacific hurricane seasons end:', d:'final tally for this year\'s see-saw.', who:['Supply chain'], go:'atlantic' },
+      { t:'Dec–Apr', b:'Colombia power-rationing risk window', d:'around Bogotá, per the grid operator XM, when the dry season meets low reservoirs.', who:['Supply chain','Policy'], go:'colombia-grid', src:['Source','https://www.riotimesonline.com/colombia-el-guavio-chivor-maintenance-el-nino-blackouts-2026'] },
+      { t:'Jan–Apr', b:'Peak flood season on the coasts of Peru and Ecuador,', d:'historically when the worst floods have hit.', who:['NGO'], go:'nw-sa' },
+      { t:'Jan–Apr', b:'Panama\'s dry season, the real test for the canal.', d:'El Niño tends to weaken the following dry season; the canal\'s summer cuts were meant partly to protect water for it.', who:['Supply chain'], go:'panama', src:['Source','https://blogs.tradlinx.com/panama-canal-eases-restrictions-what-changes-for-october-and-november-cargo/'] }
+    ]
+  };
+  // NOAA RONI (°C). s26 = observed seasons so far; fc = official RONI outlook percentiles by season index
+  // (https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/outlook/index.php). Observed: RONI.ascii.txt
+  var RONI = {
+    seasons:['DJF','JFM','FMA','MAM','AMJ','MJJ','JJA','JAS','ASO','SON','OND','NDJ','DJF (+1)','JFM (+1)','FMA (+1)','MAM (+1)'],
+    s82:[0.11,0.22,0.23,0.46,0.74,0.84,0.89,1.14,1.64,2.03,2.24,2.36,2.40,2.15,1.67,1.30],
+    s97:[-0.21,-0.03,0.17,0.47,0.83,1.20,1.50,1.84,2.07,2.22,2.25,2.28,2.13,1.82,1.22,0.81],
+    s15:[0.54,0.47,0.59,0.72,0.89,1.02,1.27,1.54,1.80,2.03,2.18,2.25,2.14,1.81,1.30,0.65],
+    s26:[-0.91,-0.76,-0.44,-0.04,0.49,0.97,1.36,1.69],
+    fc:[ { i:9, med:2.47, p5:2.18, p25:2.35, p75:2.59, p95:2.76 },
+         { i:10, med:2.74, p5:2.25, p25:2.54, p75:2.94, p95:3.23 },
+         { i:11, med:2.65, p5:2.00, p25:2.39, p75:2.92, p95:3.31 },
+         { i:12, med:2.36, p5:1.58, p25:2.04, p75:2.68, p95:3.14 } ]
+  };
+  // ===================== end of weekly update block =====================
+
+  var SEASON_SHORT = { DJF:'Dec–Feb', JFM:'Jan–Mar', FMA:'Feb–Apr', MAM:'Mar–May', AMJ:'Apr–Jun', MJJ:'May–Jul', JJA:'Jun–Aug', JAS:'Jul–Sep', ASO:'Aug–Oct', SON:'Sep–Nov', OND:'Oct–Dec', NDJ:'Nov–Jan' };
+  var SEASON_LONG = { DJF:'December to February', JFM:'January to March', FMA:'February to April', MAM:'March to May', AMJ:'April to June', MJJ:'May to July', JJA:'June to August', JAS:'July to September', ASO:'August to October', SON:'September to November', OND:'October to December', NDJ:'November to January' };
+  function sCode(i){ return RONI.seasons[i].split(' ')[0]; }
+  function num(v, d){ return (v>=0?'+':'−')+Math.abs(v).toFixed(d==null?2:d); }
+  function sgn(v, d){ return num(v, d)+'°C'; }
+  function aN(n){ return /^(8|11|18)/.test(String(n)) ? 'an' : 'a'; }
+  function roniCat(v){ return v>=2.5 ? 'Record' : v>=2 ? 'Very strong' : v>=1.5 ? 'Strong' : v>=1 ? 'Moderate' : v>=0.5 ? 'Weak' : 'Neutral'; }
+  function lastObs(){ var i = RONI.s26.length-1; return { i:i, v:RONI.s26[i], code:sCode(i) }; }
+  function peakFc(){ return RONI.fc.reduce(function(a, b){ return b.med > a.med ? b : a; }); }
+  (function renderLive(){
+    function $id(id){ return document.getElementById(id); }
+    var Lo = lastObs(), Pk = peakFc(), W = LIVE.weekly, pk = sCode(Pk.i);
+    function pos(v){ return Math.max(0, Math.min(100, (v-0.5)/2.5*100)); }
+    $id('upd').textContent = LIVE.updated;
+    var rg = $id('g-range'); rg.style.left = pos(Pk.p5).toFixed(1)+'%'; rg.style.width = (pos(Pk.p75)-pos(Pk.p5)).toFixed(1)+'%';
+    rg.title = 'NOAA forecast range for '+SEASON_SHORT[pk]+' (95% chance above the left edge, 25% chance beyond the right)';
+    $id('g-avg').style.left = pos(Lo.v).toFixed(1)+'%'; $id('g-now').style.left = pos(W.v).toFixed(1)+'%'; $id('g-peak').style.left = pos(Pk.med).toFixed(1)+'%';
+    var nowCat = roniCat(W.v) + (W.v>=2.5 ? ' territory' : ' range');
+    $id('g-legend').innerHTML = '<span><i class="avg"></i>'+SEASON_SHORT[Lo.code]+' average <b>'+roniCat(Lo.v)+'</b></span>'+
+      '<span><i class="now"></i>This week <b>'+nowCat+'</b></span>'+
+      '<span><i class="peak"></i>Forecast peak, '+SEASON_SHORT[pk]+' <b>'+roniCat(Pk.med)+'</b></span>';
+    $id('gauge').setAttribute('aria-label', 'How strong is this El Niño? '+SEASON_LONG[Lo.code]+' average '+sgn(Lo.v)+', '+roniCat(Lo.v).toLowerCase()+'. This week '+sgn(W.v,1)+', '+nowCat.toLowerCase()+'. Forecast peak '+sgn(Pk.med)+' for '+SEASON_LONG[pk]+', '+roniCat(Pk.med).toLowerCase()+'.');
+    $id('hc-odds').textContent = LIVE.record.pct+'%';
+    $id('hc-odds-t').textContent = 'chance this becomes the strongest El Niño since 1950';
+    $id('hc-coast').textContent = LIVE.coastal.big; $id('hc-coast-t').textContent = LIVE.coastal.text;
+    $id('seesaw-line').textContent = LIVE.seesawLine;
+    $id('coming').innerHTML = LIVE.coming.map(function(c){
+      return '<li><time>'+c.t+'</time><div><b>'+c.b+'</b>'+(c.d ? ' '+c.d : '')+' '+(c.who||[]).map(function(w){ return '<span class="who">'+w+'</span>'; }).join(' ')+
+        (c.go ? ' <button data-goto="'+c.go+'">Map</button>' : '')+(c.src ? ' <a href="'+c.src[1]+'" target="_blank" rel="noopener noreferrer">'+c.src[0]+'</a>' : '')+'</div></li>';
+    }).join('');
+    var v97 = RONI.s97[Lo.i], d97 = Lo.v - v97;
+    $id('h-lead').textContent = 'Three-month averages on NOAA\'s official index (RONI), so every event is measured the same way. 2026 climbed out of La Niña faster than any past event; by '+SEASON_LONG[Lo.code]+' it stood at '+sgn(Lo.v)+', '+(d97<0 ? (d97>-0.3 ? 'just behind' : 'behind') : 'ahead of')+' 1997 at the same point ('+sgn(v97)+'). The dashed line is NOAA\'s median forecast.';
+    $id('h-cav').textContent = 'Shaded area: NOAA\'s middle 50% of outcomes. For '+SEASON_LONG[pk]+', NOAA gives a 95% chance of at least '+sgn(Pk.p5)+' and a 25% chance of '+sgn(Pk.p75)+' or more (the bar). This week\'s single reading ('+sgn(W.v,1)+') isn\'t plotted, because one week swings more than a three-month average.';
+    $id('peak-cav').textContent = 'NOAA gives '+aN(LIVE.record.pct)+' '+LIVE.record.pct+'% chance that the '+SEASON_LONG[LIVE.record.season]+' average reaches +2.5°C or more, beyond any event since 1950 (outlook of '+LIVE.record.issued+').';
+    $id('dd-weekly').textContent = 'NOAA\'s weekly Niño 3.4 value on the same relative scale as RONI: '+sgn(W.v,1)+' for the week of '+W.week+'. It shows where the ocean is right now, but one week swings more than a three-month average, so it isn\'t used to rank events. The older, raw weekly figure reads higher, about '+sgn(W.raw,1)+'.';
+    $id('dd-oni').textContent = 'The same three-month average without removing background warming. It reads higher for recent events: '+sgn(LIVE.oni)+' for '+SEASON_LONG[Lo.code]+' 2026, versus '+sgn(Lo.v)+' on RONI.';
+    $id('src-lead').textContent = 'Index values from NOAA\'s Climate Prediction Center: the RONI record (1950 through the '+SEASON_LONG[Lo.code]+' 2026 season), the official RONI outlook issued '+LIVE.outlookIssued+', and weekly Niño 3.4 readings through the week of '+W.week+'.';
+  })();
+  var TIER = {
+    critical:{ label:'Critical', badge:'Critical risk', color:'var(--crit)', hex:'#FF2A6D', rank:0, r:7.5 },
+    high:{ label:'High', badge:'High risk', color:'var(--high)', hex:'#FF7A00', rank:1, r:6.5 },
+    moderate:{ label:'Moderate', badge:'Moderate risk', color:'var(--mod)', hex:'#FFD700', rank:2, r:5.5 },
+    watch:{ label:'Watch', badge:'Watch', color:'var(--watch)', hex:'#8A96B0', rank:3, r:5 },
+    helps:{ label:'Benefits', badge:'Benefit', color:'var(--helps)', hex:'#01FFFF', rank:4, r:5.5 }
+  };
+  var RISKS = ['critical','high','moderate','watch'];
+  var RAIN = {
+    drier:{ label:'Drier than normal favored', short:'Drier', color:'var(--amber)', icon:'sun' },
+    wetter:{ label:'Wetter than normal favored', short:'Wetter', color:'var(--cool)', icon:'drop' },
+    much:{ label:'Much wetter, flood risk', short:'Flood risk', color:'var(--cool-bright)', icon:'wave' }
+  };
+  // zoom boxes keep part of the warm equatorial Pacific in view where possible
+  var ZOOM = { all:[0,0,480,588], north:[40,70,320,190], central:[125,188,290,178], south:[150,262,330,318] };
+  var WARM_POS = { all:[40,314], central:[140,318], south:[154,362] };
+
+  var regions = [
+    { id:'peru', name:'Peru', short:'Peru', x:282.5, y:377.5, side:'l', tier:'critical', status:'now', rain:'much', zoom:'south',
+      countries:['Peru'],
+      line:'Coastal El Niño rated "extraordinary"; early rains already breaking records.',
+      summary:'Peru\'s flood risk is driven by the warm water right off its coast (the Niño 1+2 region), which Peru\'s official El Niño commission, ENFEN, now expects to be "extraordinary" through January 2027. ENFEN forecasts above-normal rain on the north and central coast from October to December, and the rains have started early. A separate coastal El Niño already caused deadly floods from December to February; the main rainy season peaks from January to April.',
+      figs:[['88%','chance of an "extraordinary" coastal El Niño in October (ENFEN, Sept 28)'],['Oct 15','next ENFEN official update']] },
+    { id:'dry-corridor', name:'Central American Dry Corridor', short:'Dry Corridor', x:240.7, y:269.3, side:'l', tier:'critical', status:'now', rain:'drier', zoom:'central',
+      countries:['Honduras','Guatemala','El Salvador','Nicaragua','Belize','Costa Rica','Panama'],
+      line:'Harvests already failing; millions facing acute hunger.',
+      summary:'Drought linked to El Niño is already under way. A UN-reported assessment found nearly all surveyed maize farmers lost their spring (Primera) harvest, with near-total losses in eastern El Salvador, eastern Guatemala and southern Honduras. The next harvest now depends on autumn rains that El Niño tends to suppress. FEWS NET now names El Niño the main driver of hunger in Central America, with needs peaking in the March to August 2027 lean season.',
+      figs:[['3.2M','in acute food insecurity in Guatemala, Jul to Sep'],['1.8M','in Honduras, possibly 2.2M by year-end']] },
+    { id:'north-sa', name:'Amazon and northern South America', short:'Amazon basin', x:358.5, y:315.3, side:'r', tier:'high', status:'now', rain:'drier', zoom:'south',
+      countries:['Venezuela','Colombia','Guyana','Suriname','Brazil'],
+      line:'Fires and falling rivers already reported; drought likely to deepen.',
+      summary:'Dry conditions are already hitting the Brazilian Amazon: rivers are dropping early, wildfire smoke blanketed Manaus in September, and by Oct 1 Amazonas state had declared a drought emergency in 22 of its 62 municipalities. El Niño generally dries Colombia, Venezuela and the Guianas too, and Brazilian agencies have warned the drought could rival or exceed 2015.',
+      figs:[['22 of 62','Amazonas state municipalities in drought emergency (Oct 1)'],['18','more on alert']] },
+    { id:'nw-sa', name:'Coastal Ecuador', short:'Coastal Ecuador', x:270.6, y:336.9, side:'l', tier:'high', status:'outlook', rain:'much', zoom:'south',
+      countries:['Ecuador'],
+      line:'Flood alert for Oct 10–15; the main rainy season runs December to April.',
+      summary:'Ecuador\'s El Niño committee (ERFEN) issued a heavy-rain and flood alert for Oct 10 to 15 in Esmeraldas, Manabí, Santo Domingo de los Tsáchilas, Los Ríos and Guayas, with sea temperatures off the coast up to +4.7°C above normal. Strong El Niños historically bring heavy rain, flooding and landslides to the Pacific coast, mostly in the December to April rainy season. The driver is the same coastal warming (Niño 1+2) that Peru\'s ENFEN rates "extraordinary".',
+      figs:[['+4.7°C','sea temperature anomaly off the coast (ERFEN, Oct 7)'],['Oct 10–15','heavy-rain and flood alert, five coastal provinces']] },
+    { id:'gulf', name:'U.S. Gulf Coast', short:'Gulf Coast', x:221.0, y:205.5, side:'r', tier:'high', status:'outlook', rain:'much', zoom:'north',
+      states:true,
+      line:'Strongly favors a cooler, stormier winter.',
+      summary:'One of the most reliable El Niño responses anywhere. An energized subtropical jet strongly favors a cooler, stormier winter, historically delivered in multi-day storm episodes.',
+      figs:[['130–180%','of normal winter rain in past strong events']] },
+    { id:'caribbean', name:'Caribbean and Greater Antilles', short:'Caribbean', x:274.3, y:238.7, side:'l', tier:'moderate', status:'now', rain:'drier', zoom:'central',
+      countries:['Cuba','Jamaica','Dominican Republic','The Bahamas','Puerto Rico'],
+      line:'Drought and water rationing already under way; likely to persist into 2027.',
+      summary:'Drought is already causing water restrictions in Jamaica and rationing in Puerto Rico, and St. Thomas in the U.S. Virgin Islands reached exceptional drought in early October. El Niño wasn\'t the main cause at first, but regional forecasters expect below-normal rainfall across most of the Caribbean into early 2027. One nuance: in winter, Cuba and the Bahamas often turn wetter during El Niño, as the southern storm track reaches them.',
+      figs:[] },
+    { id:'haiti', name:'Haiti', short:'Haiti', x:301.4, y:249.4, side:'r', tier:'moderate', status:'outlook', rain:'drier', zoom:'central',
+      countries:['Haiti'],
+      line:'Same drier outlook as its neighbors, landing on the region\'s most vulnerable population.',
+      summary:'The weather signal here is no worse than elsewhere in the Caribbean: El Niño favors a drier season. What makes Haiti different is who it lands on. More than half the population already faces crisis-level hunger, over 1.4 million people have been displaced by armed violence, and the south is still recovering from Hurricane Melissa in late 2025. INFORM rates Haiti the highest-risk country in Latin America and the Caribbean.',
+      figs:[['52%','of Haitians (5.83M) in crisis-level hunger or worse (IPC, 2026)'],['1.8M','in emergency-level hunger']] },
+    { id:'panama', name:'Panama Canal', short:'Panama Canal', x:271.5, y:290.0, side:'r', tier:'moderate', status:'now', rain:'drier', zoom:'central',
+      line:'Limits eased for now; the January–April dry season is the real test.',
+      summary:'The canal\'s locks run on rainwater stored in Gatun Lake. After tightening limits in steps over the summer, the canal authority raised the maximum draft for its largest locks back to 49 ft on Sept 28 and adds a 33rd daily slot from Oct 15, as near-average rain let the lake recover. A cut to 47.5 ft planned for Oct 1 was postponed on Sept 4. A water deficit remains, though, and El Niño tends to weaken the January to April dry season, when the canal\'s water is scarcest.',
+      figs:[['49 ft','maximum draft for the largest locks since Sept 28, back to its late-July level'],['33','daily transit slots from Oct 15, up from 32']] },
+    { id:'colombia-grid', name:'Colombia water and power', short:'Colombia grid', x:294.4, y:308.3, side:'l', tier:'high', status:'now', rain:'drier', zoom:'south',
+      line:'Water rationing in Medellín; power-rationing risk Dec–Apr.',
+      summary:'Colombia gets most of its electricity from hydropower, so falling reservoirs threaten both taps and lights. Medellín began water rationing in September, while Bogotá\'s main supply, the Chingaza system, was still 92% full on Oct 9. The grid operator has warned of a power-rationing risk around Bogotá from December to April, and projects national reservoirs could fall to 36% by April 2027 in a dry scenario. Maintenance at the country\'s largest dam was postponed on Sept 26 to reduce that risk.',
+      figs:[['~65–70%','of Colombia\'s electricity comes from hydropower'],['Dec–Apr','window of highest power-rationing risk']] },
+    { id:'peru-fishery', name:'Peru anchovy fishery', short:'Anchovy fishery', x:253.5, y:366.0, side:'l', tier:'high', status:'now', rain:null, icon:'wave', zoom:'south',
+      line:'Season cut short by warm water; fishmeal prices at record highs.',
+      summary:'Warm coastal water pushed anchovy deeper and filled catches with juveniles, so Peru suspended and then cancelled the rest of its first 2026 season. Peru\'s anchovy is the world\'s largest single-species fishery and supplies about a fifth of global fishmeal, a key feed for fish farms worldwide.',
+      figs:[['1M+ t','of anchovy quota left uncaught'],['$2,500/t','record fishmeal price']] },
+    { id:'south-sa', name:'Southern South America', short:'Chile & Argentina', x:335.9, y:472.8, side:'l', tier:'moderate', status:'outlook', rain:'wetter', zoom:'south',
+      countries:['Chile','Argentina','Uruguay'],
+      line:'Wetter than normal favored across Chile, Argentina and Uruguay.',
+      summary:'Above-normal rainfall is favored across southern South America. That can help farming, but it raises local flood risk along rivers. Upstream in southern Brazil, MetSul expects up to 300–500 mm of rain in October around the headwaters of the Uruguay River, which flows on to Argentina and Uruguay.',
+      figs:[] },
+    { id:'pnw', name:'Pacific Northwest', short:'Pacific Northwest', x:96.6, y:130.5, side:'r', tier:'watch', status:'outlook', rain:'drier', zoom:'north',
+      states:true,
+      line:'Leans drier and milder as storms track farther south.',
+      summary:'Tends to run drier and milder than average, as the winter storm track shifts south toward California. Lower mountain snowpack is a common knock-on effect.',
+      figs:[] },
+    { id:'ohio', name:'Ohio Valley', short:'Ohio Valley', x:251.8, y:165.7, side:'r', tier:'watch', status:'outlook', rain:'drier', zoom:'north',
+      states:true,
+      line:'Leans drier than average.',
+      summary:'Tends to run drier than average as the jet stream reorganizes and storms favor the southern U.S. instead.',
+      figs:[] },
+    { id:'sw-us', name:'Southwestern U.S.', short:'Southwest U.S.', x:155.3, y:186.9, side:'l', tier:'helps', status:'outlook', rain:'wetter', zoom:'north',
+      states:true,
+      line:'Best odds of drought relief in years.',
+      summary:'Arizona and New Mexico lean toward above-median rain this winter, the best drought-relief opportunity for the Colorado River basin since 2019–20.',
+      figs:[['50–60%','chance of above-median rain']] },
+    { id:'atlantic', name:'Atlantic hurricane basin', short:'Atlantic: quiet', x:385.1, y:236.6, side:'r', tier:'helps', status:'now', rain:null, icon:'storm', zoom:'all', seesaw:true,
+      line:'One hurricane so far: the latest first hurricane of the satellite era.',
+      summary:'El Niño strengthens the winds high over the tropical Atlantic, and that wind shear tears storms apart before they can organize. After eight tropical storms, the season\'s first hurricane, Isaias, formed only on Oct 8, the latest of the satellite era. Quiet is not the same as harmless: Isaias found a pocket of weaker shear over the Gulf and hit the Florida Panhandle as a Category 2 on Oct 9, killing at least four people, and earlier tropical storms brought serious flooding to the Gulf Coast.',
+      figs:[['1','Atlantic hurricane by Oct 10, versus about 7 in an average full season'],['Oct 8','first hurricane: the latest of the satellite era']] },
+    { id:'epac', name:'Eastern Pacific hurricanes', short:'Pacific: very active', x:147.1, y:265.6, side:'l', tier:'moderate', status:'now', rain:null, icon:'storm', zoom:'all', seesaw:true,
+      line:'A hyperactive season, including one of the strongest Pacific hurricanes on record.',
+      summary:'The other side of the see-saw. Warm water and weak wind shear have made the eastern and central Pacific hyperactive. Hurricane Polo jumped from a tropical storm to Category 5 within a day and became the second most intense Pacific hurricane on record. Most storms stayed at sea, but several brought deadly floods, dangerous surf and damage to Mexico, Central America, California beaches and Hawaii.',
+      figs:[['10','hurricanes by Oct 1, 7 of them major'],['4th','highest storm energy (ACE) on record for the basin so far']] }
+  ];
+
+  var CPC_UPDATE = ['NOAA CPC: ENSO status and predictions (Oct 5)','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/lanina/enso_evolution-status-fcsts-web.pdf'];
+  var PAHO = ['PAHO: El Niño raises health risks across the Americas (Sept 18)','https://www.paho.org/en/news/18-9-2026-paho-strengthening-nino-raises-growing-health-risks-across-americas'];
+  var NA_GUIDE = ['El Niño Guide: effects on North America, 2026','https://elninoguide.com/articles/el-nino-effects-north-america-2026'];
+  var SOURCES = {
+    'peru':[['ENFEN: official communiqués (latest Sept 28)','https://enfen.imarpe.gob.pe/comunicados/'],['La República: early rains break records (Sept 29, Spanish)','https://larepublica.pe/sociedad/2026/09/29/el-nino-extraordinario-adelanta-las-lluvias-enfen-advierte-episodios-intensos-desde-octubre-y-mayor-frecuencia-en-verano-2159108'],['AP: Peru declares emergency after coastal El Niño floods (Feb 25)','https://www.lmtonline.com/news/world/article/peru-declares-a-state-of-emergency-for-hundreds-21941044.php'],['Africanews: 68 deaths linked to floods since December','https://www.africanews.com/2026/02/26/peru-under-state-of-emergency-after-el-nino-floods-hit-arequipa/']],
+    'dry-corridor':[['FEWS NET: 2026–27 El Niño food security impacts (Oct 6)','https://fews.net/global/special-report/october-2026'],['UN OCHA: Latin America & Caribbean situation update (Sept 4)','https://www.unocha.org/publications/report/el-salvador/latin-america-caribbean-weekly-situation-update-4-september-2026'],['Rio Times: SESAN and UNAH food-insecurity estimates','https://www.riotimesonline.com/el-nino-food-crisis-honduras-guatemala-2026/'],PAHO],
+    'north-sa':[['Gazeta da Amazônia: Drought puts 22 municipalities in emergency (Oct 2, Portuguese)','https://gazetadaamazonia.com.br/02/10/2026/seca-no-amazonas-emergencia/'],['Bloomberg: Strong El Niño raises Amazon drought risk (Sept 9)','https://www.bloomberg.com/news/articles/2026-09-09/brazil-s-amazon-faces-return-of-drought-as-new-el-nino-builds'],['Gazeta da Amazônia: El Niño speeds river decline (Sept 29, Portuguese)','https://gazetadaamazonia.com.br/29/09/2026/el-nino-amazonia-rios-energia'],['Cenarium: Brazilian agencies warn of drought worse than 2015','https://revistacenarium.com.br/en/el-nino-2026-may-trigger-a-drought-worse-than-the-2015-drought-in-the-amazon/']],
+    'nw-sa':[['Teleamazonas: ERFEN heavy-rain alert for the coast, Oct 10–15 (Oct 7, Spanish)','https://www.teleamazonas.com/actualidad/noticias/ecuador/alerta-nino-10-15-octubre-preve-intensas-lluvias-costas-ecuador-129875/'],PAHO],
+    'gulf':[NA_GUIDE,CPC_UPDATE],
+    'caribbean':[['Drought.gov: Puerto Rico and U.S. Virgin Islands drought update (Oct 8)','https://www.drought.gov/drought-status-updates/drought-update-puerto-rico-and-us-virgin-islands-2026-10-08'],['Climate Centre: No relief in sight for drought-hit farmers (Aug 31)','https://www.climatecentre.org/17702/no-relief-in-sight-for-caribbeans-drought-hit-farmers/'],['World Weather Attribution: Puerto Rico and Jamaica drought study','https://www.worldweatherattribution.org/climate-change-is-reducing-early-wet-season-rainfall-in-puerto-rico-and-jamaica/'],['CIMH: Caribbean drought, May to July 2026','https://rcc.cimh.edu.bb/looking-back-may-to-july-2026/']],
+    'panama':[['Hellenic Shipping News: Canal raises draft to 49 ft and adds a slot (Sept 29)','https://www.hellenicshippingnews.com/panama-canal-announces-increase-in-draft-and-daily-transit/'],['Tradlinx: What changes for October and November cargo (Sept 30)','https://blogs.tradlinx.com/panama-canal-eases-restrictions-what-changes-for-october-and-november-cargo/'],['Container News: Canal postpones the 47.5 ft cut (Sept 7)','https://container-news.com/panama-canal-postpones-neopanamax-draft-reduction/'],['gCaptain: Canal tightens draft limits again (Aug 6)','https://gcaptain.com/panama-canal-to-tighten-draft-limits-again-as-water-levels-continue-to-fall/'],['Supply Chain Dive: Canal trims daily slots, shifts draft dates (Aug 21)','https://www.supplychaindive.com/news/panama-canal-to-trim-daily-shipping-slots-due-to-el-nino/828505/'],['DTN: El Niño raises dryness concern for the canal (Jul 1)','https://www.dtnpf.com/agriculture/web/ag/news/article/2026/07/01/el-nino-development-raises-dryness']],
+    'colombia-grid':[['Alerta Bogotá: Bogotá reservoir levels (Oct 10, Spanish)','https://bogota.alerta.com.co/servicios/nivel-de-embalses-de-bogota-hoy-10-de-octubre-de-2026-252650'],['Portafolio: XM projects reservoirs could fall to 36.3% (Sept 11, Spanish)','https://www.portafolio.co/energia/el-nino-presiona-la-energia-reservas-hidricas-podrian-caer-al-36-3-y-gobierno-activa-plan-de-ahorro-desde-octubre-502286'],['Rio Times: Dam repairs delayed to avert blackouts (Sept 27)','https://www.riotimesonline.com/colombia-el-guavio-chivor-maintenance-el-nino-blackouts-2026'],['Rio Times: Medellín starts water rationing (Sept 1)','https://www.riotimesonline.com/medellin-water-rationing-el-nino-reservoirs-2026/'],['Colombia One: Government moves to prevent power rationing (Sept 7)','https://colombiaone.com/2026/09/07/de-la-espriella-el-nino-power-rationing/']],
+    'peru-fishery':[['SeafoodSource: Peru ends North-Central anchovy season','https://www.seafoodsource.com/news/peru-ends-north-central-anchovy-season-after-lengthy-pause'],['The Conversation: A super El Niño could devastate fishing','https://theconversation.com/a-super-el-nino-has-the-power-to-devastate-fishing-and-leave-seals-and-sea-lions-starving-285108'],['Grist: El Niño is already scrambling Pacific fisheries','https://grist.org/economics/el-nino-scrambling-fisheries-throughout-the-pacific/']],
+    'atlantic':[['Fox Weather: Isaias\'s path across Florida and the Gulf Coast (Oct 10)','https://www.foxweather.com/weather-news/deadly-isaias-start-finish-trail-destruction-gulf-coast'],['EarthSky: Isaias is the first hurricane of the Atlantic season (Oct 9)','https://earthsky.org/earth/tropical-storm-hurricane-isaias-oct-2026/'],['ABC News: Atlantic peaks with no hurricanes (Sept 10)','https://abcnews.com/US/atlantic-hurricane-season-peaks-hurricanes-el-nino-suppresses/story?id=136341807'],['USA Today via Yahoo: Two oceans historically out of whack (Sept 27)','https://www.yahoo.com/news/weather-news/articles/hurricane-season-broken-two-oceans-090514928.html'],['KPRC: Is El Niño delivering on its hurricane forecast? (Sept 28)','https://www.click2houston.com/weather/2026/09/28/is-el-nino-delivering-on-its-hurricane-forecast/']],
+    'epac':[['6abc: El Niño behind a record-low Atlantic and busy Pacific season (Oct 1)','https://6abc.com/post/how-el-nino-is-contributing-record-low-2026-atlantic-hurricane-season-average-pacific/19896794/'],['Boston Globe: Atlantic quiet while Pacific roars (Sept 22)','https://www.bostonglobe.com/2026/09/22/metro/record-quiet-2026-atlantic-hurricane-season/'],['USA Today via Yahoo: Two oceans historically out of whack (Sept 27)','https://www.yahoo.com/news/weather-news/articles/hurricane-season-broken-two-oceans-090514928.html'],['PBS NewsHour: Where have all the Atlantic hurricanes gone? (Sept 12)','https://www.pbs.org/newshour/science/where-have-all-the-atlantic-hurricanes-gone-el-nino-might-bring-record-slow-storm-season']],
+    'haiti':[['FAO: More than half of Haitians face acute food insecurity (IPC update)','https://www.fao.org/north-america/news/details/more-than-half-of-haitians-still-facing-acute-food-insecurity--government-and-partners-urge-intensified-efforts-to-safeguard-progress/en'],['WFP: Protect fragile gains in Haiti (Apr 2026)','https://www.wfp.org/news/wfp-urges-support-protect-gains-fight-against-entrenched-food-insecurity-haiti'],['INFORM: Latin America and Caribbean risk index report','https://drmkc.jrc.ec.europa.eu/inform-index/Portals/0/InfoRM/2020/Subnational/LAC/LAC_INFORM_2020_v007_MainResults_Eng.pdf']],
+    'south-sa':[['Elonce: MetSul forecasts up to 500 mm in October at the Uruguay River headwaters (Oct 3, Spanish)','https://www.elonce.com/sociedad/octubre-tendria-lluvias-extremas-de-hasta-500-mm-en-las-nacientes-del-rio-uruguay.htm'],['CARE: How El Niño affects communities','https://www.care.org/our-work/climate/el-nino/']],
+    'pnw':[NA_GUIDE],
+    'ohio':[NA_GUIDE],
+    'sw-us':[NA_GUIDE,['Drought.gov: Can El Niño end drought in the Southern Plains?','https://www.drought.gov/news/el-nino-horizon-can-warm-phase-end-six-years-drought-southern-plains-us-2026-03-11']]
+  };
+  var PAST = {
+    'peru':{ event:'1997–98 and 1982–83 El Niños', stats:[['~4.5%','of GDP lost to extreme weather in 1997–98'],['~7%','of GDP lost in 1982–83']],
+      note:'Peru\'s government put 1997–98 infrastructure damage at about US$3.5 billion.',
+      src:[['Climate.gov: extreme El Niño in the eastern Pacific (citing CAF, 2000)','https://www.climate.gov/news-features/blogs/enso/one-forecaster%E2%80%99s-view-extreme-el-ni%C3%B1o-eastern-pacific'],['FocusEconomics: Peru and El Niño','https://www.focus-economics.com/blog/peru-el-nino-still-on-economic-radar/']] },
+    'nw-sa':{ event:'1997–98 El Niño', stats:[['286+','deaths in Ecuador'],['4.8%','of GDP: farm damage alone, up to US$966M']],
+      note:'Estimates of Ecuador\'s total losses vary widely by method; the farm figure is ECLAC\'s.',
+      src:[['IDB: Economic and social effects of El Niño in Ecuador, 1997–98','https://webimages.iadb.org/publications/english/document/Economic-and-Social-Effects-of-El-Ni%C3%B1o-in-Ecuador-1997-1998.pdf']] },
+    'panama':{ event:'2023–24 El Niño drought', stats:[['−20%','ship transits in fiscal 2024'],['$500–700M','toll revenue the canal expected to lose']],
+      note:'Total canal revenue still rose slightly that year thanks to higher tolls, but traffic and cargo fell sharply.',
+      src:[['Newsroom Panama: Drought to cut canal revenue by up to $700M','https://newsroompanama.com/2024/01/18/drought-will-cut-panama-canal-revenue-by-up-to-700-million/'],['Tico Times: Canal revenue during the drought','https://ticotimes.net/2024/10/26/how-the-panama-canal-achieved-record-income-during-a-drought']] },
+    'peru-fishery':{ event:'1997–98 El Niño', stats:[['−80%','anchovy catch'],['−66%','fishing exports']],
+      note:'The fish moved away from the abnormally warm water.',
+      src:[['FocusEconomics: Peru and El Niño','https://www.focus-economics.com/blog/peru-el-nino-still-on-economic-radar/']] }
+  };
+  function pastHtml(id){
+    var p = PAST[id]; if(!p) return '';
+    return '<div class="past"><div class="past-h"><span>Past cost</span>'+p.event+'</div><div class="figs">'+p.stats.map(function(f){ return '<div class="fig"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>'; }).join('')+'</div>'+
+      '<p class="past-note">'+p.note+' What past events cost, not a forecast for this one.</p>'+
+      '<ul class="dsrc">'+p.src.map(function(x){ return '<li><a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a></li>'; }).join('')+'</ul></div>';
+  }
+  var SEESAW = [
+    { label:'Hurricanes', atl:1, pac:10, atlT:'1', pacT:'10', note:'Atlantic as of Oct 10; Pacific as of Oct 1' },
+    { label:'Major hurricanes', atl:1, pac:7, atlT:'1', pacT:'7', note:'Category 3 or stronger' },
+    { label:'Named storms', atl:9, pac:20, atlT:'9', pacT:'20', note:'Atlantic as of Oct 10; Pacific as of Oct 1' }
+  ];
+  function seesawHtml(){
+    var rows = SEESAW.map(function(r){
+      var m = Math.max(r.atl, r.pac) || 1;
+      return '<div class="ss-row"><div class="ss-lab">'+r.label+' <span>'+r.note+'</span></div>'+
+        '<div class="ss-bars"><span class="ss-v a">'+r.atlT+'</span><div class="ss-track a"><i style="width:'+Math.max(r.atl/m*100, r.atl?3:0).toFixed(1)+'%"></i></div>'+
+        '<div class="ss-track p"><i style="width:'+(r.pac/m*100).toFixed(1)+'%"></i></div><span class="ss-v p">'+r.pacT+'</span></div></div>';
+    }).join('');
+    return '<div class="seesaw"><div class="ss-head"><span>Atlantic</span><b>2026 hurricane see-saw</b><span>Pacific</span></div>'+rows+
+      '<p class="past-note">A typical full season brings about 14 named storms and 7 hurricanes to the Atlantic, and about 15 and 8 to the eastern Pacific (1991–2020 averages). Forecasters name El Niño as the main driver, alongside dry air and Saharan dust. Quiet is not harmless: Tropical Storm Arthur\'s June flooding caused more than $1 billion in damage.</p></div>';
+  }
+  function sourcesHtml(id){
+    var s = SOURCES[id]; if(!s || !s.length) return '';
+    return '<div class="srcs"><div class="rgroup">Sources</div><ul>'+s.map(function(x){
+      var dom = x[1].replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
+      return '<li><a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a><span>'+dom+'</span></li>';
+    }).join('')+'</ul></div>';
+  }
+
+  // ---------- event phases (typical timing) ----------
+  var PHASES = [
+    { id:'onset', name:'Onset', months:'May–Aug', step:'done',
+      text:'Trade winds weaken and the Pacific starts to warm. Early dryness often shows up in Central America and the Caribbean.',
+      y2026:'The official index crossed the El Niño threshold in May to July (+0.97°C). Most Dry Corridor farmers surveyed lost their spring harvest.',
+      regions:['dry-corridor','caribbean','peru-fishery'] },
+    { id:'develop', name:'Development', months:'Aug–Nov', step:'now',
+      text:'Ocean and atmosphere lock together and the event strengthens. Atlantic hurricanes tend to be suppressed. Drought pressure builds in the Amazon dry season and on Central America\'s second harvest, while southern South America often turns wetter.',
+      y2026:'NOAA\'s weekly reading is '+sgn(LIVE.weekly.v,1)+'. '+LIVE.phaseNow,
+      regions:['dry-corridor','caribbean','haiti','north-sa','atlantic','epac','south-sa','panama','colombia-grid','peru-fishery','peru'] },
+    { id:'peak', name:'Peak', months:'Nov–Feb', step:'next',
+      text:'Ocean warmth usually peaks. The winter storm track shifts: a stormier, wetter U.S. South, a drier north. Rains build on the coasts of Ecuador and Peru, and drought continues across the Amazon and northern South America.',
+      y2026:'NOAA\'s median forecast peaks at '+sgn(peakFc().med)+' for '+SEASON_LONG[sCode(peakFc().i)]+', with '+aN(LIVE.record.pct)+' '+LIVE.record.pct+'% chance that '+(LIVE.record.season===sCode(peakFc().i) ? 'season' : SEASON_LONG[LIVE.record.season])+' beats every event since 1950.',
+      regions:['gulf','sw-us','pnw','ohio','south-sa','nw-sa','peru','north-sa','caribbean','haiti','panama','colombia-grid'] },
+    { id:'decay', name:'Decay', months:'Feb–May', step:'later',
+      text:'The ocean cools, but some serious impacts can land late. Coastal floods in Peru and Ecuador have often peaked between January and April, and failed harvests turn into food shortages months after the rain fails.',
+      y2026:'NOAA expects El Niño to last through March to May 2027, with a 55% chance of neutral conditions by April to June.',
+      regions:['peru','nw-sa','dry-corridor'] }
+  ];
+  var PHASE = {}; PHASES.forEach(function(p){ PHASE[p.id]=p; });
+
+
+  // ---------- signal reliability (how often past El Niños produced this effect) ----------
+  var CG = ['NOAA climate.gov: U.S. El Niño impacts','https://www.climate.gov/news-features/blogs/enso/united-states-el-ni%C3%B1o-impacts-0'];
+  var CB = ['The Climate Brink: impacts of this year\'s El Niño (Sept 28)','https://theclimatebrink.com/p/the-impacts-of-this-years-record'];
+  var CU = ['climate.us: U.S. precipitation for every El Niño winter since 1950','https://www.climate.us/news-features/featured-images/us-precipitation-every-el-nino-winter-1950'];
+  var REL = {
+    'gulf':{ level:'High', note:'Wetter in more than 80% of El Niños over the past century, and in all eight strong events since 1950.', src:[CG,CB] },
+    'ohio':{ level:'Medium', note:'Ohio was modestly drier in 7 of the 9 strong El Niño winters since 1950.', src:[CU] },
+    'pnw':{ level:'Low', note:'A less reliable signal: the very strong 1982–83 and 2015–16 winters were wetter than normal across much of the Northwest.', src:[CG,['USGS: Super El Niño impacts, Northwest U.S.','https://www.usgs.gov/programs/climate-adaptation-science-centers/regional-super-el-nino-impacts-northwest-us']] },
+    'sw-us':{ level:'Medium', note:'Fairly reliable in strong events, but El Niño explains at most about a third of West Coast winter rainfall even in strong years.', src:[CU,CB] },
+    'peru':{ level:'High', note:'The two big eastern-Pacific events, 1982–83 and 1997–98, produced the expected impacts in every region studied.', src:[CB] },
+    'nw-sa':{ level:'High', note:'The two big eastern-Pacific events, 1982–83 and 1997–98, produced the expected impacts in every region studied.', src:[CB] },
+    'north-sa':{ level:'High', note:'Drought in northern South America has shown up in essentially every strong El Niño since the 1950s.', src:[CB] },
+    'caribbean':{ level:'Mixed', note:'Drier in the wet season, but winters from the Gulf Coast to Cuba tend to turn wetter.', src:[CB] }
+  };
+  function relHtml(r){
+    if(r.status==='now') return '<div class="rel"><span class="rel-lv obs">Already observed</span>Impacts are reported, so this is no longer only a forecast.</div>';
+    var x = REL[r.id]; if(!x) return '<div class="rel"><span class="rel-lv na">Not rated</span>No sourced track record for this region yet.</div>';
+    return '<div class="rel"><span class="rel-lv '+x.level.toLowerCase()+'">Reliability: '+x.level+'</span>'+x.note+' '+x.src.map(function(s){ return '<a href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+s[0].split(':')[0]+'</a>'; }).join(' · ')+'</div>';
+  }
+
+  // ---------- vulnerability: INFORM Latin America & Caribbean risk scores (0-10) ----------
+  var INFORM = { 'The Bahamas':4.2,'Cuba':4.4,'Dominican Republic':5.7,'Haiti':8.5,'Jamaica':5.7,'Trinidad and Tobago':4.8,'Belize':5.5,'Costa Rica':4.1,'El Salvador':6.7,'Guatemala':8.2,'Honduras':8.1,'Mexico':6.0,'Nicaragua':6.6,'Panama':5.0,'Argentina':4.1,'Bolivia':6.0,'Brazil':5.6,'Chile':3.6,'Colombia':7.0,'Ecuador':5.8,'Guyana':5.2,'Paraguay':4.8,'Peru':6.0,'Suriname':4.3,'Uruguay':2.9,'Venezuela':7.2 };
+  var INFORM_SRC = ['INFORM: Latin America and Caribbean risk index (JRC, UN)','https://drmkc.jrc.ec.europa.eu/inform-index/Portals/0/InfoRM/2020/Subnational/LAC/LAC_INFORM_2020_v007_MainResults_Eng.pdf'];
+  var VCLASS = [ { min:7.6, label:'Very high', color:'#C9A2FF' }, { min:6.1, label:'High', color:'#9A6CE8' }, { min:4.6, label:'Medium', color:'#6A4BB0' }, { min:3.1, label:'Low', color:'#46367A' }, { min:0, label:'Very low', color:'#2E2750' } ];
+  function vclass(v){ for(var i=0;i<VCLASS.length;i++){ if(v>=VCLASS[i].min) return VCLASS[i]; } return VCLASS[VCLASS.length-1]; }
+  var MARKER_COUNTRY = { 'panama':['Panama'], 'colombia-grid':['Colombia'], 'peru-fishery':['Peru'] };
+  var HUNGER = {
+    'haiti':'5.83 million people (52%) face crisis-level hunger or worse, 1.8 million at emergency level (IPC, April 2026).',
+    'dry-corridor':'Guatemala: 3.2 million in acute food insecurity (July–September). Honduras: 1.8 million, possibly 2.2 million by year-end.'
+  };
+  var HSCORE = { critical:4, high:3, moderate:2, watch:1, helps:0 };
+  function vulnCountries(r){ return (r.countries || MARKER_COUNTRY[r.id] || []).filter(function(c){ return INFORM[c]!=null; }); }
+  function vulnOf(r){ var cs = vulnCountries(r); if(!cs.length) return null; return Math.max.apply(null, cs.map(function(c){ return INFORM[c]; })); }
+  function priorityOf(r){ var v = vulnOf(r); return v==null ? null : HSCORE[r.tier]*v; }
+  var PCLASS = [ { min:25, label:'Top priority', color:'#E4CCFF' }, { min:17, label:'High priority', color:'#B98CFF' }, { min:10, label:'Elevated', color:'#8661D6' }, { min:0, label:'Lower', color:'#5A4796' } ];
+  function pclass(p){ if(p==null) return { label:'Not rated', color:'#5C6370' }; for(var i=0;i<PCLASS.length;i++){ if(p>=PCLASS[i].min) return PCLASS[i]; } }
+  function vulnHtml(r){
+    var cs = vulnCountries(r), v = vulnOf(r), p = priorityOf(r);
+    if(v==null) return '<div class="vuln"><div class="past-h"><span>Who is exposed</span>Not rated</div><p class="past-note">INFORM\'s regional index covers Latin America and the Caribbean only, so this area has no comparable vulnerability score here.</p></div>';
+    var rows = cs.slice().sort(function(a,b){ return INFORM[b]-INFORM[a]; }).map(function(c){ var k=vclass(INFORM[c]); return '<li><span>'+c+'</span><b style="color:'+k.color+'">'+INFORM[c].toFixed(1)+'</b><em>'+k.label+'</em></li>'; }).join('');
+    var h = HUNGER[r.id] ? '<p class="vuln-h">'+HUNGER[r.id]+'</p>' : '';
+    return '<div class="vuln"><div class="past-h"><span>Who is exposed</span>Hazard × vulnerability = '+HSCORE[r.tier]+' × '+v.toFixed(1)+' = <b style="color:'+pclass(p).color+'">'+p.toFixed(1)+'</b> ('+pclass(p).label.toLowerCase()+')</div>'+h+
+      '<ul class="vlist">'+rows+'</ul><p class="past-note">Vulnerability is INFORM\'s 0–10 risk score, which combines exposure, vulnerability and weak coping capacity; the region takes its highest national score. From INFORM\'s latest regional release (2020): scores move slowly, but check current conditions.</p>'+
+      '<ul class="dsrc"><li><a href="'+INFORM_SRC[1]+'" target="_blank" rel="noopener noreferrer">'+INFORM_SRC[0]+'</a></li></ul></div>';
+  }
+
+
+  // ---------- weekly issue ("This week") ----------
+  var NEWS = {
+    issue:'Week of Oct 12, 2026', no:2,
+    // Archive: newest first. Each week, move the outgoing issue's no, issue and top here.
+    past:[
+      { no:1, issue:'Week of Sept 28, 2026', top:[
+        'The Pacific keeps warming: NOAA\'s weekly reading rose to +2.2°C, and the forecast still points to a record peak around October to December.',
+        'Peru\'s coast is the hot spot: its official El Niño commission now puts the odds of an "extraordinary" coastal El Niño at 88% for October, and early rains are already breaking records.',
+        'Infrastructure is bracing: Colombia delayed work at its largest dam to head off winter blackouts, and the Panama Canal\'s next draft cut takes effect Oct 1.'
+      ], note:'Correction: the Panama Canal\'s Oct 1 draft cut had been postponed on Sept 4, and the canal eased its limits on Sept 28.' }
+    ],
+    top:[
+      'NOAA now gives an 83% chance that October to December beats every El Niño since 1950, up from 75% a month ago, and its median forecast for that season rose to +2.74°C.',
+      'The coast of Ecuador and Peru is where it lands first: Ecuador put five coastal provinces on heavy-rain and flood alert for Oct 10 to 15, and Peru\'s ENFEN updates its "extraordinary" coastal forecast on Oct 15.',
+      'El Niño\'s wind shield bent but held: the Atlantic\'s first hurricane, Isaias, formed only on Oct 8 and hit the Florida Panhandle, while the eastern Pacific has had 10.'
+    ],
+    items:[
+      { st:'up', region:null, date:'Oct 8', title:'NOAA raises the odds of a record El Niño to 83%', spark:{ v:[75,83], l:['Sept','Oct'], f:function(x){ return x+'%'; } }, why:'That is the chance October to December averages +2.5°C or more on NOAA\'s official index, beyond any event since 1950. The median forecast for that season rose from +2.67°C to +2.74°C.', src:['NOAA CPC discussion','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'], primary:true },
+      { st:'up', region:null, date:'Oct 5', title:'Weekly reading edges up to +2.3°C; the three-month index reaches +1.69°C', spark:{ v:[1.8,1.8,1.8,1.8,2.0,2.1,2.2,2.3], l:['Aug','Sept 30'], f:function(x){ return '+'+x.toFixed(1)+'°C'; } }, why:'July to September puts the event in the "strong" range on the index used to rank events. Off Ecuador and Peru, the coastal Niño 1+2 region reads +4.5°C.', src:['NOAA CPC weekly update','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/lanina/enso_evolution-status-fcsts-web.pdf'], primary:true },
+      { st:'new', region:'nw-sa', date:'Oct 7', title:'Ecuador issues a heavy-rain and flood alert for its coast, Oct 10–15', why:'Its El Niño committee (ERFEN) warns of a high chance of rivers overflowing in Esmeraldas, Manabí, Santo Domingo, Los Ríos and Guayas, with sea temperatures off the coast up to +4.7°C above normal.', src:['Teleamazonas (Spanish)','https://www.teleamazonas.com/actualidad/noticias/ecuador/alerta-nino-10-15-octubre-preve-intensas-lluvias-costas-ecuador-129875/'], primary:false },
+      { st:'next', region:'peru', date:'Oct 15', title:'Peru\'s ENFEN updates its "extraordinary" coastal forecast', spark:{ v:[82,88], l:['Sept 14','Sept 28'], f:function(x){ return x+'%'; } }, why:'Its Sept 28 communiqué put the odds of an extraordinary coastal El Niño at 88% for October and 85% for November, with above-normal rain forecast on the north and central coast through December.', src:['Agenda País (Spanish)','https://agendapais.com/actualidad/enfen-alerta-el-nino-extraordinario-hasta-2027/'], primary:false },
+      { st:'new', region:'atlantic', date:'Oct 9', title:'Isaias becomes the Atlantic\'s first hurricane, the latest of the satellite era, and hits Florida', why:'It formed in a pocket of weaker wind shear over the Gulf and came ashore near Destin as a Category 2, killing at least four people. El Niño suppresses Atlantic hurricanes; it doesn\'t eliminate them.', src:['Fox Weather','https://www.foxweather.com/weather-news/deadly-isaias-start-finish-trail-destruction-gulf-coast'], primary:false },
+      { st:'new', region:'dry-corridor', date:'Oct 6', title:'FEWS NET names El Niño the main driver of hunger in Central America', why:'Drier, erratic rains have cut harvests in the Dry Corridor. Needs will peak in the March to August 2027 lean season, so food aid has to be lined up now.', src:['FEWS NET special report','https://fews.net/global/special-report/october-2026'], primary:true },
+      { st:'up', region:'north-sa', date:'Oct 1', title:'Drought puts 22 of Amazonas state\'s 62 municipalities in emergency', why:'Another 18 are on alert, per the state\'s civil defense bulletin. Falling rivers cut riverside towns off from food, fuel and water.', src:['Gazeta da Amazônia (Portuguese)','https://gazetadaamazonia.com.br/02/10/2026/seca-no-amazonas-emergencia/'], primary:false },
+      { st:'up', region:'caribbean', date:'Oct 8', title:'Exceptional drought in St. Thomas; rationing continues in Puerto Rico', why:'NOAA expects drought to persist through early winter in the U.S. Virgin Islands and eastern and southern Puerto Rico, in line with a strong El Niño.', src:['Drought.gov','https://www.drought.gov/drought-status-updates/drought-update-puerto-rico-and-us-virgin-islands-2026-10-08'], primary:true },
+      { st:'down', region:'panama', date:'Sept 28', title:'Panama Canal eases limits: 49 ft draft now, a 33rd daily slot from Oct 15', why:'Near-average rain let Gatun Lake recover. Correction: the 47.5 ft cut listed for Oct 1 in last week\'s issue had been postponed on Sept 4. The test comes in the January to April dry season.', src:['Hellenic Shipping News','https://www.hellenicshippingnews.com/panama-canal-announces-increase-in-draft-and-daily-transit/'], primary:false },
+      { st:'next', region:'south-sa', date:'Oct 3', title:'Southern Brazil braces for up to 500 mm of rain in October', why:'MetSul expects two to three times normal October rain in parts of Rio Grande do Sul, Santa Catarina and Paraná, around the headwaters of the Uruguay River that flows on to Argentina and Uruguay.', src:['Elonce / MetSul (Spanish)','https://www.elonce.com/sociedad/octubre-tendria-lluvias-extremas-de-hasta-500-mm-en-las-nacientes-del-rio-uruguay.htm'], primary:false }
+    ]
+  };
+  var NST = { up:['↑','Escalating','up'], new:['●','New','new'], on:['→','Ongoing','on'], next:['◷','Coming up','next'], down:['↓','Easing','down'] };
+  function sparkSvg(s, col){
+    var W=150, H=44, l=6, r=6, top=13, bot=13, v=s.v, lo=Math.min.apply(null,v), hi=Math.max.apply(null,v), pad=(hi-lo)*0.2||0.5;
+    lo-=pad; hi+=pad;
+    var X=function(i){ return l+i*(W-l-r)/(v.length-1); }, Y=function(x){ return top+(1-(x-lo)/(hi-lo))*(H-top-bot); };
+    var d=v.map(function(x,i){ return (i?'L':'M')+X(i).toFixed(1)+','+Y(x).toFixed(1); }).join(' ');
+    var last=v.length-1, mono='JetBrains Mono, ui-monospace, Menlo, monospace';
+    return '<svg class="nw-spark" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Trend from '+s.f(v[0])+' ('+s.l[0]+') to '+s.f(v[last])+' ('+s.l[1]+')">'+
+      '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linejoin="round"/>'+
+      '<circle cx="'+X(last)+'" cy="'+Y(v[last])+'" r="2.8" fill="'+col+'"/>'+
+      '<text x="'+l+'" y="10" font-size="9.5" font-family="'+mono+'" fill="rgba(232,234,240,.55)">'+s.f(v[0])+'</text>'+
+      '<text x="'+(W-r)+'" y="10" text-anchor="end" font-size="9.5" font-family="'+mono+'" fill="#E8EAF0">'+s.f(v[last])+'</text>'+
+      '<text x="'+l+'" y="'+(H-2)+'" font-size="8.5" font-family="'+mono+'" fill="rgba(232,234,240,.45)">'+s.l[0]+'</text>'+
+      '<text x="'+(W-r)+'" y="'+(H-2)+'" text-anchor="end" font-size="8.5" font-family="'+mono+'" fill="rgba(232,234,240,.45)">'+s.l[1]+'</text></svg>';
+  }
+  var NCOL = { up:'#FF2A6D', new:'#FFD700', next:'#01FFFF', on:'#8A96B0', down:'#4FB08F' };
+  var CHAIN = {
+    'dry-corridor':['Rains fail','Spring maize harvest lost','3.2M in acute food insecurity (Guatemala)','Next harvest depends on autumn rain'],
+    'colombia-grid':['Less rain','Reservoirs fall','Water rationing in Medellín','Power-rationing risk, Dec–Apr'],
+    'panama':['Less rain','Gatun Lake drops','Draft limits and slots cut (eased Sept 28)','Dry season Jan–Apr is the test'],
+    'peru-fishery':['Warm coastal water','Anchovy move deeper; catches full of juveniles','Season cancelled','Fishmeal hits a record $2,500/t'],
+    'north-sa':['Less rain','Rivers drop early','Barge routes and water supply cut','Fire risk rises']
+  };
+  function chainHtml(id){
+    var c = CHAIN[id]; if(!c) return '';
+    return '<div class="chain" aria-label="How the impact cascades"><div class="rgroup">How it cascades</div><ol>'+c.map(function(s,i){ return '<li'+(i===0?' class="c0"':'')+'>'+s+'</li>'; }).join('')+'</ol></div>';
+  }
+  function latestFor(id){ for(var i=0;i<NEWS.items.length;i++){ if(NEWS.items[i].region===id) return NEWS.items[i]; } return null; }
+
+  var state = { phase:null, lens:'severity', sev:'all', zoom:'all', sel:null, vb:ZOOM.all.slice() };
+  var byId = {}; regions.forEach(function(r){ byId[r.id]=r; });
+  var countryRegion = {};
+  regions.forEach(function(r){ (r.countries||[]).forEach(function(c){ countryRegion[c]=r.id; }); });
+
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var svg = document.getElementById('mapsvg');
+  var landPaths = $$('#land path'), statePaths = $$('#states path');
+  var markersG = document.getElementById('markers');
+  var panel = document.getElementById('panel');
+  var legend = document.getElementById('legend');
+  var chipsEl = document.getElementById('chips');
+  var warmLabel = document.getElementById('warm-label');
+  var offmap = document.getElementById('offmap');
+
+  function iconOf(r){ return r.icon || (r.rain ? RAIN[r.rain].icon : null); }
+
+  // ---------- small impact glyphs, drawn in a 10x10 box centered on 0,0 ----------
+  function glyph(kind, stroke){
+    var g = document.createElementNS(NS,'g');
+    g.setAttribute('fill','none'); g.setAttribute('stroke',stroke); g.setAttribute('stroke-width','1.1'); g.setAttribute('stroke-linecap','round');
+    function p(d, fill){ var e=document.createElementNS(NS,'path'); e.setAttribute('d',d); if(fill){ e.setAttribute('fill',stroke); e.setAttribute('stroke','none'); } g.appendChild(e); }
+    if(kind==='sun'){
+      var c=document.createElementNS(NS,'circle'); c.setAttribute('r','1.9'); c.setAttribute('fill',stroke); c.setAttribute('stroke','none'); g.appendChild(c);
+      p('M0,-4.2V-3 M0,3V4.2 M-4.2,0H-3 M3,0H4.2 M-3,-3L-2.2,-2.2 M2.2,2.2L3,3 M-3,3L-2.2,2.2 M2.2,-2.2L3,-3');
+    } else if(kind==='drop'){
+      p('M0,-3.8 C1.8,-1.2 2.8,0.4 2.8,1.4 A2.8,2.8 0 0 1 -2.8,1.4 C-2.8,0.4 -1.8,-1.2 0,-3.8 Z', true);
+    } else if(kind==='wave'){
+      p('M-3.8,-1.2 q0.95,-1.3 1.9,0 t1.9,0 t1.9,0 t1.9,0');
+      p('M-3.8,1.8 q0.95,-1.3 1.9,0 t1.9,0 t1.9,0 t1.9,0');
+    } else if(kind==='storm'){
+      var cc=document.createElementNS(NS,'circle'); cc.setAttribute('r','1.2'); cc.setAttribute('fill',stroke); cc.setAttribute('stroke','none'); g.appendChild(cc);
+      p('M0,-3.6 A3.6,3.6 0 0 1 3.6,0 M0,3.6 A3.6,3.6 0 0 1 -3.6,0');
+    }
+    return g;
+  }
+  function glyphSvg(kind){
+    var s = document.createElementNS(NS,'svg'); s.setAttribute('viewBox','-5 -5 10 10');
+    s.appendChild(glyph(kind,'#E8EAF0')); return s.outerHTML;
+  }
+
+  function baseMatch(r){
+    if(state.lens==='risk') return r.tier!=='helps';
+    return state.sev==='all' || r.tier===state.sev;
+  }
+  function matches(r){ return baseMatch(r) && (!state.phase || PHASE[state.phase].regions.indexOf(r.id) > -1); }
+
+  // ---------- timeline tab ----------
+  var timelineEl = document.getElementById('timeline');
+  var STEPLABEL = { done:'DONE', now:'<b>WE ARE HERE</b>', next:'NEXT', later:'LATER' };
+  function renderTimeline(){
+    timelineEl.innerHTML = PHASES.map(function(p,i){
+      return '<article class="tphase '+p.step+'"><div class="tstep"><span>0'+(i+1)+' / 04</span><span>'+STEPLABEL[p.step]+'</span></div>'+
+        '<h3>'+p.name+'</h3><div class="tmonths">'+p.months+' (typical)</div><p>'+p.text+'</p>'+
+        '<div class="t2026"><span>2026</span>'+p.y2026+'</div>'+
+        '<button class="showmap" data-showphase="'+p.id+'">Show on map →</button></article>';
+    }).join('');
+  }
+  timelineEl.addEventListener('click', function(e){
+    var sp = e.target.closest('[data-showphase]');
+    if(sp){ state.phase = sp.dataset.showphase; state.sel = null; showView('map'); update(); }
+  });
+  var phaseChip = document.getElementById('phasechip');
+  function renderPhaseChip(){
+    if(!state.phase){ phaseChip.innerHTML=''; return; }
+    var p = PHASE[state.phase];
+    phaseChip.innerHTML = '<button class="phasechip" id="phasechipbtn" aria-label="Remove phase filter">Phase: '+p.name+' ('+p.months+') ×</button>';
+    document.getElementById('phasechipbtn').addEventListener('click', function(){ state.phase=null; update(); });
+  }
+  function colorOf(r){
+    if(state.lens==='risk') return pclass(priorityOf(r)).color;
+    return TIER[r.tier].color;
+  }
+
+  // ---------- chips ----------
+  function chip(attr, key, pressed, dotColor, label, n){
+    var dot = dotColor ? '<span class="dot" style="background:'+dotColor+'"></span>' : '';
+    return '<button class="chip" '+attr+'="'+key+'" aria-pressed="'+pressed+'">'+dot+label+' <span class="n">'+n+'</span></button>';
+  }
+  function renderChips(){
+    var html = '';
+    if(state.lens==='severity'){
+      html += chip('data-sev','all',state.sev==='all',null,'All regions',regions.length);
+      RISKS.forEach(function(k){ html += chip('data-sev',k,state.sev===k,TIER[k].color,TIER[k].label,regions.filter(function(r){ return r.tier===k; }).length); });
+      html += '<span class="chip-sep" aria-hidden="true"></span>';
+      html += chip('data-sev','helps',state.sev==='helps',TIER.helps.color,'Benefits',regions.filter(function(r){ return r.tier==='helps'; }).length);
+    } else if(state.lens==='risk'){
+      html += '<span class="lens-note">Priority = hazard tier (1–4) × vulnerability (INFORM 0–10). Map shading shows vulnerability.</span>';
+    }
+    chipsEl.innerHTML = html;
+  }
+  chipsEl.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.sev) state.sev = b.dataset.sev;
+    state.sel = null;
+    update();
+  });
+
+  // ---------- map paint ----------
+  function paint(){
+    if(state.lens==='risk'){
+      landPaths.forEach(function(p){ var c=p.getAttribute('data-country'), v=INFORM[c]; p.classList.toggle('hit', !!countryRegion[c]); if(v!=null){ p.style.fill=vclass(v).color; p.style.fillOpacity=0.85; } else { p.style.fill=''; p.style.fillOpacity=''; } p.style.opacity = (state.sel && countryRegion[c]!==state.sel) ? 0.45 : 1; });
+      statePaths.forEach(function(p){ p.classList.remove('hit'); p.style.fill='transparent'; p.style.stroke='transparent'; });
+      return;
+    }
+    landPaths.forEach(function(p){
+      var rid = countryRegion[p.getAttribute('data-country')];
+      var r = rid && byId[rid];
+      p.classList.toggle('hit', !!r);
+      if(r && matches(r)){
+        p.style.fill = colorOf(r); p.style.fillOpacity = 0.8;
+        p.style.opacity = (state.sel && state.sel!==r.id) ? 0.35 : 1;
+      } else { p.style.fill = ''; p.style.fillOpacity = ''; p.style.opacity = 1; }
+    });
+    statePaths.forEach(function(p){
+      var r = byId[p.getAttribute('data-region')];
+      if(matches(r)){
+        p.classList.add('hit');
+        p.style.fill = colorOf(r);
+        p.style.stroke = 'rgba(9,10,15,.55)';
+        p.style.opacity = (state.sel && state.sel!==r.id) ? 0.5 : 1;
+      } else { p.classList.remove('hit'); p.style.fill = 'transparent'; p.style.stroke = 'transparent'; }
+    });
+  }
+  svg.addEventListener('click', function(e){
+    var p = e.target.closest('path.hit'); if(!p) return;
+    var rid = p.getAttribute('data-region') || countryRegion[p.getAttribute('data-country')];
+    if(rid) select(rid);
+  });
+
+  // ---------- markers ----------
+  function renderMarkers(){
+    var rect = svg.getBoundingClientRect();
+    var s = Math.min(rect.width/state.vb[2], rect.height/state.vb[3]) || 1;
+    var k = 1.05 / s;
+    markersG.innerHTML = '';
+    var list = regions.slice().sort(function(a,b){ return (matches(a)?1:0)-(matches(b)?1:0); });
+    list.forEach(function(r){
+      var on = matches(r), sel = state.sel===r.id;
+      var g = document.createElementNS(NS,'g');
+      g.setAttribute('class','mk');
+      g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+      g.setAttribute('aria-label', r.name + ', ' + TIER[r.tier].badge + (r.rain ? ', ' + RAIN[r.rain].short : '') + (r.status==='now' ? ', happening now' : ', outlook'));
+      var dimmed = state.sel && !sel;
+      g.style.opacity = !on ? 0.22 : (dimmed ? 0.1 : 1);
+      var col = on ? colorOf(r) : 'var(--watch)';
+      var rad = (on ? TIER[r.tier].r : 3.5) * k;
+      if(on && r.status==='now'){
+        var ring = document.createElementNS(NS,'circle');
+        ring.setAttribute('class','ring pulse'); ring.setAttribute('cx',r.x); ring.setAttribute('cy',r.y);
+        ring.setAttribute('r',rad); ring.setAttribute('stroke',col); g.appendChild(ring);
+      }
+      var c = document.createElementNS(NS,'circle');
+      c.setAttribute('cx',r.x); c.setAttribute('cy',r.y); c.setAttribute('r', sel ? rad*1.3 : rad);
+      c.setAttribute('fill',col); c.setAttribute('stroke', sel ? '#E8EAF0' : '#090A0F'); c.setAttribute('stroke-width', (sel?2:1.2)*k);
+      c.setAttribute('class','core'); if(on) c.style.filter = 'drop-shadow(0 0 '+(sel?7:4)+'px '+col+')';
+      g.appendChild(c);
+      if(on && !dimmed){
+        // impact badge above the marker (severity lens), so "Critical + drought" reads in one glance
+        var ic = iconOf(r);
+        if(ic){
+          var bx = r.x, by = r.y - rad - 7.6*k;
+          var bg = document.createElementNS(NS,'g');
+          bg.setAttribute('transform','translate('+bx+','+by+') scale('+(k*1.25)+')');
+          var bc = document.createElementNS(NS,'circle'); bc.setAttribute('r','5.2'); bc.setAttribute('fill','#090A0F'); bc.setAttribute('stroke','rgba(232,234,240,.55)'); bc.setAttribute('stroke-width','0.7');
+          bg.appendChild(bc); bg.appendChild(glyph(ic, ic==='sun' ? '#FFD700' : (ic==='storm' ? '#01FFFF' : '#3DD6FF')));
+          g.appendChild(bg);
+        }
+        var t = document.createElementNS(NS,'text');
+        t.setAttribute('x', r.side==='l' ? r.x - rad - 4*k : r.x + rad + 4*k);
+        t.setAttribute('y', r.y + 3.4*k);
+        t.setAttribute('text-anchor', r.side==='l' ? 'end' : 'start');
+        t.setAttribute('font-size', (rect.width < 520 ? 9.5 : 11)*k); t.setAttribute('stroke-width', 3*k);
+        t.textContent = r.short;
+        g.appendChild(t);
+      }
+      var nn = Infinity; regions.forEach(function(o){ if(o!==r){ var d=Math.hypot(o.x-r.x,o.y-r.y); if(d<nn) nn=d; } });
+      var hitR = Math.max(rad*1.2, Math.min(22*k/1.05, nn*0.5));
+      var hit = document.createElementNS(NS,'circle');
+      hit.setAttribute('cx',r.x); hit.setAttribute('cy',r.y); hit.setAttribute('r',hitR); hit.setAttribute('fill','transparent');
+      g.appendChild(hit);
+      g.addEventListener('click', function(ev){ ev.stopPropagation(); select(r.id); });
+      g.addEventListener('keydown', function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); select(r.id); } });
+      markersG.appendChild(g);
+    });
+    document.getElementById('deco').style.opacity = (state.zoom==='all' || (state.zoom==='custom' && state.vb[2] > 400)) ? 1 : 0;
+    var wp = WARM_POS[state.zoom] || (state.zoom==='custom' ? WARM_POS.all : null);
+    if(wp){
+      warmLabel.style.display = '';
+      warmLabel.textContent = 'Warm water, ~+3°C above normal';
+      warmLabel.setAttribute('x', wp[0]); warmLabel.setAttribute('y', wp[1]);
+      warmLabel.setAttribute('font-size', 10.5*k); warmLabel.setAttribute('stroke-width', 2.5*k);
+    } else { warmLabel.style.display = 'none'; }
+    offmap.hidden = state.zoom !== 'north';
+  }
+  offmap.addEventListener('click', function(){ setZoom('all'); });
+  var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(renderMarkers, 80); });
+
+  // ---------- legend ----------
+  function row(color, label){ return '<div class="row"><span class="sw" style="background:'+color+'"></span>'+label+'</div>'; }
+  var legendOpen = false;
+  legend.addEventListener('click', function(e){ if(e.target.closest('.lg-toggle')){ legendOpen = !legendOpen; renderLegend(); } });
+  function renderLegend(){
+    legend.classList.toggle('open', legendOpen);
+    if(!legendOpen){
+      var c = '';
+      if(state.lens==='risk'){
+        c = '<span class="lg-line"><span class="sw" style="background:#9A6CE8"></span>Shade = how vulnerable</span><span class="lg-line"><span class="sw" style="background:#E4CCFF;border-radius:50%"></span>Marker = hazard × vulnerability</span>';
+      } else {
+        c = '<span class="lg-line">'+RISKS.concat(['helps']).map(function(k){ return '<span class="sw" title="'+TIER[k].label+'" style="background:'+TIER[k].color+'"></span>'; }).join('')+'Color = severity</span><span class="lg-line"><svg viewBox="-5 -5 10 10"><circle r="3.6" fill="none" stroke="#FF7AA0" stroke-width="1.2"/><circle r="1.6" fill="#FF7AA0"/></svg>Ring = happening now</span>';
+      }
+      if(window.jetIsOn && window.jetIsOn()) c += '<span class="lg-line">Jet streams: typical pattern, not a forecast</span>';
+      legend.innerHTML = c + '<button class="lg-toggle">Full key</button>';
+      return;
+    }
+    var html = '';
+    if(state.lens==='risk'){
+      html += '<div class="grp">Country shade: vulnerability (INFORM)</div>';
+      VCLASS.forEach(function(k){ html += row(k.color, k.label); });
+      html += row('var(--land-neutral)','Not covered');
+      html += '<div class="grp">Marker: hazard × vulnerability</div>';
+      PCLASS.forEach(function(k){ html += row(k.color, k.label); });
+      legend.innerHTML = html + '<button class="lg-toggle">Hide key</button>'; return;
+    }
+    html += '<div class="grp">Risk</div>';
+      RISKS.forEach(function(k){ html += row(TIER[k].color, TIER[k].label); });
+      html += '<div class="grp">Benefit</div>' + row(TIER.helps.color, 'Conditions improve');
+      html += '<div class="grp">Timing</div><div class="row"><svg viewBox="-5 -5 10 10"><circle r="3.6" fill="none" stroke="#FF7AA0" stroke-width="1.2"/><circle r="1.6" fill="#FF7AA0"/></svg>Ring: happening now</div>';
+      html += '<div class="grp">Icon above marker</div><div class="icons">';
+      [['sun','Drier'],['drop','Wetter'],['wave','Flood risk'],['storm','Fewer storms']].forEach(function(x){ html += '<span>'+glyphSvg(x[0])+x[1]+'</span>'; });
+    html += '</div>';
+    if(window.jetIsOn && window.jetIsOn()) html += '<div class="grp">Jet streams</div><div class="row" style="max-width:200px">Typical El Niño winter pattern, not a forecast</div>';
+    legend.innerHTML = html + '<button class="lg-toggle">Hide key</button>';
+  }
+
+  // ---------- panel ----------
+  var SEV_LEAD = { critical:'Lives, or the livelihoods of millions of people, at serious risk.', high:'Widespread flood, drought or wildfire damage is likely.', moderate:'Noticeable disruption to water, farming or daily life is favored.', watch:'A mild shift from normal. Worth knowing, unlikely to be severe.', helps:'Places where El Niño tends to improve conditions.' };
+  function statusTag(r){ return r.status==='now' ? '<span class="status now">Happening now</span>' : '<span class="status outlook">Outlook</span>'; }
+  function item(r){
+    var desc = r.line;
+    return '<li><button data-id="'+r.id+'"><span class="dot" style="background:'+colorOf(r)+'"></span><span class="nm">'+r.name+statusTag(r)+'</span><span class="ln">'+desc+'</span></button></li>';
+  }
+  function renderPanel(){
+    if(state.sel){
+      var r = byId[state.sel];
+      var badges = '<span class="badge tier" style="background:'+TIER[r.tier].hex+'">'+TIER[r.tier].badge+'</span>';
+      var tags = '';
+      if(r.rain) tags += '<span class="badge">'+RAIN[r.rain].label+'</span>';
+      var figs = r.figs.length ? '<div class="figs">'+r.figs.map(function(f){ return '<div class="fig"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>'; }).join('')+'</div>' : '';
+      var where = r.countries ? '<p class="where">Shaded on the map: '+r.countries.join(', ')+'.</p>' : (r.states ? '<p class="where">Shaded on the map by U.S. state.</p>' : '');
+      var ln = latestFor(r.id);
+      var latest = ln ? '<div class="latest"><span class="lt-h">'+NST[ln.st][0]+' Latest · '+ln.date+'</span>'+ln.title+' <button class="linkbtn" id="to-week">This week →</button></div>' : '';
+      function sec(title, body, open){ return body ? '<details class="more"'+(open?' open':'')+'><summary>'+title+'</summary><div class="more-b">'+body+'</div></details>' : ''; }
+      panel.innerHTML = '<button class="back" id="back">← Back to list</button><h2>'+r.name+'</h2><div class="badges">'+statusTag(r).replace('margin-left:6px','')+badges+'</div>'+latest+'<p class="summary">'+r.summary+'</p>'+chainHtml(r.id)+figs+
+        sec(r.seesaw ? 'Hurricane numbers so far' : '', r.seesaw ? seesawHtml() : '', true)+
+        sec('How sure are we?', relHtml(r))+
+        sec('Who\'s exposed', vulnHtml(r))+
+        sec('What past events cost', pastHtml(r.id))+
+        sec('Sources and details', '<div class="badges">'+tags+'</div>'+where+sourcesHtml(r.id)+'<p class="caveat">'+(r.status==='now' ? 'Impacts reported by agencies and news outlets as of '+LIVE.updatedLong+'. ' : '')+'Outlooks describe shifted odds for the coming months, not guarantees.</p>');
+      var tw = document.getElementById('to-week'); if(tw) tw.addEventListener('click', function(){ showView('week'); });
+      document.getElementById('back').addEventListener('click', function(){ state.sel=null; update(); });
+      return;
+    }
+    var list = regions.filter(matches).sort(function(a,b){ return TIER[a.tier].rank - TIER[b.tier].rank; });
+    if(state.lens==='risk'){
+      list.sort(function(a,b){ var pa=priorityOf(a), pb=priorityOf(b); if(pa==null&&pb==null) return 0; if(pa==null) return 1; if(pb==null) return -1; return pb-pa; });
+      var html2 = '<h2>Who is actually at risk</h2><p class="lead">Hazard is not disaster. This ranking multiplies each region\'s hazard tier by how vulnerable its people are, so a moderate drought in Haiti ranks alongside a high flood risk in Ecuador.</p><ul class="rlist">'+
+        list.map(function(r){ var p=priorityOf(r), k=pclass(p); return '<li><button data-id="'+r.id+'"><span class="dot" style="background:'+k.color+'"></span><span class="nm">'+r.name+' <span class="pscore">'+(p==null?'n/a':p.toFixed(1))+'</span></span><span class="ln">'+TIER[r.tier].badge+' hazard × vulnerability '+(vulnOf(r)==null?'not rated':vulnOf(r).toFixed(1))+'</span></button></li>'; }).join('')+'</ul>'+
+        '<p class="caveat">Vulnerability scores cover Latin America and the Caribbean only; U.S. regions are listed as not rated. This is a transparent editorial formula, not an official ranking.</p>';
+      panel.innerHTML = html2;
+      $$('#panel [data-id]').forEach(function(b){ b.addEventListener('click', function(){ select(b.dataset.id); }); });
+      return;
+    }
+    var risks = list.filter(function(r){ return r.tier!=='helps'; });
+    var benefits = list.filter(function(r){ return r.tier==='helps'; });
+    var title, lead;
+    if(state.lens==='severity'){
+      if(state.sev==='all'){ title = 'All '+list.length+' regions'; lead = 'Risks first, most severe at the top, then the places El Niño tends to help. "Happening now" means impacts are already reported; "Outlook" means expected in the coming months.'; }
+      else { title = (state.sev==='helps' ? 'Benefits' : TIER[state.sev].label+' risk')+': '+list.length+' region'+(list.length===1?'':'s'); lead = SEV_LEAD[state.sev]; }
+    }
+    if(state.phase){
+      var ph = PHASE[state.phase];
+      title = ph.name+' ('+ph.months+'): '+list.length+' region'+(list.length===1?'':'s');
+      lead = ph.text+' <em>Typical timing; every event runs a little differently.</em> <button class="clearphase" id="clearphase">Show all phases</button>';
+    }
+    var html = '<h2>'+title+'</h2><p class="lead">'+lead+'</p>';
+    if(risks.length && benefits.length){
+      html += '<div class="rgroup">Risks</div><ul class="rlist">'+risks.map(item).join('')+'</ul>';
+      html += '<div class="rgroup">Where El Niño helps</div><ul class="rlist">'+benefits.map(item).join('')+'</ul>';
+    } else {
+      html += '<ul class="rlist">'+list.map(item).join('')+'</ul>';
+    }
+    html += '<p class="caveat">Outlooks describe shifted odds, not guarantees.</p>';
+    panel.innerHTML = html;
+    $$('#panel [data-id]').forEach(function(b){ b.addEventListener('click', function(){ select(b.dataset.id); }); });
+    var cp = document.getElementById('clearphase'); if(cp) cp.addEventListener('click', function(){ state.phase=null; update(); });
+  }
+
+  // ---------- zoom ----------
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var anim = null;
+  function setZoom(z){
+    state.zoom = z;
+    $$('[data-zoom]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.zoom===z); });
+    var from = state.vb.slice(), to = ZOOM[z];
+    if(anim) cancelAnimationFrame(anim);
+    if(reduce){ state.vb = to.slice(); svg.setAttribute('viewBox', to.join(' ')); renderMarkers(); if(window.jetRedrawStatic) window.jetRedrawStatic(); return; }
+    var t0 = null, dur = 550;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min(1,(ts-t0)/dur), e = p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+      state.vb = from.map(function(v,i){ return v + (to[i]-v)*e; });
+      svg.setAttribute('viewBox', state.vb.join(' '));
+      renderMarkers();
+      if(p<1) anim = requestAnimationFrame(step);
+    }
+    anim = requestAnimationFrame(step);
+  }
+  $$('[data-zoom]').forEach(function(b){ b.addEventListener('click', function(){ setZoom(b.dataset.zoom); }); });
+
+  // ---------- free pan & zoom: drag, wheel/trackpad, pinch, +/- buttons ----------
+  (function(){
+    var MINW = 55, MAXW = 760, BOUNDS = [-160, -140, 800, 900]; // x0, y0, x1, y1 limits for the view centre
+    var hint = document.getElementById('pz-hint'), raf = null, pending = null;
+    function hideHint(){ if(hint && !hint.classList.contains('gone')) hint.classList.add('gone'); }
+    function geom(){ var r = svg.getBoundingClientRect(), vb = state.vb, s = Math.min(r.width/vb[2], r.height/vb[3]); return { r:r, s:s, ox:(r.width - vb[2]*s)/2, oy:(r.height - vb[3]*s)/2 }; }
+    function clamp(vb){
+      var w = Math.max(MINW, Math.min(MAXW, vb[2])), h = vb[3]*(w/vb[2]);
+      var cx = vb[0] + vb[2]/2, cy = vb[1] + vb[3]/2;
+      cx = Math.max(BOUNDS[0], Math.min(BOUNDS[2], cx)); cy = Math.max(BOUNDS[1], Math.min(BOUNDS[3], cy));
+      return [cx - w/2, cy - h/2, w, h];
+    }
+    function apply(vb){
+      pending = clamp(vb);
+      state.vb = pending.slice();
+      if(state.zoom !== 'custom'){ state.zoom = 'custom'; $$('[data-zoom]').forEach(function(b){ b.setAttribute('aria-pressed', false); }); }
+      if(raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = null; svg.setAttribute('viewBox', state.vb.join(' ')); renderMarkers();
+        if(window.jetRedrawStatic) window.jetRedrawStatic();
+      });
+    }
+    function stopAnim(){ if(anim){ cancelAnimationFrame(anim); anim = null; } }
+    // zoom by factor f (>1 = zoom out) around a screen point (clientX, clientY)
+    function zoomAt(f, cx, cy){
+      stopAnim();
+      var g = geom(), vb = state.vb.slice();
+      var nw = Math.max(MINW, Math.min(MAXW, vb[2]*f)); f = nw/vb[2];
+      var mx = cx - g.r.left, my = cy - g.r.top;
+      var px = vb[0] + (mx - g.ox)/g.s, py = vb[1] + (my - g.oy)/g.s;
+      apply([px - (mx - g.ox)*f/g.s, py - (my - g.oy)*f/g.s, vb[2]*f, vb[3]*f]);
+      hideHint();
+    }
+    // wheel & trackpad pinch (ctrl+wheel)
+    svg.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var dy = e.deltaMode === 1 ? e.deltaY*16 : e.deltaY;
+      zoomAt(Math.exp(dy * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
+    }, { passive:false });
+    // pointer drag + two-finger pinch
+    var pts = {}, drag = null, pinch = null, moved = false, suppressClick = false;
+    svg.addEventListener('pointerdown', function(e){
+      if(e.pointerType === 'mouse' && e.button !== 0) return;
+      pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+      var ids = Object.keys(pts);
+      if(ids.length === 1){ drag = { x:e.clientX, y:e.clientY, vb:state.vb.slice(), s:geom().s }; moved = false; }
+      else if(ids.length === 2){
+        var a = pts[ids[0]], b = pts[ids[1]];
+        pinch = { d:Math.hypot(a.x-b.x, a.y-b.y) || 1, w:state.vb[2] }; drag = null; moved = true;
+      }
+    });
+    svg.addEventListener('pointermove', function(e){
+      if(!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+      var ids = Object.keys(pts);
+      if(pinch && ids.length >= 2){
+        var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a.x-b.x, a.y-b.y) || 1;
+        var targetW = pinch.w * pinch.d / d;
+        zoomAt(targetW / state.vb[2], (a.x+b.x)/2, (a.y+b.y)/2);
+        return;
+      }
+      if(!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if(!moved && Math.hypot(dx, dy) < 5) return;
+      if(!moved){ moved = true; stopAnim(); svg.classList.add('dragging'); try{ svg.setPointerCapture(e.pointerId); }catch(err){} hideHint(); }
+      apply([drag.vb[0] - dx/drag.s, drag.vb[1] - dy/drag.s, drag.vb[2], drag.vb[3]]);
+    });
+    function end(e){
+      delete pts[e.pointerId];
+      if(Object.keys(pts).length < 2) pinch = null;
+      if(!Object.keys(pts).length){ if(moved) suppressClick = true; drag = null; svg.classList.remove('dragging'); setTimeout(function(){ suppressClick = false; }, 0); }
+    }
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end); svg.addEventListener('pointerleave', function(e){ if(e.pointerType==='mouse') end(e); });
+    // a drag must not count as a click on a marker or country
+    svg.addEventListener('click', function(e){ if(suppressClick){ e.stopPropagation(); e.preventDefault(); suppressClick = false; } }, true);
+    // +/- buttons zoom around the map centre
+    function centre(){ var r = svg.getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; }
+    document.getElementById('zoom-in').addEventListener('click', function(){ var c = centre(); zoomAt(1/1.5, c[0], c[1]); });
+    document.getElementById('zoom-out').addEventListener('click', function(){ var c = centre(); zoomAt(1.5, c[0], c[1]); });
+    setTimeout(hideHint, 6000);
+  })();
+
+  function ping(id){
+    var r = byId[id], g = document.getElementById('pings'); if(!r || !g) return;
+    var k = (ZOOM[r.zoom] || ZOOM.all)[2] / 480;
+    setTimeout(function(){
+      [0, 380].forEach(function(delay){
+        var c = document.createElementNS(NS,'circle');
+        c.setAttribute('cx', r.x); c.setAttribute('cy', r.y); c.setAttribute('r', 7*k);
+        c.setAttribute('class','ping'); c.style.animationDelay = delay+'ms';
+        g.appendChild(c); setTimeout(function(){ c.remove(); }, 2200+delay);
+      });
+    }, 620);
+  }
+  function select(id){
+    var r = byId[id];
+    state.sel = id;
+    if(!matches(r)){ if(state.phase && PHASE[state.phase].regions.indexOf(id)<0) state.phase = null; if(!baseMatch(r)){ state.lens = 'severity'; state.sev = 'all'; } }
+    update();
+    if(r.zoom !== state.zoom) setZoom(r.zoom);
+  }
+
+  $$('[data-lens]').forEach(function(b){
+    b.addEventListener('click', function(){ state.lens = b.dataset.lens; state.sel = null; update(); });
+  });
+
+  function update(){
+    $$('[data-lens]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.lens===state.lens); });
+    renderChips(); renderPhaseChip(); paint(); renderMarkers(); renderLegend(); renderPanel();
+  }
+
+  function showView(name){
+    $$('[data-view]').forEach(function(x){ x.setAttribute('aria-selected', x.dataset.view===name); });
+    $$('.view').forEach(function(v){ v.classList.toggle('on', v.id==='view-'+name); });
+    if(name==='map') renderMarkers();
+  }
+  $$('[data-view]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.dataset.view); }); });
+  renderTimeline();
+  (function renderNews(){
+    var el = document.getElementById('news');
+    var items = NEWS.items.map(function(n){
+      var reg = n.region ? '<button class="nw-reg" data-goto="'+n.region+'">'+byId[n.region].short+'</button>' : '<span class="nw-reg nw-all">Whole event</span>';
+      return '<li class="nw nw-'+NST[n.st][2]+'"><div class="nw-meta"><span class="nw-st">'+NST[n.st][0]+' '+NST[n.st][1]+'</span>'+reg+'<span class="nw-date">'+n.date+'</span></div>'+
+        (n.spark ? '<div class="nw-body"><div><h3>'+n.title+'</h3><p>'+n.why+'</p></div>'+sparkSvg(n.spark, NCOL[n.st])+'</div>' : '<h3>'+n.title+'</h3><p>'+n.why+'</p>')+'<div class="nw-src"><a href="'+n.src[1]+'" target="_blank" rel="noopener noreferrer">'+n.src[0]+'</a><span class="'+(n.primary?'prim':'sec')+'">'+(n.primary?'Primary source':'News report')+'</span></div></li>';
+    }).join('');
+    el.innerHTML = '<div class="nw-head"><span class="nw-issue">Issue '+NEWS.no+'</span><h2>'+NEWS.issue+'</h2></div>'+
+      '<div class="nw-top"><div class="rgroup">3 things to know</div><ol>'+NEWS.top.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol></div>'+
+      '<ul class="nwlist">'+items+'</ul>'+
+      '<details class="more"><summary>Past issues</summary><div class="more-b">'+((NEWS.past||[]).length ? NEWS.past.map(function(pi){
+        return '<div class="nw-past"><div class="nw-head"><span class="nw-issue">Issue '+pi.no+'</span><b>'+pi.issue+'</b></div><ol>'+pi.top.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol>'+(pi.note ? '<p class="caveat">'+pi.note+'</p>' : '')+'</div>';
+      }).join('') : '<p class="caveat">Earlier issues will collect here.</p>')+'</div></details>'+
+      '<p class="caveat">Written fresh each week from the sources linked. Updated '+LIVE.updatedLong+'.</p>';
+    $$('#news [data-goto]').forEach(function(b){ b.addEventListener('click', function(){ state.phase=null; showView('map'); select(b.dataset.goto); ping(b.dataset.goto); }); });
+    document.getElementById('tabbadge').textContent = NEWS.items.length;
+  })();
+  document.getElementById('jet-show').addEventListener('click', function(){ showView('map'); if(window.jetSet) window.jetSet(true); });
+  $$('.wl [data-goto]').forEach(function(b){ b.addEventListener('click', function(){ state.phase=null; showView('map'); select(b.dataset.goto); ping(b.dataset.goto); }); });
+  $$('[data-costgo]').forEach(function(b){ b.addEventListener('click', function(){ state.phase=null; showView('map'); select(b.dataset.costgo); }); });
+
+
+  // ---------- comparison chart: NOAA RONI, 2026 vs record years (reusable, full or compact) ----------
+  function drawCompare(grid, lines, o){
+    o = o || {};
+    var x0=o.x0||64, x1=o.x1||740, y0=o.y0||200, ys=o.ys||60, fs=o.fs||12, labY=o.labY||288, tx=o.tx||14, lw=o.lw||2.2, mono='JetBrains Mono, ui-monospace, Menlo, monospace';
+    function px(i){ return x0 + i*(x1-x0)/15; }
+    function py(v){ return y0 - v*ys; }
+    function el(tag, a, parent){ var n=document.createElementNS(NS,tag); for(var k in a) n.setAttribute(k,a[k]); parent.appendChild(n); return n; }
+    [-1,0,1,2,3].forEach(function(v){
+      el('line',{x1:x0,x2:x1,y1:py(v),y2:py(v),stroke: v===0 ? 'rgba(232,234,240,.35)' : 'rgba(232,234,240,.1)'},grid);
+      var t=el('text',{x:tx,y:py(v)+4,'font-size':fs-1,'font-family':mono,fill:'rgba(232,234,240,.5)'},grid); t.textContent=(v>0?'+':'')+v+'°C';
+    });
+    el('line',{x1:x0,x2:x1,y1:py(2.5),y2:py(2.5),stroke:'rgba(255,42,109,.55)','stroke-dasharray':'2 4'},grid);
+    var tht=el('text',{x:x0+4,y:py(2.5)-5,'font-size':fs-1,'font-family':mono,fill:'rgba(255,122,160,.9)'},grid); tht.textContent=o.compact?'+2.5°C: beyond any since 1950':'+2.5°C: beyond any event since 1950';
+    (o.compact ? [['Dec–Feb',0],['Jun–Aug',6],['Dec–Feb',12]] : [['Dec–Feb',0],['Mar–May',3],['Jun–Aug',6],['Sep–Nov',9],['Dec–Feb',12],['Mar–May',15]]).forEach(function(m){
+      var t=el('text',{x:px(m[1]),y:labY,'text-anchor':'middle','font-size':fs-1,'font-family':mono,fill:'rgba(232,234,240,.5)'},grid); t.textContent=m[0];
+    });
+    var s82=RONI.s82, s97=RONI.s97, s15=RONI.s15, s26=RONI.s26, Lo=lastObs(), Pk=peakFc();
+    var f26=[[Lo.i,Lo.v]].concat(RONI.fc.map(function(f){ return [f.i, f.med]; }));
+    function d(s){ return s.map(function(v,i){ return (i?'L':'M')+px(i).toFixed(1)+','+py(v).toFixed(1); }).join(' '); }
+    function add(dd,col,dash,w){ var a={d:dd,fill:'none',stroke:col,'stroke-width':w||lw,'stroke-linejoin':'round'}; if(dash) a['stroke-dasharray']='6 5'; el('path',a,lines); }
+    // NOAA's middle-50% range for each forecast season, fanning out from the latest observation
+    var band=[[Lo.i,Lo.v]].concat(RONI.fc.map(function(f){ return [f.i,f.p75]; }), RONI.fc.slice().reverse().map(function(f){ return [f.i,f.p25]; }));
+    el('polygon',{points:band.map(function(q){ return px(q[0]).toFixed(1)+','+py(q[1]).toFixed(1); }).join(' '),fill:'rgba(255,42,109,.32)'},lines);
+    // peak season: 5th to 75th percentile
+    el('line',{x1:px(Pk.i),x2:px(Pk.i),y1:py(Pk.p5),y2:py(Pk.p75),stroke:'rgba(255,42,109,.75)','stroke-width':o.compact?4:5,'stroke-linecap':'round'},lines);
+    add(d(s82),'#8A96B0'); add(d(s97),'#FFD700'); add(d(s15),'#3D8BFF');
+    add(d(s26),'#FF2A6D',false,lw*1.5);
+    add(f26.map(function(q,i){ return (i?'L':'M')+px(q[0]).toFixed(1)+','+py(q[1]).toFixed(1); }).join(' '),'#FF2A6D',true,lw*1.5);
+    function dot(i,v){ el('circle',{cx:px(i),cy:py(v),r:o.compact?4:5,fill:'#FF2A6D',stroke:'#12141C','stroke-width':2},lines); }
+    function lab(x,y,txt){ var t=el('text',{x:x,y:y,'font-family':mono,'font-size':fs,fill:'#E8EAF0'},lines); t.textContent=txt; return t; }
+    dot(Lo.i,Lo.v); el('line',{x1:px(Lo.i)+3,y1:py(Lo.v)+7,x2:px(Lo.i)+26,y2:py(Lo.v)+42,stroke:'rgba(232,234,240,.45)'},lines); lab(px(Lo.i)+28, py(Lo.v)+56, o.compact?'Now '+num(Lo.v):'Latest ('+SEASON_SHORT[Lo.code]+'): '+sgn(Lo.v));
+    dot(Pk.i,Pk.med); var fl=lab(px(Pk.i)-10, py(Pk.med)-8, o.compact?'Forecast '+num(Pk.med):'NOAA forecast: '+sgn(Pk.med)); fl.setAttribute('text-anchor','end');
+  }
+  drawCompare(document.getElementById('h-grid'), document.getElementById('h-lines'));
+
+  // ---------- peak bars (RONI) ----------
+  (function(){
+    var peaks=[['2026–27 (NOAA forecast)',sgn(peakFc().med),peakFc().med,true],['1982–83','+2.40°C',2.40],['1997–98','+2.28°C',2.28],['2015–16','+2.25°C',2.25],['2023–24','+1.42°C',1.42]];
+    document.getElementById('bars').innerHTML = peaks.map(function(p){
+      return '<div class="bar'+(p[3]?' now':'')+'"><div class="top"><span>'+p[0]+'</span><b>'+p[1]+'</b></div><div class="track"><div class="fill" style="width:'+(p[2]/3*100).toFixed(1)+'%"></div></div></div>';
+    }).join('');
+  })();
+
+
+  // ---------- How it works: Pacific cross-section ----------
+  (function(){
+    var svgE = document.getElementById('engine'); if(!svgE) return;
+    (function(){ var src = document.getElementById('land'), dst = document.getElementById('loc-land'); if(!src || !dst) return;
+      Array.prototype.forEach.call(src.querySelectorAll('path'), function(p){ var q = document.createElementNS(NS,'path'); q.setAttribute('d', p.getAttribute('d')); dst.appendChild(q); }); })();
+    var slider = document.getElementById('engine-t');
+    function L(a,b,t){ return a+(b-a)*t; }
+    function el(tag, attrs, parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); (parent||svgE).appendChild(e); return e; }
+    var W=900, SURF=200, BOT=410, WX=70, EX=830;
+    // static layers
+    el('rect',{x:0,y:0,width:W,height:SURF,fill:'#0B0D14'});
+    el('rect',{x:0,y:SURF,width:W,height:BOT-SURF,fill:'#0A1A3A'});
+    var cold = el('path',{fill:'#081230'});
+    var warm = el('path',{fill:'url(#e-warm)'});
+    var thermo = el('path',{fill:'none',stroke:'#3D8BFF','stroke-width':2,'stroke-dasharray':'6 5'});
+    var thermoLab = el('text',{'font-size':12,fill:'#7FB2FF'}); thermoLab.textContent='Thermocline: top of the cold deep water';
+    // upwelling arrows near South America
+    var upG = el('g',{});
+    [0,1,2].forEach(function(i){ el('path',{d:'M'+(760+i*22)+',330 C'+(760+i*22)+',290 '+(770+i*22)+',260 '+(775+i*22)+',215',fill:'none',stroke:'#3DD6FF','stroke-width':1.6,'marker-end':'url(#e-arrow-c)'},upG); });
+    var upLab = el('text',{x:700,y:360,'font-size':12,fill:'#3DD6FF'},upG); upLab.textContent='Cold water wells up';
+    // land
+    el('path',{d:'M0,165 L40,160 L'+WX+',170 L'+WX+',410 L0,410 Z',fill:'#10131C',stroke:'rgba(232,234,240,.3)'});
+    el('path',{d:'M'+EX+',185 L850,120 L868,70 L885,110 L900,105 L900,410 L'+EX+',410 Z',fill:'#10131C',stroke:'rgba(232,234,240,.3)'});
+    var lab=function(x,y,txt,anchor,col,size){ var t=el('text',{x:x,y:y,'text-anchor':anchor||'start','font-size':size||12,fill:col||'rgba(232,234,240,.6)'}); t.textContent=txt; return t; };
+    lab(8,150,'Indonesia & Australia','start'); lab(892,58,'South America','end'); lab(450,395,'Pacific Ocean, roughly 15,000 km wide','middle','rgba(232,234,240,.4)',11);
+    // walker circulation loop
+    var loop = el('path',{fill:'none',stroke:'rgba(232,234,240,.55)','stroke-width':2,'marker-end':'url(#e-arrow)'});
+    var sink = el('path',{fill:'none',stroke:'#FFD700','stroke-width':2.2,'marker-end':'url(#e-arrow-y)'});
+    var sinkLab = el('text',{'font-size':12,fill:'#FFD700','text-anchor':'middle'});
+    var sinkW = el('path',{d:'M110,40 L110,140',fill:'none',stroke:'#FFD700','stroke-width':2.2,'marker-end':'url(#e-arrow-y)'});
+    var sinkWLab = el('text',{x:118,y:95,'font-size':12,fill:'#FFD700'}); sinkWLab.textContent='Drier here';
+    // storm cloud
+    var cloud = el('g',{});
+    el('path',{d:'M-60,40 C-70,20 -45,5 -30,12 C-25,-8 10,-10 18,8 C35,0 58,12 52,30 C70,35 66,58 48,60 L-55,60 C-75,60 -78,42 -60,40 Z',fill:'rgba(232,234,240,.85)'},cloud);
+    [-40,-20,0,20,40].forEach(function(x){ el('line',{x1:x,y1:66,x2:x-8,y2:110,stroke:'#3DD6FF','stroke-width':2,'stroke-linecap':'round'},cloud); });
+    var cloudLab = el('text',{x:0,y:-18,'text-anchor':'middle','font-size':12,fill:'#E8EAF0'},cloud); cloudLab.textContent='Storms and heavy rain';
+    // trade winds
+    var winds = el('g',{}); var windArrows=[];
+    [620,470,320,170].forEach(function(x){ windArrows.push(el('line',{x1:x,y1:178,x2:x-110,y2:178,stroke:'#01FFFF','stroke-width':3,'marker-end':'url(#e-arrow-c)'},winds)); });
+    var windLab = el('text',{x:460,y:170,'text-anchor':'middle','font-size':12,fill:'#01FFFF'});
+    var anomLab = el('text',{'font-size':12,'font-family':'JetBrains Mono, ui-monospace, monospace',fill:'#FF7AA0','text-anchor':'middle'});
+    var CAP = [
+      ['Normal year','Strong trade winds blow west along the equator, piling warm water up near Indonesia and pulling cold water up along South America. Warm water feeds storms in the west; dry air sinks in the east.'],
+      ['El Niño year','The trade winds weaken. Warm water sloshes east and the cold water stops welling up off South America. The storms follow the warm water toward the central Pacific, and the dry, sinking air shifts over Indonesia and the Amazon.']
+    ];
+    var capT = document.getElementById('engine-cap-title'), capB = document.getElementById('engine-cap');
+    function draw(t){
+      var sW = L(193,200,t), sE = L(206,200,t);            // sea surface tilt (exaggerated)
+      var wW = L(262,238,t), wE = L(212,246,t);            // bottom of warm layer
+      var tW = L(335,300,t), tE = L(238,282,t);            // thermocline
+      var mid = function(a,b){ return (a+b)/2; };
+      warm.setAttribute('d','M'+WX+','+sW+' L'+EX+','+sE+' L'+EX+','+wE+' C600,'+mid(wW,wE)+' 300,'+wW+' '+WX+','+wW+' Z');
+      thermo.setAttribute('d','M'+WX+','+tW+' C300,'+tW+' 600,'+mid(tW,tE)+' '+EX+','+tE);
+      cold.setAttribute('d','M'+WX+','+tW+' C300,'+tW+' 600,'+mid(tW,tE)+' '+EX+','+tE+' L'+EX+','+BOT+' L'+WX+','+BOT+' Z');
+      thermoLab.setAttribute('x',110); thermoLab.setAttribute('y', tW+24);
+      upG.style.opacity = (1-t).toFixed(2);
+      var cx = L(150,540,t); cloud.setAttribute('transform','translate('+cx+',48)');
+      // walker loop: rise at cloud, travel east aloft, sink
+      var sx = L(740,860,t);
+      loop.setAttribute('d','M'+(cx+50)+',70 C'+(cx+120)+',20 '+(sx-80)+',20 '+(sx-8)+',30');
+      loop.style.opacity = L(1,.7,t);
+      sink.setAttribute('d','M'+sx+',38 L'+sx+','+(t>0.5?110:150));
+      sinkLab.setAttribute('x', t>0.5 ? sx-12 : sx); sinkLab.setAttribute('y', t>0.5 ? 134 : 26);
+      sinkLab.textContent = t>0.5 ? 'Dry air sinks over the Amazon' : 'Dry air sinks';
+      sinkLab.setAttribute('text-anchor', t>0.5 ? 'end':'middle');
+      sinkW.style.opacity = Math.max(0,(t-0.4)/0.6).toFixed(2); sinkWLab.style.opacity = sinkW.style.opacity;
+      windArrows.forEach(function(a,i){ var x1=+a.getAttribute('x1'); a.setAttribute('x2', x1 - L(110,26,t)); a.style.opacity = L(1,.45,t); });
+      windLab.textContent = t>0.5 ? 'Trade winds weaken' : 'Strong trade winds';
+      anomLab.setAttribute('x',600); anomLab.setAttribute('y',228); anomLab.style.opacity = t.toFixed(2);
+      anomLab.textContent = 'Surface water about +3°C above normal';
+      var c = CAP[t>0.5?1:0]; capT.textContent = c[0]; capB.textContent = c[1];
+      var band = document.getElementById('loc-band'), ll = document.getElementById('loc-lab');
+      if(band){
+        var mix = function(a,b){ return Math.round(a+(b-a)*t); };
+        var col = 'rgb('+mix(61,255)+','+mix(139,42)+','+mix(255,109)+')';
+        band.setAttribute('fill', col); band.style.opacity = (0.45+0.5*t).toFixed(2);
+        band.style.filter = 'drop-shadow(0 0 '+(2+8*t).toFixed(1)+'px '+col+')';
+        ll.setAttribute('fill', col); ll.textContent = t>0.5 ? 'Warm: about +3°C above normal' : 'Normal: warm pool stays west';
+      }
+      $$('[data-engine]').forEach(function(b){ b.setAttribute('aria-pressed', (b.dataset.engine==='1') === (t>0.5)); });
+    }
+    function setT(v){ slider.value = v; draw(v/100); }
+    slider.addEventListener('input', function(){ draw(slider.value/100); });
+    var anim=null;
+    $$('[data-engine]').forEach(function(b){ b.addEventListener('click', function(){
+      var to = b.dataset.engine==='1' ? 100 : 0, from = +slider.value;
+      if(anim) cancelAnimationFrame(anim);
+      if(reduce){ setT(to); return; }
+      var t0=null; function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/1400), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; setT(from+(to-from)*e); if(p<1) anim=requestAnimationFrame(step); }
+      anim=requestAnimationFrame(step);
+    }); });
+    setT(100);
+    document.getElementById('how-seesaw').addEventListener('click', function(){ state.phase=null; showView('map'); select('atlantic'); });
+    document.getElementById('engine-tomap').addEventListener('click', function(){ state.phase=null; state.sel=null; showView('map'); update(); });
+  })();
+
+  // ---------- jet stream layer: typical El Niño winter pattern (schematic, not a forecast) ----------
+  (function(){
+    var canvas = document.getElementById('wind-layer'), btn = document.getElementById('jet-toggle');
+    var ctx = canvas.getContext('2d');
+    var JETS = [
+      { name:'Subtropical jet: stronger', col:'1,255,255', n:90, speed:1.15,
+        pts:[[24,211.7],[73.2,203.4],[118.4,197.2],[163.5,197.2],[204.6,201.4],[245.6,203.4],[278.4,199.3],[327.7,191],[385.1,182.7],[442.6,174.4]], lab:[26,226] },
+      { name:'Northern jet: stays north', col:'232,234,240', n:45, speed:0.8,
+        pts:[[24,91.5],[81.5,87.4],[138.9,95.7],[196.4,108.1],[245.6,120.5],[294.8,128.8],[344.1,128.8],[401.5,120.5]], lab:[30,78] },
+      { name:'Southern jet: stronger', col:'1,255,255', n:60, speed:1.0,
+        pts:[[147.1,447.9],[204.6,452.1],[253.8,454.1],[294.8,456.2],[335.9,452.1],[376.9,445.9],[418,439.6],[459,435.5]], lab:[140,494] }
+    ];
+    JETS.forEach(function(j){
+      j.len=[0]; for(var i=1;i<j.pts.length;i++){ var a=j.pts[i-1],b=j.pts[i]; j.len.push(j.len[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1])); }
+      j.total=j.len[j.len.length-1];
+      j.parts=[]; for(var k=0;k<j.n;k++) j.parts.push({ d:Math.random()*j.total, off:(Math.random()-.5)*9, v:(0.6+Math.random()*0.8)*j.speed });
+    });
+    function at(j,d){
+      var i=1; while(i<j.len.length-1 && j.len[i]<d) i++;
+      var a=j.pts[i-1], b=j.pts[i], f=(d-j.len[i-1])/(j.len[i]-j.len[i-1]||1);
+      var dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy)||1;
+      return [a[0]+dx*f, a[1]+dy*f, -dy/L, dx/L, dx/L, dy/L];
+    }
+    var on=false, raf=null, lastKey='';
+    function geom(){
+      var r=canvas.getBoundingClientRect(), vb=state.vb, s=Math.min(r.width/vb[2], r.height/vb[3]);
+      return { w:r.width, h:r.height, s:s, ox:(r.width-vb[2]*s)/2 - vb[0]*s, oy:(r.height-vb[3]*s)/2 - vb[1]*s };
+    }
+    function size(){
+      var r=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+      canvas.width=Math.round(r.width*dpr); canvas.height=Math.round(r.height*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function labels(g){
+      ctx.font='600 '+(g.w<520?10:11)+'px "JetBrains Mono", ui-monospace, Menlo, monospace';
+      JETS.forEach(function(j){
+        var x=g.ox+j.lab[0]*g.s, y=g.oy+j.lab[1]*g.s;
+        ctx.lineWidth=3; ctx.strokeStyle='rgba(9,10,15,.9)'; ctx.strokeText(j.name,x,y);
+        ctx.fillStyle='rgba('+j.col+',.95)'; ctx.fillText(j.name,x,y);
+      });
+    }
+    function drawStatic(){
+      size(); var g=geom(); ctx.clearRect(0,0,g.w,g.h);
+      JETS.forEach(function(j){
+        ctx.beginPath(); j.pts.forEach(function(p,i){ var x=g.ox+p[0]*g.s, y=g.oy+p[1]*g.s; i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+        ctx.strokeStyle='rgba('+j.col+',.8)'; ctx.lineWidth=2; ctx.setLineDash([8,6]); ctx.stroke(); ctx.setLineDash([]);
+        var e=j.pts[j.pts.length-1], p=j.pts[j.pts.length-2], ang=Math.atan2(e[1]-p[1],e[0]-p[0]), ex=g.ox+e[0]*g.s, ey=g.oy+e[1]*g.s;
+        ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(ex-10*Math.cos(ang-0.45),ey-10*Math.sin(ang-0.45)); ctx.lineTo(ex-10*Math.cos(ang+0.45),ey-10*Math.sin(ang+0.45)); ctx.closePath();
+        ctx.fillStyle='rgba('+j.col+',.9)'; ctx.fill();
+      });
+      labels(g);
+    }
+    function frame(){
+      if(!on) return;
+      if(document.getElementById('view-map').classList.contains('on') && !document.hidden){
+        var g=geom(), key=state.vb.join(',')+g.w+'x'+g.h;
+        if(key!==lastKey){ size(); ctx.clearRect(0,0,g.w,g.h); lastKey=key; }
+        ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='rgba(0,0,0,0.14)'; ctx.fillRect(0,0,g.w,g.h);
+        ctx.globalCompositeOperation='source-over';
+        JETS.forEach(function(j){
+          ctx.fillStyle='rgba('+j.col+',.85)';
+          j.parts.forEach(function(p){
+            p.d+=p.v; if(p.d>j.total){ p.d=0; p.off=(Math.random()-.5)*9; }
+            var q=at(j,p.d), x=g.ox+(q[0]+q[2]*p.off)*g.s, y=g.oy+(q[1]+q[3]*p.off)*g.s;
+            ctx.beginPath(); ctx.arc(x,y,1.4,0,6.283); ctx.fill();
+          });
+        });
+        labels(g);
+      }
+      raf=requestAnimationFrame(frame);
+    }
+    function setOn(v){
+      on=v; btn.setAttribute('aria-pressed', v); btn.hidden=!v; canvas.hidden=!v; renderLegend();
+      if(raf){ cancelAnimationFrame(raf); raf=null; }
+      if(!v){ ctx.clearRect(0,0,canvas.width,canvas.height); return; }
+      lastKey=''; if(reduce){ drawStatic(); } else { raf=requestAnimationFrame(frame); }
+    }
+    btn.addEventListener('click', function(){ setOn(false); });
+    window.jetSet = setOn;
+    window.addEventListener('resize', function(){ if(on && reduce) drawStatic(); lastKey=''; });
+    window.jetRedrawStatic = function(){ if(on && reduce) drawStatic(); };
+    window.jetIsOn = function(){ return on; };
+  })();
+
+
+  // ---------- data export ----------
+  function csvCell(v){ if(v==null) return ''; var s=String(v); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+  function buildCsv(){
+    var rows = [['season','ronI_1982_83','roni_1997_98','roni_2015_16','roni_2026_27_observed','noaa_forecast_median','noaa_forecast_p25','noaa_forecast_p75','noaa_forecast_p5','noaa_forecast_p95']];
+    rows[0][1]='roni_1982_83';
+    RONI.seasons.forEach(function(s,i){
+      var f = RONI.fc.filter(function(x){ return x.i===i; })[0] || {};
+      rows.push([s, RONI.s82[i], RONI.s97[i], RONI.s15[i], RONI.s26[i], f.med, f.p25, f.p75, f.p5, f.p95]);
+    });
+    return '# El Niño Américas: NOAA Relative Oceanic Niño Index (RONI), three-month seasons, °C. Seasons run from Dec–Feb of the onset year.\n'+
+      '# Sources: NOAA CPC RONI table (https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt) and NOAA CPC official RONI outlook, '+LIVE.outlookIssued+'. Blank = not available.\n'+
+      rows.map(function(r){ return r.map(csvCell).join(','); }).join('\n')+'\n';
+  }
+  function buildJson(){
+    return JSON.stringify({
+      title:'El Niño Américas: regional risk matrix', updated:LIVE.updatedISO,
+      notes:'Tiers are an editorial summary of reported and expected impacts, not an official classification. Vulnerability = highest INFORM Latin America & Caribbean risk score (2020 regional release) among the region\'s countries. Priority = hazard tier (critical 4, high 3, moderate 2, watch 1) × vulnerability.',
+      regions: regions.map(function(r){
+        var v = vulnOf(r), p = priorityOf(r), rel = REL[r.id], past = PAST[r.id];
+        return {
+          id:r.id, name:r.name, status: r.status==='now' ? 'happening now' : 'outlook', hazard_tier:TIER[r.tier].badge,
+          rain_outlook: r.rain ? RAIN[r.rain].label : null,
+          countries: r.countries || MARKER_COUNTRY[r.id] || null,
+          us_states: r.states ? statePaths.filter(function(sp){ return sp.getAttribute('data-region')===r.id; }).map(function(sp){ return sp.getAttribute('data-state'); }) : null,
+          summary:r.summary,
+          key_figures:(r.figs||[]).map(function(f){ return { value:f[0], label:f[1] }; }),
+          cascade: CHAIN[r.id] || null,
+          reliability: r.status==='now' ? 'already observed' : (rel ? { level:rel.level, basis:rel.note } : null),
+          vulnerability_inform: v, priority_score: p==null ? null : Math.round(p*10)/10,
+          past_cost: past ? { event:past.event, figures:past.stats.map(function(s){ return { value:s[0], label:s[1] }; }), note:past.note } : null,
+          sources:(SOURCES[r.id]||[]).map(function(s){ return { title:s[0], url:s[1] }; })
+        };
+      })
+    }, null, 2);
+  }
+  function saveFile(filename, data){
+    var st = document.getElementById('exp-status');
+    function fallback(){
+      try{ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type: /\.csv$/.test(filename)?'text/csv':'application/json'})); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000); st.textContent='Download started.'; }
+      catch(e){ st.textContent='Downloads are not available in this view.'; }
+    }
+    if(window.claude && window.claude.use){
+      window.claude.use('downloads').then(function(dl){
+        if(!dl){ fallback(); return; }
+        dl.save({ filename:filename, data:data }).then(function(){ st.textContent='Saved '+filename+'.'; }).catch(function(err){
+          var c = err && err.code;
+          st.textContent = c==='declined' ? 'Download cancelled.' : c==='rate_limited' ? 'A save prompt is already open.' : 'Downloads are not available in this view.';
+        });
+      });
+    } else { fallback(); }
+  }
+  $$('[data-export]').forEach(function(b){ b.addEventListener('click', function(){
+    if(b.dataset.export==='csv') saveFile('el-nino-americas-roni.csv', buildCsv());
+    else saveFile('el-nino-americas-risk-matrix.json', buildJson());
+  }); });
+
+  // ---------- location search ----------
+  (function(){
+    var input = document.getElementById('finder'), list = document.getElementById('finder-list'); if(!input) return;
+    var US = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+    var stateRegion = {}; statePaths.forEach(function(p){ stateRegion[p.getAttribute('data-state')] = p.getAttribute('data-region'); });
+    var DISPLAY = { 'United States of America':'United States', 'The Bahamas':'Bahamas' };
+    var ALIAS = { 'Perú':'Peru','México':'Mexico','Panamá':'Panama','Haití':'Haiti','Brasil':'Brazil','República Dominicana':'Dominican Republic','Estados Unidos':'United States of America','USA':'United States of America','U.S.':'United States of America' };
+    var CITY = { 'Miami':'Florida','Tampa':'Florida','Orlando':'Florida','Houston':'Texas','Dallas':'Texas','San Antonio':'Texas','New Orleans':'Louisiana','Mobile':'Alabama','Phoenix':'Arizona','Tucson':'Arizona','Albuquerque':'New Mexico','Seattle':'Washington','Portland':'Oregon','Boise':'Idaho','Columbus':'Ohio','Cincinnati':'Ohio','Louisville':'Kentucky','Indianapolis':'Indiana','Los Angeles':'California','San Francisco':'California','New York City':'New York','Chicago':'Illinois','Atlanta':'Georgia',
+      'Lima':'Peru','Piura':'Peru','Trujillo':'Peru','Guayaquil':'Ecuador','Quito':'Ecuador','Bogotá':'Colombia','Medellín':'Colombia','Cali':'Colombia','Caracas':'Venezuela','Manaus':'Brazil','Belém':'Brazil','Guatemala City':'Guatemala','Tegucigalpa':'Honduras','San Pedro Sula':'Honduras','San Salvador':'El Salvador','Managua':'Nicaragua','Panama City':'Panama','San José':'Costa Rica','Port-au-Prince':'Haiti','Havana':'Cuba','Kingston':'Jamaica','San Juan':'Puerto Rico','Santo Domingo':'Dominican Republic','Nassau':'The Bahamas',
+      'Buenos Aires':'Argentina','Córdoba':'Argentina','Santiago':'Chile','Montevideo':'Uruguay','Mexico City':'Mexico','Guadalajara':'Mexico','Toronto':'Canada','Vancouver':'Canada','Montreal':'Canada','La Paz':'Bolivia','Asunción':'Paraguay' };
+    var US_REGION_NAMES = { 'United States of America':true };
+    function norm(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.]/g,''); }
+    function target(place){ // country or US state -> {id, kind}
+      if(US.indexOf(place)>-1) return { id: stateRegion[place] || null, kind:'U.S. state' };
+      if(US_REGION_NAMES[place]) return { id:null, kind:'country', multi:true };
+      return { id: countryRegion[place] || null, kind:'country' };
+    }
+    var idx = [];
+    regions.forEach(function(r){ idx.push({ label:r.name, sub:'Region', id:r.id, place:r.name }); });
+    landPaths.forEach(function(p){ var c=p.getAttribute('data-country'), tg=target(c); idx.push({ label:DISPLAY[c]||c, sub:'Country', id:tg.id, place:DISPLAY[c]||c, multi:tg.multi, country:c }); });
+    US.forEach(function(s){ idx.push({ label:s, sub:'U.S. state', id:stateRegion[s]||null, place:s }); });
+    Object.keys(ALIAS).forEach(function(a){ var c=ALIAS[a], tg=target(c); idx.push({ label:a, sub:DISPLAY[c]||c, id:tg.id, place:DISPLAY[c]||c, multi:tg.multi, country:c }); });
+    var CITY_REGION = { 'Bogotá':'colombia-grid', 'Medellín':'colombia-grid', 'Panama City':'panama', 'Manaus':'north-sa' };
+    Object.keys(CITY).forEach(function(city){ var pl=CITY[city], tg=target(pl); idx.push({ label:city, sub:DISPLAY[pl]||pl, id:CITY_REGION[city]||tg.id, place:city+', '+(DISPLAY[pl]||pl), country:pl }); });
+    idx.forEach(function(e){ e.key = norm(e.label); });
+    var hits = [], active = -1;
+    function search(q){
+      q = norm(q.trim()); if(!q) return [];
+      var starts = [], words = [], inner = [];
+      idx.forEach(function(e){ if(e.key.indexOf(q)===0) starts.push(e); else if(e.key.split(/[\s,-]+/).some(function(w){ return w.indexOf(q)===0; })) words.push(e); else if(q.length>2 && e.key.indexOf(q)>-1) inner.push(e); });
+      return starts.concat(words, inner).slice(0,7);
+    }
+    function render(){
+      if(!hits.length){ list.hidden = true; input.setAttribute('aria-expanded','false'); return; }
+      list.innerHTML = hits.map(function(h,i){
+        var r = h.id && byId[h.id], note = r ? r.short : (h.multi ? 'Pick a state' : 'No specific outlook');
+        return '<li role="option" id="fo-'+i+'" aria-selected="'+(i===active)+'" data-i="'+i+'"><span class="fo-l">'+h.label+'</span><span class="fo-s">'+h.sub+'</span><span class="fo-r'+(r?'':' none')+'">'+note+'</span></li>';
+      }).join('');
+      list.hidden = false; input.setAttribute('aria-expanded','true');
+      if(active>-1) input.setAttribute('aria-activedescendant','fo-'+active); else input.removeAttribute('aria-activedescendant');
+    }
+    function choose(h){
+      if(!h) return;
+      list.hidden = true; input.setAttribute('aria-expanded','false'); input.value = h.label; input.blur();
+      state.phase = null; showView('map');
+      if(h.id){ if(state.lens!=='severity' && state.lens!=='risk') state.lens='severity'; select(h.id); ping(h.id); return; }
+      state.sel = null; update();
+      var v = h.country && INFORM[h.country];
+      panel.innerHTML = '<button class="back" id="back">← Back to list</button><h2>'+h.place+'</h2>'+
+        (h.multi ? '<p class="summary">The United States has several El Niño regions on this map. Search for a state, such as Florida, Arizona or Washington, to see its outlook.</p>'
+          : '<p class="summary">This dashboard doesn\'t map a specific El Niño outlook here. That usually means the signal is weak, mixed or less well documented, not that nothing will change. Check your national weather service for local forecasts.</p>')+
+        (v!=null && v ? '<p class="where">Vulnerability (INFORM): '+v.toFixed(1)+' out of 10, '+vclass(v).label.toLowerCase()+'.</p>' : '');
+      document.getElementById('back').addEventListener('click', function(){ state.sel=null; update(); });
+    }
+    input.addEventListener('input', function(){ hits = search(input.value); active = hits.length ? 0 : -1; render(); });
+    input.addEventListener('keydown', function(e){
+      if(list.hidden && e.key!=='Enter') return;
+      if(e.key==='ArrowDown'){ e.preventDefault(); active = Math.min(hits.length-1, active+1); render(); }
+      else if(e.key==='ArrowUp'){ e.preventDefault(); active = Math.max(0, active-1); render(); }
+      else if(e.key==='Enter'){ e.preventDefault(); choose(hits[active>-1?active:0]); }
+      else if(e.key==='Escape'){ list.hidden = true; input.setAttribute('aria-expanded','false'); }
+    });
+    list.addEventListener('mousedown', function(e){ var li = e.target.closest('li'); if(li){ e.preventDefault(); choose(hits[+li.dataset.i]); } });
+    input.addEventListener('blur', function(){ setTimeout(function(){ list.hidden = true; input.setAttribute('aria-expanded','false'); }, 120); });
+  })();
+
+  // ---------- deep links: #map, #week, #explained, #history, #vulnerability, #<region-id> ----------
+  var routing = false;
+  function currentRoute(){
+    var v = (document.querySelector('.view.on')||{}).id || 'view-map'; v = v.replace('view-','');
+    if(v!=='map') return v;
+    if(state.sel) return state.sel;
+    return state.lens==='risk' ? 'vulnerability' : 'map';
+  }
+  function setHash(){
+    if(routing) return;
+    var h = '#'+currentRoute();
+    if(location.hash === h) return;
+    try{ history.replaceState(null, '', h); }catch(e){}
+  }
+  function applyHash(){
+    var h = decodeURIComponent((location.hash||'').replace(/^#/,''));
+    if(!h) return;
+    routing = true;
+    try{
+      if(byId[h]){ state.phase=null; showView('map'); select(h); }
+      else if(h==='vulnerability'){ state.sel=null; state.lens='risk'; showView('map'); update(); }
+      else if(['map','week','explained','history'].indexOf(h)>-1){ if(h==='map'){ state.sel=null; update(); } showView(h); }
+    } finally { routing = false; }
+  }
+  window.addEventListener('hashchange', applyHash);
+  var _update = update; update = function(){ _update(); setHash(); };
+  var _showView = showView; showView = function(n){ _showView(n); setHash(); };
+  routing = true; update(); routing = false;
+  applyHash();
+  setHash();
+})();
+
+</script>
+</body>
+</html>
