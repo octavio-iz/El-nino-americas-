@@ -842,7 +842,7 @@
   };
   // zoom boxes keep part of the warm equatorial Pacific in view where possible
   var ZOOM = { all:[0,0,480,588], north:[40,70,320,190], central:[125,188,290,178], south:[150,262,330,318] };
-  var WARM_POS = { all:[40,314], central:[140,318], south:[154,362] };
+  var WARM_POS = { all:[30,314], central:[140,318], south:[154,362] };
 
   var regions = [
     { id:'peru', name:'Peru', short:'Peru', x:282.5, y:377.5, side:'l', tier:'critical', status:'now', rain:'much', zoom:'south',
@@ -1339,7 +1339,7 @@
     var wp = WARM_POS[state.zoom] || (state.zoom==='custom' ? WARM_POS.all : null);
     if(wp){
       warmLabel.style.display = '';
-      warmLabel.textContent = 'Warm water, ~+3°C above normal (raw reading)';
+      warmLabel.textContent = 'Warm water, ~+3°C (raw)';
       warmLabel.setAttribute('x', wp[0]); warmLabel.setAttribute('y', wp[1]);
       warmLabel.setAttribute('font-size', 10.5*k); warmLabel.setAttribute('stroke-width', 2.5*k);
     } else { warmLabel.style.display = 'none'; }
