@@ -288,10 +288,13 @@
   .clearphase{ background:none; border:0; padding:0; color:#7FE9FF; cursor:pointer; font-size:13px; text-decoration:underline; }
   .caveat{ font-size:12px; color:var(--on-dark-faint); line-height:1.5; margin:14px 0 0; }
 
-  .viewtabs{ display:flex; gap:4px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
-  .viewtabs button{ white-space:nowrap; flex:none; }
-  .viewtabs button{ background:none; border:0; padding:8px 14px 9px; font-size:14px; color:var(--on-dark-dim); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
-  .viewtabs button[aria-selected="true"]{ color:var(--on-dark); border-bottom-color:var(--amber); font-weight:600; }
+  .viewtabs{ display:flex; gap:4px; margin-left:auto; background:var(--panel); border:1px solid var(--line-strong); border-radius:2px; padding:4px; overflow-x:auto; scrollbar-width:none; }
+  .viewtabs button{ white-space:nowrap; flex:none; background:none; border:0; border-radius:2px; padding:9px 18px; font-size:15px; font-weight:600; color:var(--on-dark-dim); cursor:pointer; }
+  .viewtabs button:hover{ color:var(--on-dark); background:rgba(255,255,255,.07); }
+  .viewtabs button[aria-selected="true"]{ background:var(--amber); color:#090A0F; }
+  .viewtabs button[aria-selected="true"]:hover{ background:var(--amber); }
+  .viewtabs button[aria-selected="true"] .tabbadge{ background:#090A0F; color:var(--amber); }
+  .viewtabs button[aria-selected="true"]:focus-visible{ --accent:#090A0F; }
 
   .view{ min-height:0; display:none; }
   .view.on{ display:grid; }
@@ -421,7 +424,8 @@
     #engine{ min-height:0; min-width:720px; }
     #engine text{ font-size:15px; }
     .swipe-hint{ display:block; font-size:12px; color:var(--on-dark-faint); margin:2px 0 10px; }
-    .viewtabs button{ padding:8px 10px 9px; font-size:13.5px; }
+    .viewtabs{ margin-left:0; }
+    .viewtabs button{ padding:9px 12px; font-size:14px; }
     .tphase{ overflow:visible; }
     .phases{ grid-template-columns:repeat(4, minmax(118px,1fr)); overflow-x:auto; scrollbar-width:none; margin-right:-16px; padding-right:16px; }
     .phase small{ display:block; margin-left:0; }
@@ -453,27 +457,27 @@
 
   <header class="topbar">
     <div class="brand">El Niño Américas<small>The 2026–27 event and what it means for the hemisphere. Updated <span id="upd"></span>.</small></div>
-    <div class="hero">
-      <div class="gauge" id="gauge" role="group" aria-label="How strong is this El Niño?">
-        <div class="g-top"><span class="g-q">How strong is this El Niño?</span><span class="g-odds" id="g-odds"></span></div>
-        <div class="g-track">
-          <div class="g-bands" aria-hidden="true"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span class="rec">Historic</span></div>
-          <div class="g-range" id="g-range"></div><div class="g-range in" id="g-range-in"></div>
-          <div class="g-labels" aria-hidden="true" style="position:absolute;top:20px;left:0;right:0"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span>Historic</span></div>
-          <i class="g-mk avg" id="g-avg"></i><i class="g-mk now" id="g-now"></i><i class="g-mk peak" id="g-peak"></i>
-        </div>
-        <div class="g-legend" id="g-legend"></div>
-      </div>
-      <div class="hcard"><b class="hot" id="hc-coast"></b><span id="hc-coast-t"></span></div>
-    </div>
+    <nav class="viewtabs" role="tablist" aria-label="Dashboard views">
+      <button role="tab" data-view="map" aria-selected="true">Map</button>
+      <button role="tab" data-view="week" aria-selected="false">This week <span class="tabbadge" id="tabbadge"></span></button>
+      <button role="tab" data-view="explained" aria-selected="false">Explained</button>
+      <button role="tab" data-view="history" aria-selected="false">History &amp; data</button>
+    </nav>
   </header>
+  <div class="hero">
+    <div class="gauge" id="gauge" role="group" aria-label="How strong is this El Niño?">
+      <div class="g-top"><span class="g-q">How strong is this El Niño?</span><span class="g-odds" id="g-odds"></span></div>
+      <div class="g-track">
+        <div class="g-bands" aria-hidden="true"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span class="rec">Historic</span></div>
+        <div class="g-range" id="g-range"></div><div class="g-range in" id="g-range-in"></div>
+        <div class="g-labels" aria-hidden="true" style="position:absolute;top:20px;left:0;right:0"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span>Historic</span></div>
+        <i class="g-mk avg" id="g-avg"></i><i class="g-mk now" id="g-now"></i><i class="g-mk peak" id="g-peak"></i>
+      </div>
+      <div class="g-legend" id="g-legend"></div>
+    </div>
+    <div class="hcard"><b class="hot" id="hc-coast"></b><span id="hc-coast-t"></span></div>
+  </div>
 
-  <nav class="viewtabs" role="tablist" aria-label="Dashboard views">
-    <button role="tab" data-view="map" aria-selected="true">Map</button>
-    <button role="tab" data-view="week" aria-selected="false">This week <span class="tabbadge" id="tabbadge"></span></button>
-    <button role="tab" data-view="explained" aria-selected="false">Explained</button>
-    <button role="tab" data-view="history" aria-selected="false">History &amp; data</button>
-  </nav>
 
   <section class="view on" id="view-map" role="tabpanel">
     <div class="toolbar">
