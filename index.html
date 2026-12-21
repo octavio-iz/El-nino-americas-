@@ -480,13 +480,19 @@
   /* focus: Apple-style ring instead of corner brackets */
   :where(button, a, [tabindex]):focus-visible{ background-image:none; outline:3px solid rgba(10,132,255,.6); outline-offset:2px; border-radius:var(--r-s); }
   .mk:focus-visible{ outline:none; }
+  .g-phase{ display:inline-block; margin-left:8px; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; color:#FF7A93; background:rgba(255,55,95,.14); vertical-align:1px; }
+  .g-next{ display:flex; flex-wrap:wrap; gap:3px 14px; margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,.07); font-size:13px; color:var(--on-dark-dim); }
+  .g-next b{ color:var(--on-dark); font-weight:600; }
+  .g-next time{ color:var(--on-dark); font-weight:600; }
+  .nw-gap{ margin:10px 0 0; font-size:14px; line-height:1.5; color:var(--on-dark-dim); }
+  .nw-gap b{ color:var(--on-dark); }
 </style>
 </head>
 <body>
 <div class="app">
 
   <header class="topbar">
-    <div class="brand">El Niño Américas<small>The 2026–27 event and what it means for the hemisphere. Updated <span id="upd"></span>.</small></div>
+    <div class="brand">El Niño Américas<small>Where El Niño is hitting the Americas, who is at risk, and what comes next. Updated <span id="upd"></span>.</small></div>
     <nav class="viewtabs" role="tablist" aria-label="Dashboard views">
       <button role="tab" data-view="map" aria-selected="true">Map</button>
       <button role="tab" data-view="week" aria-selected="false">This week <span class="tabbadge" id="tabbadge"></span></button>
@@ -496,7 +502,7 @@
   </header>
   <div class="hero">
     <div class="gauge" id="gauge" role="group" aria-label="How strong is this El Niño?">
-      <div class="g-top"><span class="g-q">How strong is this El Niño?</span><span class="g-odds" id="g-odds"></span></div>
+      <div class="g-top"><span class="g-q">How strong is this El Niño? <span class="g-phase" id="g-phase"></span></span><span class="g-odds" id="g-odds"></span></div>
       <div class="g-track">
         <div class="g-bands" aria-hidden="true"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span class="rec">Historic</span></div>
         <div class="g-range" id="g-range"></div><div class="g-range in" id="g-range-in"></div>
@@ -504,6 +510,7 @@
         <i class="g-mk avg" id="g-avg"></i><i class="g-mk now" id="g-now"></i><i class="g-mk peak" id="g-peak"></i>
       </div>
       <div class="g-legend" id="g-legend"></div>
+      <div class="g-next" id="g-next"></div>
     </div>
     <div class="hcard"><b class="hot" id="hc-coast"></b><span id="hc-coast-t"></span></div>
   </div>
@@ -513,7 +520,7 @@
     <div class="toolbar">
       <div class="lens" role="group" aria-label="Color the map by">
         <button data-lens="severity" aria-pressed="true">Hazard</button>
-        <button data-lens="risk" aria-pressed="false">Vulnerability</button>
+        <button data-lens="risk" aria-pressed="false">Who's most at risk</button>
       </div>
       <div class="chips" id="chips"></div>
       <div class="finder">
@@ -682,11 +689,11 @@
     <div class="ex-act">
     <div class="card wl-dates">
       <h2>Coming up</h2>
-      <p class="lead">Dated moments that change decisions. Tap a place to see it on the map.</p>
+      <p class="lead">Dates to watch. Tap a place to see it on the map.</p>
       <ol class="wl" id="coming"></ol>
     </div>
     <div class="card wl-aa">
-      <h2>Early action already triggered</h2>
+      <h2>Aid sent before the worst hits</h2>
       <p class="lead">Pre-arranged funding released on forecasts, before the worst impacts.</p>
       <ul class="aa">
         <li><b>$10.5M</b><div>UN CERF anticipatory frameworks in <b>Guatemala, Honduras and El Salvador</b>, to protect up to 145,000 people (March 2026). <a href="https://www.preventionweb.net/publication/documents-and-publications/el-nino-2026-closing-window-anticipatory-action-latin" target="_blank" rel="noopener noreferrer">Source</a></div></li>
@@ -809,7 +816,9 @@
     // NOAA's chance that a 3-month RONI season reaches +2.5°C or more (NOAA's 'historic strength' mark), from the monthly ENSO discussion
     record:{ pct:25, season:'NDJ', issued:'Dec 10', prev:83, prevSeason:'OND', prevIssued:'Oct 8' },
     outlookIssued:'December 2026',
-    coastal:{ big:'Extraordinary', text:'warming off Peru and Ecuador, expected to last until March (ENFEN)' },
+    coastal:{ big:'68 dead', text:'63 in Ecuador and 5 in Piura, Peru (preliminary). Peru expects extreme coastal warming through March.' },
+    nextLine:[['Dec 27','Panama Canal lowers its draft limit'],['Dec 30','Peru\'s next coastal forecast'],['Jan 14','NOAA\'s next update'],['Jan–Apr','coastal flood season peaks']],
+    phaseTag:'Peak phase now',
     phaseNow:'Rain has killed 63 people in Ecuador and 5 in Piura, Peru, drought emergencies cover '+FACT.amz.mun+' of Amazonas state\'s '+FACT.amz.of+' municipalities, the Panama Canal cuts its draft limit on Dec 27, and southern Brazil is flooding.',
     seesawLine:'The same shift in winds explains this year\'s hurricane see-saw: the Atlantic had a single hurricane all season, while the eastern and central Pacific set a record for storm energy.',
     // "Coming up" list in Explained. go = region id for the Map button; src = [link text, url]
@@ -859,13 +868,15 @@
     var ri = $id('g-range-in'); ri.style.left = pos(Pk.p25).toFixed(1)+'%'; ri.style.width = (pos(Pk.p75)-pos(Pk.p25)).toFixed(1)+'%';
     rg.title = 'NOAA forecast for '+SEASON_SHORT[pk]+': 90% of outcomes '+num(Pk.p5)+' to '+num(Pk.p95)+' (dashed); middle half '+num(Pk.p25)+' to '+num(Pk.p75)+' (solid)'; ri.title = rg.title;
     $id('g-avg').style.left = pos(Lo.v).toFixed(1)+'%'; $id('g-now').style.left = pos(W.v).toFixed(1)+'%'; $id('g-peak').style.left = pos(Pk.med).toFixed(1)+'%';
-    var nowCat = W.v>=2.5 ? 'At the historic mark' : roniCat(W.v)+' range';
+    var nowCat = W.v>=2.5 ? 'Briefly at the historic mark' : roniCat(W.v)+' range';
     $id('g-legend').innerHTML = '<span><i class="avg"></i>'+SEASON_SHORT[Lo.code]+' average <b>'+roniCat(Lo.v)+'</b></span>'+
-      '<span><i class="now"></i>This week <b>'+nowCat+'</b></span>'+
+      '<span><i class="now"></i>This week\'s reading <b>'+nowCat+'</b></span>'+
       '<span><i class="peak"></i>Forecast peak, '+SEASON_SHORT[pk]+' <b>'+roniCat(Pk.med)+'</b></span>';
     $id('gauge').setAttribute('aria-label', 'How strong is this El Niño? '+SEASON_LONG[Lo.code]+' average '+sgn(Lo.v)+', '+roniCat(Lo.v).toLowerCase()+'. This week '+sgn(W.v,1)+', '+nowCat.toLowerCase()+'. Forecast peak '+sgn(Pk.med)+' for '+SEASON_LONG[pk]+', '+roniCat(Pk.med).toLowerCase()+'.');
     $id('g-odds').innerHTML = '<b>'+LIVE.record.pct+'%</b>chance of a record'+(LIVE.record.prev ? '<small>▼ from '+LIVE.record.prev+'% in Oct</small>' : '');
     $id('g-odds').title = LIVE.record.pct+'% chance '+SEASON_SHORT[LIVE.record.season]+' beats every El Niño since 1950';
+    $id('g-phase').textContent = LIVE.phaseTag;
+    $id('g-next').innerHTML = '<b>Next</b>'+LIVE.nextLine.map(function(n){ return '<span><time>'+n[0]+'</time> '+n[1]+'</span>'; }).join('');
     $id('hc-coast').textContent = LIVE.coastal.big; $id('hc-coast-t').textContent = LIVE.coastal.text;
     $id('seesaw-line').textContent = LIVE.seesawLine;
     $id('coming').innerHTML = LIVE.coming.map(function(c){
@@ -903,7 +914,7 @@
     { id:'peru', name:'Peru', short:'Peru', x:282.5, y:377.5, side:'l', tier:'critical', status:'now', rain:'much', zoom:'south',
       countries:['Peru'],
       line:'Piura counts 5 deaths and 20,000+ affected; ENFEN now expects "extraordinary" coastal warming until March.',
-      summary:'Peru\'s flood risk is driven by the warm water right off its coast (the Niño 1+2 region). On Dec 14 Peru\'s official El Niño commission, ENFEN, said this coastal El Niño could stay "extraordinary" until March 2027, a month longer than its earlier forecast, weaken to strong in April and May, and end around July or August. It expects summer rain far above normal on the coast and western Andes, with possible records on the north coast. The rains are already severe: SENAMHI put Tumbes, Piura and Lambayeque on red alert for extreme rain in early December, Piura had its second-heaviest rain in 50 years on Dec 10, and by Dec 11 Tumbes had already received about 90% of the rain of the whole 2017 coastal El Niño. In Piura, INDECI\'s preliminary count on Dec 17 was 5 deaths and more than 20,000 people affected. A 60-day emergency declared on Nov 3 covers 1,380 districts. A separate coastal El Niño already caused deadly floods from December 2025 to February 2026; the main rainy season peaks from January to April.',
+      summary:'Peru\'s flood risk is driven by the warm water right off its coast (the Niño 1+2 region). On Dec 14 Peru\'s official El Niño commission, ENFEN, said this coastal El Niño could stay "extraordinary" until March 2027, a month longer than its earlier forecast, weaken to strong in April and May, and end around July or August. It expects summer rain far above normal on the coast and western Andes, with possible records on the north coast. The rains are already severe: SENAMHI put Tumbes, Piura and Lambayeque on red alert for extreme rain in early December, Piura had its second-heaviest rain in 50 years on Dec 10, and by Dec 11 Tumbes had already received about 90% of the rain of the whole 2017 coastal El Niño. In Piura, INDECI\'s preliminary count on Dec 17 was 5 deaths and more than 20,000 people affected. A 60-day emergency declared on Nov 3 covers 1,380 districts. A separate coastal El Niño already caused deadly floods from December 2025 to February 2026; the main rainy season peaks from January to April. Early-action money released so far has gone mostly to Central America, even though the coastal flood risk in Peru and Ecuador is now the most acute (Anticipation Hub).',
       figs:[['Mar 2027','"extraordinary" coastal El Niño expected to last until then (ENFEN, Dec 14)'],['5','deaths in Piura, with 20,000+ affected (INDECI, Dec 17)']] },
     { id:'altiplano', name:'Southern Peruvian Andes and Altiplano', short:'Altiplano', x:311.7, y:393.3, side:'r', tier:'moderate', status:'now', rain:'drier', zoom:'south',
       countries:['Peru','Bolivia'],
@@ -923,7 +934,7 @@
     { id:'nw-sa', name:'Coastal Ecuador', short:'Coastal Ecuador', x:270.6, y:336.9, side:'l', tier:'critical', status:'now', rain:'much', zoom:'south',
       countries:['Ecuador'],
       line:'63 deaths and 234,000+ people affected or left homeless since late August.',
-      summary:'Rain linked to the unusually warm sea has caused damage across the country since the national red alert of Aug 29. By Dec 13 the national risk agency (SNGR) counted 63 deaths, 82 injured, 111,404 people affected and 123,434 left homeless or displaced, 234,838 in all, with 63,616 homes damaged and 281 destroyed, 17 bridges collapsed and 19,564 hectares of crops lost in 3,052 rain-related events across all 24 provinces. Guayas (13 deaths), Manabí (11), Los Ríos (7) and Santo Domingo de los Tsáchilas (5) have the most deaths. On Nov 6 the El Niño committee (ERFEN) said the event could reach "very strong or extraordinary" intensity, comparable with 1982–83 and 1997–98. Strong El Niños historically bring the worst flooding to the Pacific coast from January to April. The driver is the same coastal warming (Niño 1+2) that Peru\'s ENFEN rates "extraordinary".',
+      summary:'Rain linked to the unusually warm sea has caused damage across the country since the national red alert of Aug 29. By Dec 13 the national risk agency (SNGR) counted 63 deaths, 82 injured, 111,404 people affected and 123,434 left homeless or displaced, 234,838 in all, with 63,616 homes damaged and 281 destroyed, 17 bridges collapsed and 19,564 hectares of crops lost in 3,052 rain-related events across all 24 provinces. Guayas (13 deaths), Manabí (11), Los Ríos (7) and Santo Domingo de los Tsáchilas (5) have the most deaths. On Nov 6 the El Niño committee (ERFEN) said the event could reach "very strong or extraordinary" intensity, comparable with 1982–83 and 1997–98. Strong El Niños historically bring the worst flooding to the Pacific coast from January to April. The driver is the same coastal warming (Niño 1+2) that Peru\'s ENFEN rates "extraordinary". Early-action money released so far has gone mostly to Central America, even though the coastal flood risk in Peru and Ecuador is now the most acute (Anticipation Hub).',
       figs:[['63','deaths from rain since Aug 29 (SNGR, Dec 13)'],['234,838','people affected or left homeless (SNGR, Dec 13)']] },
     { id:'gulf', name:'U.S. Gulf Coast', short:'Gulf Coast', x:221.0, y:205.5, side:'r', tier:'high', status:'outlook', rain:'much', zoom:'north',
       states:true,
@@ -976,7 +987,7 @@
       line:'Season over: 10 named storms and a single hurricane.',
       summary:'El Niño strengthens the winds high over the tropical Atlantic, and that wind shear tears storms apart before they can organize. The season ended on Nov 30 with 10 named storms and one hurricane, Isaias, the first season in a century with just one hurricane. Isaias formed only on Oct 7, the latest first hurricane of the satellite era. Quiet is not the same as harmless: Isaias found a pocket of weaker shear over the Gulf and hit the Florida Panhandle as a Category 2 on Oct 9, killing at least four people, and earlier tropical storms brought serious flooding to the Gulf Coast. Totals are preliminary until postseason analysis.',
       figs:[['1','Atlantic hurricane all season, versus about 7 in an average year'],['10','named storms, versus about 14 on average']] },
-    { id:'epac', name:'Eastern Pacific hurricanes', short:'Pacific: record', x:147.1, y:265.6, side:'l', tier:'moderate', status:'now', rain:null, icon:'storm', zoom:'all', seesaw:true,
+    { id:'epac', name:'Eastern Pacific hurricanes', short:'Pacific: record storm energy', x:147.1, y:265.6, side:'l', tier:'moderate', status:'now', rain:null, icon:'storm', zoom:'all', seesaw:true,
       line:'A record season for storm energy: 359.5 across the eastern and central Pacific.',
       summary:'The other side of the see-saw. Warm water and weak wind shear made the eastern and central Pacific hyperactive. The eastern Pacific had 20 named storms, 10 hurricanes and 8 major hurricanes, three of them Category 5 (Genevieve, Lowell and Polo), and 5 more storms formed in the central Pacific near Hawaii, 3 of them major hurricanes. Combined storm energy (ACE) reached 359.5, beating 2018\'s record of 318. Polo became the second most intense eastern Pacific hurricane on record, and Hawaii spent a record 228 hours under tropical storm or hurricane watches and warnings. Most storms stayed at sea, but several brought deadly floods, dangerous surf and damage to Mexico, Central America, California beaches and Hawaii. Totals are preliminary.',
       figs:[['359.5','combined eastern and central Pacific storm energy (ACE), a record'],['3','Category 5 hurricanes']] }
@@ -1394,7 +1405,7 @@
     var wp = WARM_POS[state.zoom] || (state.zoom==='custom' ? WARM_POS.all : null);
     if(wp){
       warmLabel.style.display = '';
-      warmLabel.textContent = 'Warm water, ~+3°C (raw)';
+      warmLabel.textContent = 'Ocean ~3°C warmer than normal';
       warmLabel.setAttribute('x', wp[0]); warmLabel.setAttribute('y', wp[1]);
       warmLabel.setAttribute('font-size', 10.5*k); warmLabel.setAttribute('stroke-width', 2.5*k);
     } else { warmLabel.style.display = 'none'; }
@@ -1674,7 +1685,7 @@
         (n.spark ? '<div class="nw-body"><div><h3>'+n.title+'</h3><p>'+n.why+'</p></div>'+sparkSvg(n.spark, NCOL[n.st])+'</div>' : '<h3>'+n.title+'</h3><p>'+n.why+'</p>')+'<div class="nw-src"><a href="'+n.src[1]+'" target="_blank" rel="noopener noreferrer">'+n.src[0]+'</a><span class="'+(n.primary?'prim':'sec')+'">'+(n.primary?'Primary source':'News report')+'</span></div></li>';
     }).join('');
     el.innerHTML = '<div class="nw-head"><span class="nw-issue">Issue '+NEWS.no+'</span><h2>'+NEWS.issue+'</h2></div>'+
-      '<div class="nw-top"><div class="rgroup">3 things to know</div><ol>'+NEWS.top.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol></div>'+
+      '<div class="nw-top"><div class="rgroup">3 things to know</div><ol>'+NEWS.top.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol><p class="nw-gap"><b>Gap to watch:</b> early-action money has gone mostly to Central America, while Peru and Ecuador now face the most acute flood risk.</p></div>'+
       '<ul class="nwlist">'+items+'</ul>'+
       '<details class="more"><summary>Past issues</summary><div class="more-b">'+((NEWS.past||[]).length ? NEWS.past.map(function(pi){
         return '<div class="nw-past"><div class="nw-head"><span class="nw-issue">Issue '+pi.no+'</span><b>'+pi.issue+'</b></div><ol>'+pi.top.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol>'+(pi.note ? '<p class="caveat">'+pi.note+'</p>' : '')+'</div>';
