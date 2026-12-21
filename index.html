@@ -1570,16 +1570,24 @@
 
   // ---------- free pan & zoom: drag, wheel/trackpad, pinch, +/- buttons ----------
   (function(){
-    var MINW = 55, MAXW = 760, BOUNDS = [-160, -140, 800, 900]; // x0, y0, x1, y1 limits for the view centre
+    // the view can't zoom out past the whole map, and pans only inside the
+    // map's own borders (Ocee, Dec 21: zooming out used to shrink the map
+    // into empty space)
+    var MINW = 55, MAPW = 480, MAPH = 588;
     var hint = document.getElementById('pz-hint'), raf = null, pending = null, lastMarkW = state.vb[2];
     var narrowQ = window.matchMedia ? window.matchMedia('(max-width: 860px)') : { matches:false };
     if(hint && narrowQ.matches && window.matchMedia('(pointer: coarse)').matches) hint.textContent = 'Use two fingers to move or zoom the map';
     function hideHint(){ if(hint && !hint.classList.contains('gone')) hint.classList.add('gone'); }
     function geom(){ var r = svg.getBoundingClientRect(), vb = state.vb, s = Math.min(r.width/vb[2], r.height/vb[3]); return { r:r, s:s, ox:(r.width - vb[2]*s)/2, oy:(r.height - vb[3]*s)/2 }; }
     function clamp(vb){
-      var w = Math.max(MINW, Math.min(MAXW, vb[2])), h = vb[3]*(w/vb[2]);
+      var k = 1;
+      if(vb[2]*k > MAPW) k = MAPW/vb[2];
+      if(vb[3]*k > MAPH) k = MAPH/vb[3];
+      if(vb[2]*k < MINW) k = MINW/vb[2];
+      var w = vb[2]*k, h = vb[3]*k;
       var cx = vb[0] + vb[2]/2, cy = vb[1] + vb[3]/2;
-      cx = Math.max(BOUNDS[0], Math.min(BOUNDS[2], cx)); cy = Math.max(BOUNDS[1], Math.min(BOUNDS[3], cy));
+      cx = w >= MAPW ? MAPW/2 : Math.max(w/2, Math.min(MAPW - w/2, cx));
+      cy = h >= MAPH ? MAPH/2 : Math.max(h/2, Math.min(MAPH - h/2, cy));
       return [cx - w/2, cy - h/2, w, h];
     }
     function apply(vb){
@@ -1598,7 +1606,7 @@
     function zoomAt(f, cx, cy){
       stopAnim();
       var g = geom(), vb = state.vb.slice();
-      var nw = Math.max(MINW, Math.min(MAXW, vb[2]*f)); f = nw/vb[2];
+      var nw = Math.max(MINW, Math.min(MAPW, vb[2]*f, vb[2]*MAPH/vb[3])); f = nw/vb[2];
       var mx = cx - g.r.left, my = cy - g.r.top;
       var px = vb[0] + (mx - g.ox)/g.s, py = vb[1] + (my - g.oy)/g.s;
       apply([px - (mx - g.ox)*f/g.s, py - (my - g.oy)*f/g.s, vb[2]*f, vb[3]*f]);
