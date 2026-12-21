@@ -69,9 +69,12 @@
   .rgroup{ font-size:12px; color:var(--on-dark-faint); margin:14px 0 6px; }
   .offmap{ position:absolute; right:10px; bottom:10px; z-index:2; background:rgba(255,42,109,.12); border:1px solid rgba(255,42,109,.32); color:#FF9DBB; border-radius:2px; padding:7px 10px; font-size:12px; cursor:pointer; max-width:210px; text-align:left; line-height:1.35; }
   .offmap[hidden]{ display:none; }
-  .hero{ display:grid; grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1fr); gap:8px; flex:1; min-width:0; }
+  .hero{ display:grid; grid-template-columns:minmax(0,2.6fr) minmax(0,1fr); gap:8px; flex:1; min-width:0; }
   .gauge{ background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:8px 12px 8px; min-width:0; }
-  .g-top{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:6px; }
+  .g-top{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 12px; margin-bottom:6px; }
+  .g-odds{ font-size:13px; color:var(--on-dark-dim); }
+  .g-odds b{ font-family:var(--mono); font-size:17px; font-weight:600; color:#FF2A6D; text-shadow:0 0 4px rgba(255,42,109,.5); margin-right:4px; }
+  .g-odds small{ font-size:12px; color:var(--on-dark-faint); margin-left:6px; white-space:nowrap; }
   .g-q{ font-size:13px; font-weight:600; color:var(--on-dark); }
   .g-track{ position:relative; height:36px; }
   .g-bands{ position:absolute; inset:8px 0 auto 0; display:grid; grid-template-columns:repeat(5,1fr); height:10px; }
@@ -403,7 +406,7 @@
     .toolbar .lens{ overflow-x:auto; scrollbar-width:none; }
     .lens button{ white-space:nowrap; flex:none; padding:6px 12px; }
     .offmap{ max-width:160px; font-size:11px; }
-      .hero{ grid-template-columns:1fr 1fr; }
+      .hero{ grid-template-columns:1fr; }
     .gauge{ grid-column:1 / -1; }
     .g-labels{ font-size:9.5px; }
     .tgrid{ grid-template-columns:1fr; }
@@ -424,6 +427,25 @@
     .phase small{ display:block; margin-left:0; }
     .zoom button{ font-size:11.5px; padding:4px 8px; }
   }
+  /* ---------- Readability pass: same layout and colors; text on a 12 / 13 / 14 / 15 / 16 scale, roomier lines ---------- */
+  .status, .legend .grp, .srcs li span, .tstep, .t2026 span, .past-h span, .ss-head, .ss-lab span, .rel-lv, .vlist em, .who, .lt-h, .tabbadge,
+  .nw-issue, .nw-st, .nw-src .prim, .nw-src .sec, .fo-r, .chip .n, .phase .here, .g-labels, .offmap{ font-size:12px; }
+  .brand small, .g-legend, .hcard span, .dsrc, .phase small, .ss-lab, .pscore, .wl a, .aa a, .wl button, .nw-meta, .nw-reg, .nw-src,
+  .fo-s, .pz-hint, .caveat, .legend, .lg-line, .lg-toggle, .badge, .fig span, .where, .past-note, .chain li, .hcard b small.delta{ font-size:13px; }
+  .g-q, .srcs li, .phase b, .tmonths, .t2026, .costlist li, .rel, .vuln-h, .vlist li, .lens-note, .wl time, .latest, .nw p,
+  .rlist .ln, .panel .lead, .keys, .bar .top, #finder-list li, .back{ font-size:14px; }
+  .tintro p, .tphase p, .wl li, .aa li, details.more summary, .card p.lead, dd{ font-size:15px; }
+  .how-cap p, .how-steps, .nw-top ol, .nw h3, .rlist .nm, dt{ font-size:15.5px; }
+  .summary{ font-size:16px; }
+  .finder input{ font-size:16px; }
+  .hcard b{ font-size:24px; } .hcard b.hot{ font-size:19px; }
+  .nw p, .rlist .ln, .panel .lead, .card p.lead, dd, .tphase p, .summary{ line-height:1.55; }
+  .rlist .ln{ margin-top:2px; }
+  @media (max-width: 860px){
+    .legend, .legend .grp, .offmap, .g-labels{ font-size:12px; }
+    .brand{ font-size:21px; }
+    #view-history svg text{ font-size:22px; }
+  }
 </style>
 </head>
 <body>
@@ -433,7 +455,7 @@
     <div class="brand">El Niño Américas<small>The 2026–27 event and what it means for the hemisphere. Updated <span id="upd"></span>.</small></div>
     <div class="hero">
       <div class="gauge" id="gauge" role="group" aria-label="How strong is this El Niño?">
-        <div class="g-top"><span class="g-q">How strong is this El Niño?</span></div>
+        <div class="g-top"><span class="g-q">How strong is this El Niño?</span><span class="g-odds" id="g-odds"></span></div>
         <div class="g-track">
           <div class="g-bands" aria-hidden="true"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span><span class="rec">Historic</span></div>
           <div class="g-range" id="g-range"></div><div class="g-range in" id="g-range-in"></div>
@@ -442,7 +464,6 @@
         </div>
         <div class="g-legend" id="g-legend"></div>
       </div>
-      <div class="hcard"><b id="hc-odds"></b><span id="hc-odds-t"></span></div>
       <div class="hcard"><b class="hot" id="hc-coast"></b><span id="hc-coast-t"></span></div>
     </div>
   </header>
@@ -809,8 +830,8 @@
       '<span><i class="now"></i>This week <b>'+nowCat+'</b></span>'+
       '<span><i class="peak"></i>Forecast peak, '+SEASON_SHORT[pk]+' <b>'+roniCat(Pk.med)+'</b></span>';
     $id('gauge').setAttribute('aria-label', 'How strong is this El Niño? '+SEASON_LONG[Lo.code]+' average '+sgn(Lo.v)+', '+roniCat(Lo.v).toLowerCase()+'. This week '+sgn(W.v,1)+', '+nowCat.toLowerCase()+'. Forecast peak '+sgn(Pk.med)+' for '+SEASON_LONG[pk]+', '+roniCat(Pk.med).toLowerCase()+'.');
-    $id('hc-odds').innerHTML = LIVE.record.pct+'%'+(LIVE.record.prev ? '<small class="delta">▼ from '+LIVE.record.prev+'% in Oct</small>' : '');
-    $id('hc-odds-t').textContent = 'chance '+SEASON_SHORT[LIVE.record.season]+' beats every El Niño since 1950';
+    $id('g-odds').innerHTML = '<b>'+LIVE.record.pct+'%</b>chance of a record'+(LIVE.record.prev ? '<small>▼ from '+LIVE.record.prev+'% in Oct</small>' : '');
+    $id('g-odds').title = LIVE.record.pct+'% chance '+SEASON_SHORT[LIVE.record.season]+' beats every El Niño since 1950';
     $id('hc-coast').textContent = LIVE.coastal.big; $id('hc-coast-t').textContent = LIVE.coastal.text;
     $id('seesaw-line').textContent = LIVE.seesawLine;
     $id('coming').innerHTML = LIVE.coming.map(function(c){
@@ -1427,7 +1448,7 @@
     var benefits = list.filter(function(r){ return r.tier==='helps'; });
     var title, lead;
     if(state.lens==='severity'){
-      if(state.sev==='all'){ title = 'All '+list.length+' regions'; lead = 'Risks first, most severe at the top, then the places El Niño tends to help. "Happening now" means impacts are already reported; "Outlook" means expected in the coming months.'; }
+      if(state.sev==='all'){ title = 'All '+list.length+' regions'; lead = 'Most severe first. <b>Happening now</b>: already reported. <b>Outlook</b>: expected in the coming months.'; }
       else { title = (state.sev==='helps' ? 'Benefits' : TIER[state.sev].label+' risk')+': '+list.length+' region'+(list.length===1?'':'s'); lead = SEV_LEAD[state.sev]; }
     }
     if(state.phase){
