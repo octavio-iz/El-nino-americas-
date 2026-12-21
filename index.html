@@ -6,14 +6,15 @@
 <title>El Niño Américas: the 2026–27 event and what it means for the hemisphere</title>
 <meta name="description" content="How the 2026–27 El Niño is shaping weather, food, water and power across the Americas: hand-checked impacts, vulnerability and NOAA forecasts, with a date on every figure.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="El Niño Américas: the 2026–27 event and what it means for the hemisphere">
+<meta property="og:title" content="El Niño Américas: where the 2026–27 El Niño is hitting">
 <meta property="og:description" content="Where El Niño is hitting, who is most at risk, and how this year compares with the record events. Sourced from NOAA, ENFEN, INFORM and UN agencies.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="El Niño Américas">
 <meta name="twitter:description" content="Where El Niño is hitting, who is most at risk, and how this year compares with the record events.">
-<!-- After hosting og-image.png, add its absolute URL:
-<meta property="og:image" content="https://YOUR-SITE/og-image.png">
-<meta name="twitter:image" content="https://YOUR-SITE/og-image.png"> -->
+<meta property="og:image" content="https://octavio-iz.github.io/El-nino-americas-/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://octavio-iz.github.io/El-nino-americas-/">
+<meta name="twitter:image" content="https://octavio-iz.github.io/El-nino-americas-/og-image.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><circle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23FF2A6D%27/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -486,6 +487,21 @@
   .g-next time{ color:var(--on-dark); font-weight:600; }
   .nw-gap{ margin:10px 0 0; font-size:14px; line-height:1.5; color:var(--on-dark-dim); }
   .nw-gap b{ color:var(--on-dark); }
+  .hsrc{ font-size:12px; color:var(--on-dark-faint); margin-top:2px; }
+  .hsrc a, .g-odds small a{ color:var(--on-dark-dim); text-decoration:underline; text-decoration-color:rgba(235,235,245,.3); text-underline-offset:2px; }
+  .nd{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:10px 0 0; }
+  .nd > div{ background:rgba(255,255,255,.04); border-radius:10px; padding:12px 14px; }
+  .nd dt{ font-weight:600; font-size:15px; margin-bottom:4px; }
+  .nd dd{ margin:0; font-size:14px; line-height:1.5; color:var(--on-dark-dim); }
+  .nd dd a{ color:#6CC4FF; }
+  @media (max-width:860px){ .nd{ grid-template-columns:1fr; } }
+  @media (max-width:560px){
+    .g-next{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; white-space:nowrap; margin-right:-12px; padding-right:12px; }
+    .hcard{ display:grid; grid-template-columns:auto 1fr; column-gap:12px; row-gap:2px; align-items:center; }
+    .hcard b.hot{ grid-row:span 2; }
+    .brand small{ max-width:none; }
+  }
+  @media (prefers-reduced-motion: reduce){ *, *::before, *::after{ transition-duration:.01ms !important; animation-duration:.01ms !important; } }
 </style>
 </head>
 <body>
@@ -512,7 +528,7 @@
       <div class="g-legend" id="g-legend"></div>
       <div class="g-next" id="g-next"></div>
     </div>
-    <div class="hcard"><b class="hot" id="hc-coast"></b><span id="hc-coast-t"></span></div>
+    <div class="hcard"><b class="hot" id="hc-coast"></b><span id="hc-coast-t"></span><span class="hsrc" id="hc-coast-src"></span></div>
   </div>
 
 
@@ -679,6 +695,15 @@
       <button class="showmap" id="engine-tomap" style="margin-top:0">See the impacts on the map →</button>
     </div>
     </div>
+    <div class="card numdiff">
+      <h2>Why you'll see different numbers</h2>
+      <p class="lead">Each measures something different, so none of them is wrong.</p>
+      <dl class="nd">
+        <div><dt>NOAA's official three-month average</dt><dd><span id="nd-avg"></span> It removes long-term ocean warming so this event compares fairly with past ones.</dd></div>
+        <div><dt>This week's reading</dt><dd><span id="nd-week"></span> One week swings more than the average.</dd></div>
+        <div><dt>The coast off Peru (Niño 1+2)</dt><dd><span id="nd-coast"></span> This narrow strip of warm water drives the floods in Peru and Ecuador.</dd></div>
+      </dl>
+    </div>
     <div class="tl-wrap">
     <div class="tintro">
       <h2>Where this El Niño is in its life cycle</h2>
@@ -808,7 +833,7 @@
     colRes:{ pct:'74.7%', target:'80%', by:'Dec 1', date:'Dec 9' } // Colombia reservoirs (XM)
   };
   var LIVE = {
-    updated:'Dec 18', updatedLong:'Dec 18, 2026', updatedISO:'2026-12-18',
+    updated:'Dec 20', updatedLong:'Dec 20, 2026', updatedISO:'2026-12-20',
     // NOAA CPC weekly Niño 3.4 on the relative (RONI) scale, from the Monday ENSO update; raw = traditional weekly value (rawwk = its week)
     weekly:{ v:2.5, week:'Dec 9', raw:3.5, rawwk:'Dec 2' },
     // ONI (older index) for the latest observed RONI season
@@ -816,10 +841,12 @@
     // NOAA's chance that a 3-month RONI season reaches +2.5°C or more (NOAA's 'historic strength' mark), from the monthly ENSO discussion
     record:{ pct:25, season:'NDJ', issued:'Dec 10', prev:83, prevSeason:'OND', prevIssued:'Oct 8' },
     outlookIssued:'December 2026',
-    coastal:{ big:'68 dead', text:'63 in Ecuador and 5 in Piura, Peru (preliminary). Peru expects extreme coastal warming through March.' },
+    coastal:{ big:'90 dead', text:'85 in Ecuador and 5 in Piura, Peru, from the coastal rains. Peru expects extreme coastal warming through March.',
+      src:[['Ecuador SNGR via EFE, Dec 20','https://www.prensa.com/mundo/asciende-a-85-la-cifra-de-fallecidos-por-el-fenomeno-de-el-nino-en-ecuador/'],['Peru INDECI via El Comercio, Dec 17 (preliminary)','https://elcomercio.pe/peru/piura/lluvias-en-piura-dejan-cinco-fallecidos-y-mas-de-20000-afectados-indeci-advierte-que-las-precipitaciones-continuarian-fenomeno-el-nino-ultimas-noticia/']] },
+    coast12:{ v:5.8, wk:'Dec 9', rec:6.4, recwk:'Dec 2', recsrc:['NOAA via Meteored','https://www.meteored.cl/noticias/actualidad/la-noaa-lo-confirma-el-nino-bate-un-record-en-noviembre-con-una-anomalia-de-6-4-c-la-mayor-desde-que-hay-registros.html'] },
     nextLine:[['Dec 27','Panama Canal lowers its draft limit'],['Dec 30','Peru\'s next coastal forecast'],['Jan 14','NOAA\'s next update'],['Jan–Apr','coastal flood season peaks']],
     phaseTag:'Peak phase now',
-    phaseNow:'Rain has killed 63 people in Ecuador and 5 in Piura, Peru, drought emergencies cover '+FACT.amz.mun+' of Amazonas state\'s '+FACT.amz.of+' municipalities, the Panama Canal cuts its draft limit on Dec 27, and southern Brazil is flooding.',
+    phaseNow:'Rain has killed 85 people in Ecuador and 5 in Piura, Peru, drought emergencies cover '+FACT.amz.mun+' of Amazonas state\'s '+FACT.amz.of+' municipalities, the Panama Canal cuts its draft limit on Dec 27, and southern Brazil is flooding.',
     seesawLine:'The same shift in winds explains this year\'s hurricane see-saw: the Atlantic had a single hurricane all season, while the eastern and central Pacific set a record for storm energy.',
     // "Coming up" list in Explained. go = region id for the Map button; src = [link text, url]
     coming:[
@@ -873,11 +900,15 @@
       '<span><i class="now"></i>This week\'s reading <b>'+nowCat+'</b></span>'+
       '<span><i class="peak"></i>Forecast peak, '+SEASON_SHORT[pk]+' <b>'+roniCat(Pk.med)+'</b></span>';
     $id('gauge').setAttribute('aria-label', 'How strong is this El Niño? '+SEASON_LONG[Lo.code]+' average '+sgn(Lo.v)+', '+roniCat(Lo.v).toLowerCase()+'. This week '+sgn(W.v,1)+', '+nowCat.toLowerCase()+'. Forecast peak '+sgn(Pk.med)+' for '+SEASON_LONG[pk]+', '+roniCat(Pk.med).toLowerCase()+'.');
-    $id('g-odds').innerHTML = '<b>'+LIVE.record.pct+'%</b>chance of a record'+(LIVE.record.prev ? '<small>▼ from '+LIVE.record.prev+'% in Oct</small>' : '');
+    $id('g-odds').innerHTML = '<b>'+LIVE.record.pct+'%</b>chance of a record'+(LIVE.record.prev ? '<small>▼ from '+LIVE.record.prev+'% in Oct · <a href="'+'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'+'" target="_blank" rel="noopener noreferrer">NOAA, '+LIVE.record.issued+'</a></small>' : '');
     $id('g-odds').title = LIVE.record.pct+'% chance '+SEASON_SHORT[LIVE.record.season]+' beats every El Niño since 1950';
     $id('g-phase').textContent = LIVE.phaseTag;
     $id('g-next').innerHTML = '<b>Next</b>'+LIVE.nextLine.map(function(n){ return '<span><time>'+n[0]+'</time> '+n[1]+'</span>'; }).join('');
     $id('hc-coast').textContent = LIVE.coastal.big; $id('hc-coast-t').textContent = LIVE.coastal.text;
+    $id('hc-coast-src').innerHTML = LIVE.coastal.src.map(function(x){ return '<a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a>'; }).join(' · ');
+    $id('nd-avg').textContent = sgn(Lo.v)+' for '+SEASON_LONG[Lo.code]+'; NOAA\'s forecast peak is '+sgn(Pk.med)+'.';
+    $id('nd-week').textContent = sgn(W.v,1)+' for the week of '+W.week+'. Before background warming is removed, the raw reading was about '+sgn(W.raw,1)+' (week of '+W.rawwk+'), which is the value on the map\'s warm-water label.';
+    $id('nd-coast').innerHTML = sgn(LIVE.coast12.v,1)+' for the week of '+LIVE.coast12.wk+', after a record '+sgn(LIVE.coast12.rec,1)+' in the week of '+LIVE.coast12.recwk+' (<a href="'+LIVE.coast12.recsrc[1]+'" target="_blank" rel="noopener noreferrer">'+LIVE.coast12.recsrc[0]+'</a>).';
     $id('seesaw-line').textContent = LIVE.seesawLine;
     $id('coming').innerHTML = LIVE.coming.map(function(c){
       return '<li><time>'+c.t+'</time><div><b>'+c.b+'</b>'+(c.d ? ' '+c.d : '')+' '+(c.who||[]).map(function(w){ return '<span class="who">'+w+'</span>'; }).join(' ')+
@@ -911,6 +942,11 @@
   var WARM_POS = { all:[30,314], central:[140,318], south:[154,362] };
 
   var regions = [
+    { id:'nw-sa', name:'Coastal Ecuador', short:'Coastal Ecuador', x:270.6, y:336.9, side:'l', tier:'critical', status:'now', rain:'much', zoom:'south',
+      countries:['Ecuador'],
+      line:'85 deaths and 307,000+ people affected or left homeless since late August.',
+      summary:'Rain linked to the unusually warm sea has caused damage across the country since the national red alert of Aug 29. By Dec 20 the national risk agency (SNGR) counted 85 deaths, 4 people missing and 307,746 people affected, 150,009 of them left homeless or displaced, with 79,315 homes affected and 311 destroyed (via EFE). The toll rose from 63 on Dec 13. In the Dec 13 report, Guayas (13 deaths), Manabí (11), Los Ríos (7) and Santo Domingo de los Tsáchilas (5) had the most deaths, and 17 bridges had collapsed. On Nov 6 the El Niño committee (ERFEN) said the event could reach "very strong or extraordinary" intensity, comparable with 1982–83 and 1997–98. Strong El Niños historically bring the worst flooding to the Pacific coast from January to April. The driver is the same coastal warming (Niño 1+2) that Peru\'s ENFEN rates "extraordinary". Early-action money released so far has gone mostly to Central America, even though the coastal flood risk in Peru and Ecuador is now the most acute (Anticipation Hub).',
+      figs:[['85','deaths from rain since Aug 29 (SNGR, Dec 20)'],['307,746','people affected or left homeless (SNGR, Dec 20)']] },
     { id:'peru', name:'Peru', short:'Peru', x:282.5, y:377.5, side:'l', tier:'critical', status:'now', rain:'much', zoom:'south',
       countries:['Peru'],
       line:'Piura counts 5 deaths and 20,000+ affected; ENFEN now expects "extraordinary" coastal warming until March.',
@@ -931,11 +967,6 @@
       line:'Drought emergency now covers '+FACT.amz.mun+' of Amazonas state\'s '+FACT.amz.of+' municipalities.',
       summary:'Dry conditions have hit the Brazilian Amazon hard: rivers dropped early, wildfire smoke blanketed Manaus in September and Parintins in November, and Amazonas state\'s drought emergency spread from 22 of its 62 municipalities on Oct 1 to 47 by Nov 2 and '+FACT.amz.mun+' by '+FACT.amz.date+', with '+FACT.amz.fam+' families affected. The other 7, including Manaus, are on alert, and the Rio Negro at Manaus stood at 16.54 m on Dec 15. El Niño generally dries Colombia, Venezuela and the Guianas too, and Brazilian agencies warned the drought could rival or exceed 2015. Brazil\'s El Niño panel (led by INMET) also forecast below-average rain in the Northeast, and Peru\'s SENAMHI expected lighter rain than usual in its Amazon regions.',
       figs:[[FACT.amz.mun+' of '+FACT.amz.of,'Amazonas state municipalities in drought emergency ('+FACT.amz.date+')'],[FACT.amz.fam,'families affected by the drought ('+FACT.amz.date+')']] },
-    { id:'nw-sa', name:'Coastal Ecuador', short:'Coastal Ecuador', x:270.6, y:336.9, side:'l', tier:'critical', status:'now', rain:'much', zoom:'south',
-      countries:['Ecuador'],
-      line:'63 deaths and 234,000+ people affected or left homeless since late August.',
-      summary:'Rain linked to the unusually warm sea has caused damage across the country since the national red alert of Aug 29. By Dec 13 the national risk agency (SNGR) counted 63 deaths, 82 injured, 111,404 people affected and 123,434 left homeless or displaced, 234,838 in all, with 63,616 homes damaged and 281 destroyed, 17 bridges collapsed and 19,564 hectares of crops lost in 3,052 rain-related events across all 24 provinces. Guayas (13 deaths), Manabí (11), Los Ríos (7) and Santo Domingo de los Tsáchilas (5) have the most deaths. On Nov 6 the El Niño committee (ERFEN) said the event could reach "very strong or extraordinary" intensity, comparable with 1982–83 and 1997–98. Strong El Niños historically bring the worst flooding to the Pacific coast from January to April. The driver is the same coastal warming (Niño 1+2) that Peru\'s ENFEN rates "extraordinary". Early-action money released so far has gone mostly to Central America, even though the coastal flood risk in Peru and Ecuador is now the most acute (Anticipation Hub).',
-      figs:[['63','deaths from rain since Aug 29 (SNGR, Dec 13)'],['234,838','people affected or left homeless (SNGR, Dec 13)']] },
     { id:'gulf', name:'U.S. Gulf Coast', short:'Gulf Coast', x:221.0, y:205.5, side:'r', tier:'high', status:'outlook', rain:'much', zoom:'north',
       states:true,
       line:'Strongly favors a cooler, stormier winter.',
@@ -1003,7 +1034,7 @@
     'peru':[['El Comercio: Piura rains leave 5 dead and 20,000+ affected (Dec 17, Spanish)','https://elcomercio.pe/peru/piura/lluvias-en-piura-dejan-cinco-fallecidos-y-mas-de-20000-afectados-indeci-advierte-que-las-precipitaciones-continuarian-fenomeno-el-nino-ultimas-noticia/'],['Infobae: ENFEN says the extraordinary coastal El Niño could last until March 2027 (Dec 15, Spanish)','https://www.infobae.com/peru/2026/12/15/magnitud-extraordinaria-sin-precedentes-de-el-nino-costero-podria-extenderse-hasta-marzo-del-2027/'],['Infobae: Piura\'s second-heaviest rain in 50 years (Dec 12, Spanish)','https://www.infobae.com/peru/2026/12/12/piura-soporto-su-segunda-lluvia-mas-intensa-en-50-anos-ministro-vinelli-advierte-por-el-avance-de-las-lluvias/'],['El Peruano: Tumbes has had 90% of the 2017 rain (Dec 11, Spanish)','https://elperuano.pe/noticia/310845-vinelli-en-tumbes-ya-ha-llovido-el-90-de-lo-que-llovio-durante-todo-el-nino-de-2017'],['El Búho: Red alert for Tumbes, Piura and Lambayeque (Dec 7, Spanish)','https://elbuho.pe/2026/12/el-nino-alerta-roja-para-tumbes-piura-y-lambayeque-por-lluvias-de-intensidad-extrema-y-naranja-para-la-libertad/'],['Primicias: Peru declares a 60-day emergency in 1,380 districts (Nov 3, Spanish)','https://www.primicias.ec/internacional/peru-emergencia-fenomeno-nino-municipios-lluvias-inundaciones-136308/'],['ENFEN: official communiqués','https://enfen.imarpe.gob.pe/comunicados/'],['Infobae: Tumbes rain tops 100 mm, flooding in the north (Nov 2, Spanish)','https://www.infobae.com/peru/2026/11/02/lluvias-en-tumbes-superan-los-100-milimetros-y-dejan-zonas-inundadas-en-el-norte-del-peru-por-el-fenomeno-el-nino/'],['AP: Peru declares emergency after coastal El Niño floods (Feb 25)','https://www.lmtonline.com/news/world/article/peru-declares-a-state-of-emergency-for-hundreds-21941044.php']],
     'dry-corridor':[HOTSPOTS,['Infobae: Maize reserves for three weeks in the Dry Corridor (Oct 14, Spanish)','https://www.infobae.com/el-salvador/2026/10/14/reservas-de-maiz-para-tres-semanas-y-cosechas-arrasadas-la-crisis-silenciosa-que-devora-al-corredor-seco-centroamericano/'],['FEWS NET: 2026–27 El Niño food security impacts (Oct 6)','https://fews.net/global/special-report/october-2026'],['UN OCHA: Latin America & Caribbean situation update (Sept 4)','https://www.unocha.org/publications/report/el-salvador/latin-america-caribbean-weekly-situation-update-4-september-2026'],PAHO],
     'north-sa':[['Fato Amazônico: Drought hits 205,000+ families, 55 municipalities in emergency (Dec 15, Portuguese)','https://fatoamazonico.com.br/estiagem-atinge-mais-de-205-mil-familias-e-deixa-55-dos-62-municipios-do-amazonas-em-emergencia/'],['NC News: 55 municipalities still in drought emergency (Dec 9, Portuguese)','https://ncnews.com.br/2026/12/09/amazonas-recebe-alerta-de-chuva-enquanto-55-municipios-ainda-enfrentam-emergencia-por-estiagem/'],['O Chefão da Notícia: 160,000+ families affected, 49 municipalities in emergency (Nov 9, Portuguese)','https://ochefaodanoticia.com.br/meio-ambiente/mais-de-160-mil-familias-sofrem-os-impactos-da-estiagem-no-amazonas-49-municipios-estao-em-emergencia/'],['CNN Brasil: El Niño panel bulletin on drought and rain extremes in Brazil (Oct 1, Portuguese)','https://www.cnnbrasil.com.br/nacional/brasil/novo-boletim-sobre-o-el-nino-alerta-para-extremos-de-seca-e-chuva-no-brasil/'],['Bloomberg: Strong El Niño raises Amazon drought risk (Sept 9)','https://www.bloomberg.com/news/articles/2026-09-09/brazil-s-amazon-faces-return-of-drought-as-new-el-nino-builds'],['Cenarium: Brazilian agencies warn of drought worse than 2015','https://revistacenarium.com.br/en/el-nino-2026-may-trigger-a-drought-worse-than-the-2015-drought-in-the-amazon/']],
-    'nw-sa':[['Radio Centro: Ecuador counts 63 deaths and 234,000+ affected (Dec 14, Spanish)','https://radiocentro.com.ec/ecuador-cuenta-63-fallecidos-y-234-mil-afectados-el-nino/'],['Radio Pichincha: Rain deaths rise to 63 (Dec 14, Spanish)','https://www.radiopichincha.com/el-nino-ecuador-63-fallecidos-lluvias/'],['Extra: Deaths rise to 60; worst-hit provinces (Dec 12, Spanish)','https://www.extra.ec/noticia/ecuador/sube-60-victimas-nino-ecuador-cifra-afectados-tambien-aumenta-170665.html'],['Primicias: ERFEN says El Niño could become very strong or extraordinary (Nov 6, Spanish)','https://www.primicias.ec/sociedad/fenomeno-elnino-ecuador-informe-erfen-intensidad-efectos-pronosticos-lluvias-136596/'],['Prensa Latina: Rain leaves 12 dead and 57,000+ affected (Nov 9, Spanish)','https://www.prensa-latina.cu/2026/11/09/lluvias-dejan-12-muertos-y-mas-de-57-mil-afectados-en-ecuador/'],PAHO],
+    'nw-sa':[['EFE via La Prensa: Ecuador\'s toll rises to 85 (Dec 20, Spanish)','https://www.prensa.com/mundo/asciende-a-85-la-cifra-de-fallecidos-por-el-fenomeno-de-el-nino-en-ecuador/'],['Radio Centro: Ecuador counts 63 deaths and 234,000+ affected (Dec 14, Spanish)','https://radiocentro.com.ec/ecuador-cuenta-63-fallecidos-y-234-mil-afectados-el-nino/'],['Radio Pichincha: Rain deaths rise to 63 (Dec 14, Spanish)','https://www.radiopichincha.com/el-nino-ecuador-63-fallecidos-lluvias/'],['Extra: Deaths rise to 60; worst-hit provinces (Dec 12, Spanish)','https://www.extra.ec/noticia/ecuador/sube-60-victimas-nino-ecuador-cifra-afectados-tambien-aumenta-170665.html'],['Primicias: ERFEN says El Niño could become very strong or extraordinary (Nov 6, Spanish)','https://www.primicias.ec/sociedad/fenomeno-elnino-ecuador-informe-erfen-intensidad-efectos-pronosticos-lluvias-136596/'],['Prensa Latina: Rain leaves 12 dead and 57,000+ affected (Nov 9, Spanish)','https://www.prensa-latina.cu/2026/11/09/lluvias-dejan-12-muertos-y-mas-de-57-mil-afectados-en-ecuador/'],PAHO],
     'gulf':[TWC,NOAA_WINTER,NA_GUIDE,CPC_UPDATE],
     'caribbean':[['Jamaica Observer: CariCOF warns drought could intensify (Nov 2)','https://www.jamaicaobserver.com/2026/11/02/caribbean-warned-possible-intensification-existing-drought-situation/'],['Drought.gov: Puerto Rico and U.S. Virgin Islands drought update (Oct 8)','https://www.drought.gov/drought-status-updates/drought-update-puerto-rico-and-us-virgin-islands-2026-10-08'],['Climate Centre: No relief in sight for drought-hit farmers (Aug 31)','https://www.climatecentre.org/17702/no-relief-in-sight-for-caribbeans-drought-hit-farmers/'],['CIMH: Caribbean drought, May to July 2026','https://rcc.cimh.edu.bb/looking-back-may-to-july-2026/']],
     'panama':[['gCaptain: Canal cuts draft limit after record-low November rainfall (Dec 3)','https://gcaptain.com/panama-canal-cuts-draft-limit-after-record-low-november-rainfall/'],['ICIS: Canal to lower draft limits on Dec 27 (Dec 3)','https://www.icis.com/explore/resources/news/2026/12/03/11244524/panama-canal-to-lower-draft-limits-on-27-december-after-dryest-november-on-record/'],['IndexBox: October rain lifts Gatun Lake toward normal (Nov 3)','https://www.indexbox.io/blog/october-rainfall-lifts-panama-canal-lake-levels-toward-normal/'],['Hellenic Shipping News: Canal raises draft to 49 ft and adds a slot (Sept 29)','https://www.hellenicshippingnews.com/panama-canal-announces-increase-in-draft-and-daily-transit/'],['DTN: El Niño raises dryness concern for the canal (Jul 1)','https://www.dtnpf.com/agriculture/web/ag/news/article/2026/07/01/el-nino-development-raises-dryness']],
@@ -1168,13 +1199,13 @@
     ],
     top:[
       'El Niño is at or near its peak: NOAA\'s index reached +2.15°C for September to November, but NOAA now puts the chance of a record at about 25%, down from 83% in October, with a median peak of +2.31°C for November to January.',
-      'The coastal floods have turned deadly: Ecuador counts 63 deaths and 234,838 people affected or left homeless, Piura in Peru has 5 deaths, and Peru\'s ENFEN now expects its extraordinary coastal El Niño to last until March.',
+      'The coastal floods have turned deadly: Ecuador counts 85 deaths and 307,746 people affected or left homeless, Piura in Peru has 5 deaths, and Peru\'s ENFEN now expects its extraordinary coastal El Niño to last until March.',
       'The dry side is hitting infrastructure: 55 of Amazonas state\'s 62 municipalities are in drought emergency, Colombia\'s reservoirs are stuck near 75%, and the Panama Canal cuts its draft limit on Dec 27.'
     ],
     items:[
       { st:'down', region:null, date:'Dec 10', title:'NOAA cuts the odds of a record to about 1 in 4', why:'NOAA\'s December outlook gives about a 25% chance that November to January reaches +2.5°C, down from about 60% in November and 83% for October to December in October. Its median peak is +2.31°C for November to January, still very strong; a strong to very strong event remains more than 81% likely through January to March, weakening in spring.', src:['NOAA CPC discussion','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'], primary:true },
       { st:'up', region:null, date:'Dec 14', title:'Index reaches +2.15°C for September to November', spark:{ v:[1.36,1.69,2.01,2.15], l:['Jun–Aug','Sep–Nov'], f:function(x){ return '+'+x.toFixed(2); } }, why:'NOAA\'s weekly update puts the latest three-month RONI at 2.2°C (2.15°C), with August to October revised up to 2.01°C. The weekly Niño 3.4 reading is +2.5°C and the coastal Niño 1+2 reading +5.8°C. The older ONI index reached +2.73°C, the highest since records began in 1950.', src:['NOAA CPC weekly update','https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/lanina/enso_evolution-status-fcsts-web.pdf'], primary:true },
-      { st:'up', region:'nw-sa', date:'Dec 13', title:'Ecuador: 63 deaths and 234,838 affected or homeless', why:'The national risk agency\'s report 143 counts 111,404 people affected and 123,434 left homeless or displaced since Aug 29, with 63,616 homes damaged, 281 destroyed and 17 bridges collapsed. Guayas (13 deaths) and Manabí (11) are worst hit. This dashboard now rates coastal Ecuador as critical, up from high.', src:['Radio Centro (Spanish)','https://radiocentro.com.ec/ecuador-cuenta-63-fallecidos-y-234-mil-afectados-el-nino/'], primary:false },
+      { st:'up', region:'nw-sa', date:'Dec 20', title:'Ecuador: 85 deaths and 307,746 affected or homeless', why:'The national risk agency (SNGR) raised the toll from 63 on Dec 13 to 85 on Dec 20, with 4 people missing, 150,009 left homeless or displaced and 79,315 homes affected since the Aug 29 red alert. This dashboard rates coastal Ecuador as critical.', src:['EFE via La Prensa (Spanish)','https://www.prensa.com/mundo/asciende-a-85-la-cifra-de-fallecidos-por-el-fenomeno-de-el-nino-en-ecuador/'], primary:false },
       { st:'up', region:'peru', date:'Dec 14', title:'ENFEN: extraordinary coastal El Niño could last until March', why:'Peru\'s El Niño commission extended its forecast by a month, expects summer rain far above normal with possible records on the north coast, and sees the event weakening to strong in April and May. Its next communiqué is due Dec 30.', src:['Infobae (Spanish)','https://www.infobae.com/peru/2026/12/15/magnitud-extraordinaria-sin-precedentes-de-el-nino-costero-podria-extenderse-hasta-marzo-del-2027/'], primary:false },
       { st:'up', region:'peru', date:'Dec 17', title:'Piura rains leave 5 dead and 20,000+ affected', why:'INDECI\'s preliminary count follows Piura\'s second-heaviest rain in 50 years on Dec 10. Rain resumed on Dec 16 and could return more intensely in the coming days, the agency warned.', src:['El Comercio (Spanish)','https://elcomercio.pe/peru/piura/lluvias-en-piura-dejan-cinco-fallecidos-y-mas-de-20000-afectados-indeci-advierte-que-las-precipitaciones-continuarian-fenomeno-el-nino-ultimas-noticia/'], primary:false },
       { st:'up', region:'north-sa', date:'Dec 15', title:'Amazonas drought: 55 of 62 municipalities in emergency', spark:{ v:[22,40,47,49,55], l:['Oct 1','Dec 15'], f:function(x){ return x+' of 62'; } }, why:'The state drought bulletin counts 205,024 families affected; the other 7 municipalities, including Manaus, are on alert, and the Rio Negro at Manaus stood at 16.54 m. This dashboard now rates the Amazon as critical, up from high.', src:['Fato Amazônico (Portuguese)','https://fatoamazonico.com.br/estiagem-atinge-mais-de-205-mil-familias-e-deixa-55-dos-62-municipios-do-amazonas-em-emergencia/'], primary:false },
@@ -1405,7 +1436,7 @@
     var wp = WARM_POS[state.zoom] || (state.zoom==='custom' ? WARM_POS.all : null);
     if(wp){
       warmLabel.style.display = '';
-      warmLabel.textContent = 'Ocean ~3°C warmer than normal';
+      warmLabel.textContent = 'Ocean ~'+LIVE.weekly.raw+'°C warmer than normal';
       warmLabel.setAttribute('x', wp[0]); warmLabel.setAttribute('y', wp[1]);
       warmLabel.setAttribute('font-size', 10.5*k); warmLabel.setAttribute('stroke-width', 2.5*k);
     } else { warmLabel.style.display = 'none'; }
