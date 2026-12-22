@@ -17,7 +17,16 @@ Strength and forecasts come from NOAA's Climate Prediction Center (RONI, the rel
 
 ## Updating
 
-All live figures sit in the `LIVE`, `FACT`, region and `NEWS` objects near the top of the script in `index.html`. Change them there and every tab updates. The page is a single static file with no build step.
+All live figures sit in the `LIVE`, `FACT`, region and `NEWS` objects near the top of the script in `index.html`. Change them there and every tab updates. The page is two static files with no build step: `index.html` (the page and all English text) and `es.js` (the Spanish text).
+
+## English and Spanish
+
+The EN/ES switch picks the language (`?lang=en` or `?lang=es` in the link, then the last choice, then the browser's language). `es.js` pairs each English sentence with its Spanish.
+
+- When you change or add an English sentence, update its pair in `es.js`: the exact new English text, then the Spanish.
+- Dates and plain numbers convert by themselves.
+- A sentence without a matching pair shows in English on the Spanish page, so an old translation never shows old figures.
+- To list what still needs Spanish, open the page with `?lang=es` and run `untranslated()` in the browser console. It should return an empty list.
 
 ## Accessibility
 
