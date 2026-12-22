@@ -656,7 +656,7 @@
       <figure class="xs-panel"><h3 id="xs-n-title">Normal year: warm water and storms stay near Indonesia</h3><div class="xs-draw" id="xs-normal"></div><figcaption id="xs-n-cap">Strong trade winds push warm water west. Cold water rises off South America, and dry air sinks over the eastern Pacific.</figcaption></figure>
       <figure class="xs-panel"><h3 id="xs-e-title">El Niño year: warm water and storms move toward the Americas</h3><div class="xs-draw" id="xs-elnino"></div><figcaption id="xs-e-cap">The trade winds weaken and the warm water spreads east. Water still rises off South America, but it is warm. Heavy rain hits the coast of Ecuador and Peru, while Indonesia and the Amazon turn drier.</figcaption></figure>
       <div class="xs-key"><b>Water temperature</b><span>cooler</span><i aria-hidden="true"></i><span>warmer</span></div>
-      <p class="caveat">Simplified drawing of a typical strong El Niño. Depth is greatly stretched, and the right edge is simplified to include the coast of Ecuador and northern Peru. Based on <a href="https://www.noaa.gov/jetstream/tropical/enso/enso-patterns" target="_blank" rel="noopener noreferrer">NOAA JetStream</a> and <a href="https://www.pmel.noaa.gov/tao/proj_over/tip/tip6/tao_tip6_conditions.html" target="_blank" rel="noopener noreferrer">NOAA PMEL</a>.</p>
+      <p class="caveat">Simplified drawing of a typical strong El Niño. Heights and depths are greatly stretched, and the right edge is simplified to include the coast of Ecuador and northern Peru. Based on <a href="https://www.noaa.gov/jetstream/tropical/enso/enso-patterns" target="_blank" rel="noopener noreferrer">NOAA JetStream</a> and <a href="https://www.pmel.noaa.gov/tao/proj_over/tip/tip6/tao_tip6_conditions.html" target="_blank" rel="noopener noreferrer">NOAA PMEL</a>.</p>
     </div>
     <div class="card how-side">
       <div class="rgroup" style="margin-top:0">Where this slice runs</div>
@@ -1939,8 +1939,8 @@ function boot(lang, keep){
 
     function panel(k, W){
       var t = LAB;
-      var small = W<720, tiny = W<290, H = small ? 296 : Math.round(Math.max(270, Math.min(310, W*.31))), fs = tiny ? 11 : small ? 12.5 : 14;
-      var L0 = small?116:118, L1 = small?314:308, surf = Math.round(H*.55), i = small?1:0, o='';
+      var small = W<820, tiny = W<290, H = small ? 296 : Math.round(Math.max(270, Math.min(310, W*.31))), fs = tiny ? 11 : small ? 12.5 : 14;
+      var L0 = small?116:118, L1 = small?316:317, surf = Math.round(H*.55), i = small?1:0, o='';
       function X(lon){ return +((lon-L0)/(L1-L0)*W).toFixed(1); }
       function Z(m){ return +(surf+m/300*(H-surf)).toFixed(1); }
       var xa=X(130), xb=X(280), top=Math.round(H*.085), win=surf-Math.round(H*.045), cs=tiny?.34:small?.38:.68;
@@ -1961,7 +1961,7 @@ function boot(lang, keep){
       var pts=[]; for(var n=0;n<=40;n++) pts.push((xa+(xb-xa)*n/40).toFixed(1)+','+Z(OCEAN[k].d(n/40)));
       o+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="7 5"/>';
       o+='<path d="M0,'+(surf-8)+'L'+X(127)+','+(surf-12)+'L'+xa+','+surf+'L'+xa+','+H+'L0,'+H+'Z" fill="#3A3B40"/>';
-      o+='<path d="M'+xb+','+surf+'L'+X(284)+','+(surf-H*.15)+'L'+X(287)+','+(surf-H*.11)+'L'+X(290)+','+(surf-9)+'L'+W+','+(surf-6)+'L'+W+','+H+'L'+xb+','+H+'Z" fill="#3A3B40"/>';
+      o+='<path d="M'+xb+','+surf+'L'+X(283)+','+(surf-H*.17)+'L'+X(284.5)+','+(surf-H*.22)+'L'+X(287.5)+','+(top+3)+'L'+X(289.5)+','+(surf-H*.3)+'L'+X(291)+','+(surf-H*.24)+'L'+X(295)+','+(surf-9)+'L'+W+','+(surf-6)+'L'+W+','+H+'L'+xb+','+H+'Z" fill="#3A3B40"/>';
       var indoY = surf-Math.round(H*.06), cx, two = small ? win-fs*1.18-9 : win-9;
       if(k==='n'){
         cx=X(small?146:144); cloud(cx,H*.21,cs);
@@ -1975,12 +1975,12 @@ function boot(lang, keep){
         text(xa+9, Z(25)+6, t.pool[i], 'start');
       } else {
         cx=X(212); cloud(cx,H*.21,cs*1.1);
-        loop(cx+cs*88, X(small?303:300), surf-24); loop(cx-cs*88, X(small?137:138), indoY-fs-8);
+        loop(cx+cs*88, X(small?306:302), surf-24); loop(cx-cs*88, X(small?137:138), indoY-fs-8);
         arrow('M'+X(270)+','+win+'L'+X(238)+','+win,'wind',2.4); arrow('M'+X(158)+','+win+'L'+X(188)+','+win,'wind',2.4,true);
         if(!tiny) text(X(small?177:173), two, t.rev[i], 'middle', COL.wind); text(X(254), two, t.weak[i], 'middle', COL.wind);
-        text(X(138)+9, H*.24, t.drier[i], 'start', COL.air); text(X(small?303:300)-8, H*.2, t.drier[i], 'end', COL.air);
+        text(X(138)+9, H*.24, t.drier[i], 'start', COL.air); small ? text(W-4, H*.055, t.drier[i], 'end', COL.air) : text(X(302)+9, H*.24, t.drier[i], 'start', COL.air);
         text(cx, H*.165, t.storms[1], 'middle');
-        cloud(X(small?276:277), surf-H*.235, cs*.62); text(X(small?284:273), surf-H*(small?.275:.255), t.coast[i], 'end');
+        cloud(X(small?273:276), surf-H*.235, cs*.62); text(X(small?282:273), surf-H*(small?.275:.255), t.coast[i], 'end');
         var C = LIVE.coast12, v = sgn(C.v,1);
         text(X(small?270:269), Z(small?28:38), small ? T('{v}|above normal',{ v:v }) : T('{v} above normal off the coast (week of {w})',{ v:v, w:C.wk }), 'end');
         arrow('M'+X(272)+','+Z(92)+'Q'+X(273)+','+Z(60)+' '+X(276)+','+Z(12),'up',2.4);
