@@ -60,7 +60,7 @@ window.ES_TEXT = {
   "Atlantic Ocean":
     "Océano Atlántico",
   "Equator":
-    "Ecuador",
+    "Línea del ecuador",
   "Warm Pacific water, ~+3°C above normal":
     "Agua cálida del Pacífico, ~+3 °C sobre lo normal",
   "Zoom to area":
@@ -424,7 +424,7 @@ window.ES_TEXT = {
   "Central American Dry Corridor":
     "Corredor Seco Centroamericano",
   "Dry Corridor":
-    "Corredor Seco",
+    "Corr. Seco",
   "FAO and WFP list it as a hunger hotspot: 3.2M in crisis in Guatemala, 1.9M in Honduras.":
     "La FAO y el PMA lo incluyen entre los focos de hambre: 3,2 M en crisis en Guatemala, 1,9 M en Honduras.",
   "Drought linked to El Niño wrecked this year's harvests. A UN-reported assessment found nearly all surveyed maize farmers lost their spring (Primera) harvest, with near-total losses in eastern El Salvador, eastern Guatemala and southern Honduras, and in October many families had maize reserves for only about three weeks. The FAO–WFP hunger hotspots report issued in December names the Dry Corridor among 16 hotspots for December 2026 to May 2027: about 3.2 million people in Guatemala are projected in crisis-level hunger or worse from October to February, 176,000 of them at emergency level, and nearly 1.9 million in Honduras, 105,000 at emergency level. In the trinational Lempa River basin, 183,000 people (26%) are projected in crisis or worse from November to March. FEWS NET names El Niño the main driver of hunger in Central America, with needs peaking in the March to August 2027 lean season.":
@@ -1060,7 +1060,7 @@ window.ES_TEXT = {
   "outlook":
     "pronóstico",
   "~{v}°C warmer ocean":
-    "océano ~{v}°C más cálido",
+    "~{v}°C más cálido",
   "Color = severity":
     "Color = gravedad",
   "Ring = happening now":
@@ -1240,7 +1240,7 @@ window.ES_TEXT = {
   "Neutral":
     "Neutral",
   "Use two fingers to move or zoom the map":
-    "Usá dos dedos para mover o acercar el mapa",
+    "Usá dos dedos para mover el mapa",
   "ahead of":
     "por delante de",
   "behind":
