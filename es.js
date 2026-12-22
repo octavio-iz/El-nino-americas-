@@ -693,10 +693,10 @@ window.ES_TEXT = {
     "Ecoticias: El lago Titicaca baja 59 cm en Huatajata (25 oct)",
   "Paraguay":
     "Paraguay",
-  "25 deaths and about 160,000 people affected as the Paraguay River nears its record.":
-    "25 muertes y unas 160.000 personas afectadas mientras el río Paraguay se acerca a su récord.",
-  "Storms and river floods have killed 25 people, and about 41,000 families, roughly 160,000 people, are affected, according to reports on Dec 22. The count includes storm accidents such as electrocution and falling trees as well as drownings. The Paraguay River stood at 8.68 m in Asunción on Dec 22, close to its record of 9.01 m from 1983, and government projections reported on Dec 21 put it as high as 9.95 m around Dec 28. About 12,000 families in Asunción have had to leave their homes. News reports link the heavy rains to El Niño. These figures are changing daily.":
-    "Las tormentas y las crecidas de los ríos causaron 25 muertes, y unas 41.000 familias, alrededor de 160.000 personas, están afectadas, según informes del 22 de diciembre. El conteo incluye accidentes por las tormentas, como electrocuciones y caídas de árboles, además de ahogamientos. El río Paraguay estaba en 8,68 m en Asunción el 22 de diciembre, cerca de su récord de 9,01 m de 1983, y las proyecciones del gobierno difundidas el 21 de diciembre lo llevaban hasta 9,95 m hacia el 28 de diciembre. Unas 12.000 familias de Asunción tuvieron que dejar sus casas. Las noticias vinculan las lluvias intensas con El Niño. Estas cifras cambian todos los días.",
+  "At least 25 deaths and about 160,000 people affected as the Paraguay River nears its record.":
+    "Al menos 25 muertes y unas 160.000 personas afectadas mientras el río Paraguay se acerca a su récord.",
+  "Storms and river floods have killed at least 25 people (one Dec 22 report says 26), and about 41,900 families, roughly 160,000 people, are affected, according to reports on Dec 22. The count includes storm accidents such as electrocution and falling trees as well as drownings. The Paraguay River stood at 8.68 m in Asunción on Dec 22, close to its record of 9.01 m from 1983, and government projections reported on Dec 21 put it as high as 9.95 m around Dec 28. About 12,000 families have had to leave their homes. News reports link the heavy rains to El Niño. These figures are changing daily.":
+    "Las tormentas y las crecidas de los ríos causaron al menos 25 muertes (un informe del 22 de diciembre dice 26), y unas 41.900 familias, alrededor de 160.000 personas, están afectadas, según informes del 22 de diciembre. El conteo incluye accidentes por las tormentas, como electrocuciones y caídas de árboles, además de ahogamientos. El río Paraguay estaba en 8,68 m en Asunción el 22 de diciembre, cerca de su récord de 9,01 m de 1983, y las proyecciones del gobierno difundidas el 21 de diciembre lo llevaban hasta 9,95 m hacia el 28 de diciembre. Unas 12.000 familias tuvieron que dejar sus casas. Las noticias vinculan las lluvias intensas con El Niño. Estas cifras cambian todos los días.",
   "deaths from storms and floods (Dec 22)":
     "muertes por tormentas e inundaciones (22 dic)",
   "Paraguay River at Asunción, Dec 22 (record 9.01 m)":
@@ -715,6 +715,26 @@ window.ES_TEXT = {
     "El Ministerio de Medio Ambiente y Cambio Climático de Canadá espera un invierno más cálido que lo normal, sobre todo en Columbia Británica, Yukón, Manitoba, Ontario, Quebec y el Canadá atlántico. Más lluvia en lugar de nieve y deshielos más frecuentes elevan el riesgo de inundaciones y de hielo después de la lluvia. El oeste de Canadá probablemente sea más cálido y seco, lo que podría aumentar el riesgo de sequía e incendios forestales hasta el verano boreal de 2027. En la costa atlántica, menos hielo marino y más tormentas elevan el riesgo de inundaciones y erosión costeras.",
   "Gleaner: Caribbean faces hotter, drier months, including Trinidad and Tobago (Dec 9)":
     "Gleaner: Al Caribe le esperan meses más cálidos y secos, también a Trinidad y Tobago (9 dic, en inglés)",
+  "La Nación (Paraguay): 41,919 families affected, river at 8.68 m (Dec 22, Spanish)":
+    "La Nación (Paraguay): 41.919 familias afectadas y el río en 8,68 m (22 dic)",
+  "Infobae: Fear of a historic river crest (Dec 22, Spanish)":
+    "Infobae: Temor a una crecida histórica de los ríos (22 dic)",
+  "Also in {c}":
+    "También en {c}",
+  "Southern Brazil: floods":
+    "Sur de Brasil: inundaciones",
+  "Amazon: drought":
+    "Amazonia: sequía",
+  "Southern highlands: drier":
+    "Sierra sur: más seco",
+  "Anchovy fishing: season cancelled":
+    "Pesca de anchoveta: temporada cancelada",
+  "Water and power: low reservoirs":
+    "Agua y energía: embalses bajos",
+  "Weather: drier":
+    "Clima: más seco",
+  "Panama Canal: ship limits":
+    "Canal de Panamá: límites a los barcos",
   "La Nación: Floods leave 25 dead and the river nears its record (Dec 22, Spanish)":
     "La Nación: Las inundaciones dejan 25 muertos y el río se acerca a su récord (22 dic)",
   "NEA Hoy: 41,919 families affected and 25 deaths (Dec 22, Spanish)":
