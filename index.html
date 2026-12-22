@@ -471,6 +471,8 @@
   #finder-list{ border-radius:12px; background:rgba(44,44,46,.92); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); }
   /* glass for controls that float over the map */
   .zoom button, .legend, .pz-hint, .offmap{ background:rgba(28,28,30,.66); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); border-color:rgba(255,255,255,.1); border-radius:10px; }
+  /* phones: + and − sit beside the area buttons, so they don't cover the Atlantic marker */
+  @media (max-width: 560px){ .zoom .zstep{ position:absolute; top:0; right:calc(100% + 6px); margin:0; } .zoom .zstep button{ min-width:38px; text-align:center; } .pz-hint{ top:54px; max-width:calc(100% - 175px); } }
   .zoom button[aria-pressed="true"]{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.22); }
   /* no neon */
   .g-odds b, .hcard b.hot{ text-shadow:none; }
@@ -560,7 +562,7 @@
     </div>
     <div class="map-body">
       <div class="stage">
-        <svg id="mapsvg" viewBox="0 0 480 588" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Map of the Americas shaded by El Niño impact. Each region below is a button.">
+        <svg id="mapsvg" viewBox="0 29.4 480 528.8" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Map of the Americas shaded by El Niño impact. Each region below is a button.">
           <defs>
             <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="rgba(100,210,255,.07)" stroke-width="0.4"/></pattern>
             <radialGradient id="vig-g" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fff" stop-opacity="1"/><stop offset="70%" stop-color="#fff" stop-opacity=".55"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -586,9 +588,9 @@
           </g>
           <line x1="-400" y1="327.8" x2="900" y2="327.8" stroke="rgba(235,235,245,.35)" stroke-width="0.8" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>
           <g id="deco" aria-hidden="true" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="rgba(235,235,245,.7)" style="transition:opacity .3s">
-            <text x="30" y="282" font-size="10">Pacific Ocean</text>
-            <text x="405" y="282" font-size="10">Atlantic Ocean</text>
-            <text x="8" y="336" font-size="7">Equator</text>
+            <text id="deco-pac" x="30" y="282" font-size="10">Pacific Ocean</text>
+            <text id="deco-atl" x="405" y="282" font-size="10">Atlantic Ocean</text>
+            <text id="deco-eq" x="8" y="336" font-size="7">Equator</text>
           </g>
           <text id="warm-label" aria-hidden="true" x="40" y="358" font-size="9" font-weight="600" fill="#FF7A93" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif" style="paint-order:stroke" stroke="#141518" stroke-width="2.5">Warm Pacific water, ~+3°C above normal</text>
           <g id="land" aria-hidden="true">
@@ -1016,7 +1018,10 @@ function boot(lang, keep){
   };
   tr(RAIN);
   // zoom boxes keep part of the warm equatorial Pacific in view where possible
-  var ZOOM = { all:[0,0,480,588], north:[40,70,320,190], central:[125,188,290,178], south:[150,262,330,318] };
+  // LAND_Y / LAND_H: top edge and height of the drawn land, so "All Americas"
+  // runs from the top border of the map box to the bottom one (Ocee, Dec 22)
+  var MAPW = 480, LAND_Y = 29.4, LAND_H = 528.8;
+  var ZOOM = { all:[0,LAND_Y,MAPW,LAND_H], north:[40,70,320,190], central:[125,188,290,178], south:[150,262,330,318] };
   var WARM_POS = { all:[30,314], central:[140,318], south:[154,362] };
 
   var regions = [
@@ -1372,6 +1377,20 @@ function boot(lang, keep){
   var warmLabel = document.getElementById('warm-label');
   var offmap = document.getElementById('offmap');
 
+  // "All Americas" always fills the box's height. In a box narrower than the
+  // map (phones) the sides run past the edges instead of leaving gaps above and below.
+  function fitAll(){
+    var b = svg.getBoundingClientRect(); if(!b.width || !b.height) return;
+    var w = Math.min(MAPW, LAND_H * b.width / b.height), x = (MAPW - w) * 0.66; // a little east of centre, so the Amazon and Atlantic markers stay in
+    ZOOM.all = [x, LAND_Y, w, LAND_H];
+    WARM_POS.all[0] = Math.max(30, x + 6);
+    document.getElementById('deco-pac').setAttribute('x', Math.max(30, x + 6));
+    document.getElementById('deco-eq').setAttribute('x', Math.max(8, x + 6));
+    var atl = document.getElementById('deco-atl'), slim = w < 432;
+    atl.setAttribute('x', slim ? x + w - 5 : 405); atl.setAttribute('text-anchor', slim ? 'end' : 'start');
+    if(state.zoom === 'all' && !anim){ state.vb = ZOOM.all.slice(); svg.setAttribute('viewBox', state.vb.join(' ')); }
+  }
+
   function iconOf(r){ return r.icon || (r.rain ? RAIN[r.rain].icon : null); }
 
   // ---------- small impact glyphs, drawn in a 10x10 box centered on 0,0 ----------
@@ -1493,6 +1512,7 @@ function boot(lang, keep){
     var s = Math.min(rect.width/state.vb[2], rect.height/state.vb[3]) || 1;
     var k = 1.05 / s;
     markersG.innerHTML = '';
+    var edge = [];
     var list = regions.slice().sort(function(a,b){ return (matches(a)?1:0)-(matches(b)?1:0); });
     list.forEach(function(r){
       var on = matches(r), sel = state.sel===r.id;
@@ -1533,6 +1553,7 @@ function boot(lang, keep){
         t.setAttribute('font-size', (rect.width < 520 ? 9.5 : 11)*k); t.setAttribute('stroke-width', 3*k);
         t.textContent = r.short;
         g.appendChild(t);
+        if(!crowd && r.side==='r' && state.zoom==='all' && rect.width < 560) edge.push([t, r]);
       }
       var nn = Infinity; regions.forEach(function(o){ if(o!==r){ var d=Math.hypot(o.x-r.x,o.y-r.y); if(d<nn) nn=d; } });
       var hitR = Math.max(rad*1.2, Math.min(22*k/1.05, nn*0.5));
@@ -1543,6 +1564,8 @@ function boot(lang, keep){
       g.addEventListener('keydown', function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); select(r.id); } });
       markersG.appendChild(g);
     });
+    // phones: nudge a label back in when it would run off the right edge
+    edge.forEach(function(e){ var over = +e[0].getAttribute('x') + e[0].getComputedTextLength() + 3*k - (state.vb[0] + state.vb[2]); if(over > 0) e[0].setAttribute('x', +e[0].getAttribute('x') - over); });
     document.getElementById('deco').style.opacity = (state.zoom==='all' || (state.zoom==='custom' && state.vb[2] > 400)) ? 1 : 0;
     var wp = WARM_POS[state.zoom] || (state.zoom==='custom' ? WARM_POS.all : null);
     if(wp){
@@ -1555,6 +1578,10 @@ function boot(lang, keep){
   }
   offmap.addEventListener('click', function(){ setZoom('all'); });
   var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(renderMarkers, 80); }, live);
+  // refit whenever the map box itself changes size (window, rotation, tab shown)
+  function refit(){ fitAll(); renderMarkers(); if(window.jetRedrawStatic) window.jetRedrawStatic(); }
+  if(window.ResizeObserver){ var mapRO = new ResizeObserver(refit); mapRO.observe(svg); live.signal.addEventListener('abort', function(){ mapRO.disconnect(); }); }
+  else window.addEventListener('resize', refit, live);
 
   // ---------- legend ----------
   function row(color, label){ return '<div class="row"><span class="sw" style="background:'+color+'"></span>'+label+'</div>'; }
@@ -1684,7 +1711,7 @@ function boot(lang, keep){
       state.vb = from.map(function(v,i){ return v + (to[i]-v)*e; });
       svg.setAttribute('viewBox', state.vb.join(' '));
       renderMarkers();
-      if(p<1) anim = requestAnimationFrame(step);
+      anim = p<1 ? requestAnimationFrame(step) : null;
     }
     anim = requestAnimationFrame(step);
   }
@@ -1695,21 +1722,23 @@ function boot(lang, keep){
     // the view can't zoom out past the whole map, and pans only inside the
     // map's own borders (Ocee, Dec 21: zooming out used to shrink the map
     // into empty space)
-    var MINW = 55, MAPW = 480, MAPH = 588;
+    // (on a phone, zooming out still reaches the map's full width)
+    var MINW = 55;
+    function maxH(){ var b = svg.getBoundingClientRect(); return Math.max(LAND_H, b.width ? MAPW * b.height / b.width : 0); }
     var hint = document.getElementById('pz-hint'), raf = null, pending = null, lastMarkW = state.vb[2];
     var narrowQ = window.matchMedia ? window.matchMedia('(max-width: 860px)') : { matches:false };
     if(hint && narrowQ.matches && window.matchMedia('(pointer: coarse)').matches) hint.textContent = T('Use two fingers to move or zoom the map');
     function hideHint(){ if(hint && !hint.classList.contains('gone')) hint.classList.add('gone'); }
     function geom(){ var r = svg.getBoundingClientRect(), vb = state.vb, s = Math.min(r.width/vb[2], r.height/vb[3]); return { r:r, s:s, ox:(r.width - vb[2]*s)/2, oy:(r.height - vb[3]*s)/2 }; }
     function clamp(vb){
-      var k = 1;
+      var k = 1, mh = maxH();
       if(vb[2]*k > MAPW) k = MAPW/vb[2];
-      if(vb[3]*k > MAPH) k = MAPH/vb[3];
+      if(vb[3]*k > mh) k = mh/vb[3];
       if(vb[2]*k < MINW) k = MINW/vb[2];
       var w = vb[2]*k, h = vb[3]*k;
       var cx = vb[0] + vb[2]/2, cy = vb[1] + vb[3]/2;
       cx = w >= MAPW ? MAPW/2 : Math.max(w/2, Math.min(MAPW - w/2, cx));
-      cy = h >= MAPH ? MAPH/2 : Math.max(h/2, Math.min(MAPH - h/2, cy));
+      cy = h >= LAND_H ? LAND_Y + LAND_H/2 : Math.max(LAND_Y + h/2, Math.min(LAND_Y + LAND_H - h/2, cy));
       return [cx - w/2, cy - h/2, w, h];
     }
     function apply(vb){
@@ -1728,7 +1757,7 @@ function boot(lang, keep){
     function zoomAt(f, cx, cy){
       stopAnim();
       var g = geom(), vb = state.vb.slice();
-      var nw = Math.max(MINW, Math.min(MAPW, vb[2]*f, vb[2]*MAPH/vb[3])); f = nw/vb[2];
+      var nw = Math.max(MINW, Math.min(MAPW, vb[2]*f, vb[2]*maxH()/vb[3])); f = nw/vb[2];
       var mx = cx - g.r.left, my = cy - g.r.top;
       var px = vb[0] + (mx - g.ox)/g.s, py = vb[1] + (my - g.oy)/g.s;
       apply([px - (mx - g.ox)*f/g.s, py - (my - g.oy)*f/g.s, vb[2]*f, vb[3]*f]);
