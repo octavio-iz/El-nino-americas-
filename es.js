@@ -83,20 +83,66 @@ window.ES_TEXT = {
     "↙ El agua cálida del Pacífico que causa estos cambios está al sur de esta vista. Mostrarla",
   "How warm water in the Pacific changes weather across the Americas":
     "Cómo el agua cálida del Pacífico cambia el clima en las Américas",
-  "A slice through the equatorial Pacific, from Indonesia to South America. Drag the slider or tap a button to compare.":
-    "Un corte del Pacífico ecuatorial, de Indonesia a Sudamérica. Deslizá el control o tocá un botón para comparar.",
-  "Ocean state":
-    "Estado del océano",
   "Normal year":
     "Año normal",
   "El Niño year":
     "Año El Niño",
-  "Blend from normal conditions to El Niño":
-    "Pasar de condiciones normales a El Niño",
-  "Cross-section of the Pacific showing trade winds, warm surface water, the thermocline and where storms form":
-    "Corte transversal del Pacífico con los vientos alisios, el agua cálida superficial, la termoclina y la zona donde se forman las tormentas",
-  "Swipe sideways to see the whole ocean →":
-    "Deslizá hacia el costado para ver todo el océano →",
+  "The same slice of ocean, from Indonesia to South America, in two kinds of year.":
+    "El mismo corte del océano, de Indonesia a Sudamérica, en dos tipos de año.",
+  "Normal year: warm water and storms stay near Indonesia":
+    "Año normal: el agua cálida y las tormentas se quedan cerca de Indonesia",
+  "El Niño year: warm water and storms move toward the Americas":
+    "Año de El Niño: el agua cálida y las tormentas avanzan hacia las Américas",
+  "Strong trade winds push warm water west. Cold water rises off South America, and dry air sinks over the eastern Pacific.":
+    "Los vientos alisios fuertes empujan el agua cálida hacia el oeste. Frente a Sudamérica sube agua fría, y el aire seco desciende sobre el Pacífico oriental.",
+  "The trade winds weaken and the warm water spreads east. Water still rises off South America, but it is warm. Heavy rain hits the coast of Ecuador and Peru, while Indonesia and the Amazon turn drier.":
+    "Los alisios se debilitan y el agua cálida se extiende hacia el este. Frente a Sudamérica el agua sigue subiendo, pero es cálida. Llueve fuerte en la costa de Ecuador y Perú, mientras Indonesia y la Amazonía se vuelven más secas.",
+  "Simplified drawing of a typical strong El Niño. Depth is greatly stretched, and the right edge is simplified to include the coast of Ecuador and northern Peru. Based on <a href=\"https://www.noaa.gov/jetstream/tropical/enso/enso-patterns\" target=\"_blank\" rel=\"noopener noreferrer\">NOAA JetStream</a> and <a href=\"https://www.pmel.noaa.gov/tao/proj_over/tip/tip6/tao_tip6_conditions.html\" target=\"_blank\" rel=\"noopener noreferrer\">NOAA PMEL</a>.":
+    "Dibujo simplificado de un El Niño fuerte típico. La profundidad está muy exagerada, y el borde derecho se simplificó para incluir la costa de Ecuador y el norte de Perú. Basado en <a href=\"https://www.noaa.gov/jetstream/tropical/enso/enso-patterns\" target=\"_blank\" rel=\"noopener noreferrer\">NOAA JetStream</a> y <a href=\"https://www.pmel.noaa.gov/tao/proj_over/tip/tip6/tao_tip6_conditions.html\" target=\"_blank\" rel=\"noopener noreferrer\">NOAA PMEL</a>.",
+  "Water temperature":
+    "Temperatura del agua",
+  "cooler":
+    "más fría",
+  "warmer":
+    "más cálida",
+  "Storms":
+    "Tormentas",
+  "Dry air|sinks":
+    "Baja aire|seco",
+  "Weak trade winds":
+    "Alisios débiles",
+  "Weak|trades":
+    "Alisios|débiles",
+  "Winds can reverse":
+    "El viento puede invertirse",
+  "Winds can|reverse":
+    "Puede|invertirse",
+  "Warm water":
+    "Agua cálida",
+  "Thermocline: cold water starts below this line":
+    "Termoclina: bajo esta línea empieza el agua fría",
+  "Cold below this line":
+    "Fría bajo la línea",
+  "Cold water rises":
+    "Sube agua fría",
+  "Cold water|rises":
+    "Sube agua|fría",
+  "The water rising here is now warm":
+    "El agua que sube aquí ahora es cálida",
+  "Rising water|is now warm":
+    "El agua que|sube es cálida",
+  "Heavy rain on the coast":
+    "Lluvia intensa en la costa",
+  "Coast rain":
+    "Lluvia costera",
+  "Indonesia":
+    "Indonesia",
+  "Amazon":
+    "Amazonía",
+  "{v} above normal off the coast (week of {w})":
+    "{v} sobre lo normal frente a la costa (semana del {w})",
+  "{v}|above normal":
+    "{v}|sobre lo normal",
   "Where this slice runs":
     "Por dónde pasa este corte",
   "Locator map: the cross-section runs along the equator across the Pacific to South America":
@@ -1017,30 +1063,10 @@ window.ES_TEXT = {
     "Pronóstico NOAA: {v}",
   "2026–27 (NOAA forecast)":
     "2026–27 (pronóstico de la NOAA)",
-  "Thermocline: top of the cold deep water":
-    "Termoclina: límite superior del agua fría profunda",
-  "Cold water wells up":
-    "Asciende agua fría",
-  "Indonesia & Australia":
-    "Indonesia y Australia",
-  "Pacific Ocean, roughly 15,000 km wide":
-    "Océano Pacífico, unos 15.000 km de ancho",
-  "Drier here":
-    "Más seco acá",
   "Storms and heavy rain":
     "Tormentas y lluvia intensa",
-  "Strong trade winds blow west along the equator, piling warm water up near Indonesia and pulling cold water up along South America. Warm water feeds storms in the west; dry air sinks in the east.":
-    "Los vientos alisios fuertes soplan hacia el oeste por el ecuador, acumulan agua cálida cerca de Indonesia y hacen subir agua fría en Sudamérica. El agua cálida alimenta tormentas en el oeste; el aire seco desciende en el este.",
-  "The trade winds weaken. Warm water sloshes east and the cold water stops welling up off South America. The storms follow the warm water toward the central Pacific, and the dry, sinking air shifts over Indonesia and the Amazon.":
-    "Los vientos alisios se debilitan. El agua cálida se desplaza al este y el agua fría deja de ascender frente a Sudamérica. Las tormentas siguen al agua cálida hacia el Pacífico central, y el aire seco que desciende se corre sobre Indonesia y la Amazonia.",
-  "Dry air sinks over the Amazon":
-    "El aire seco desciende sobre la Amazonia",
   "Trade winds weaken":
     "Los alisios se debilitan",
-  "Surface water about +3°C above normal":
-    "Superficie a unos +3°C sobre lo normal",
-  "Warm: about +3°C above normal":
-    "Cálido: unos +3°C sobre lo normal",
   "Subtropical jet: stronger":
     "Chorro subtropical: más fuerte",
   "Northern jet: stays north":
@@ -1087,8 +1113,6 @@ window.ES_TEXT = {
     "El aire seco desciende",
   "Strong trade winds":
     "Vientos alisios fuertes",
-  "Normal: warm pool stays west":
-    "Normal: el agua cálida queda al oeste",
   "Risk":
     "Riesgo",
   "Conditions improve":
