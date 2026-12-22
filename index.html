@@ -137,17 +137,13 @@
   @media (min-width:861px) and (max-width:1200px){ .tl-wrap{ align-content:start; } .tgrid{ grid-template-columns:repeat(2, minmax(0,1fr)); grid-auto-rows:auto; min-height:auto; } .tphase{ overflow:visible; min-height:auto; } }
   #view-how{ grid-template-columns:minmax(0,1fr) 340px; gap:12px; }
   .how-main{ display:flex; flex-direction:column; min-height:0; }
-  .how-head{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:flex-start; }
-  .how-ctrl{ display:flex; flex-direction:column; gap:8px; align-items:stretch; min-width:250px; }
-  .how-ctrl .lens{ display:flex; }
-  .how-ctrl .lens button{ flex:1; white-space:nowrap; }
-  .how-ctrl input[type=range]{ width:100%; accent-color:#64D2FF; }
-  .engine-wrap{ flex:1; min-height:0; display:flex; }
-  #engine{ width:100%; min-height:220px; max-height:560px; display:block; margin:6px 0; }
-  .swipe-hint{ display:none; }
-  .how-cap{ border-left:2px solid var(--accent); padding:6px 12px; background:rgba(100,210,255,.05); }
-  .how-cap b{ font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--accent); text-transform:uppercase; }
-  .how-cap p{ margin:4px 0 0; font-size:14px; line-height:1.55; color:var(--on-dark); }
+  .xs-panel{ margin:12px 0 0; border:1px solid var(--line); border-radius:var(--r-s); overflow:hidden; background:#141518; }
+  .xs-panel h3{ margin:0; padding:10px 14px; font-size:16px; line-height:1.35; }
+  .xs-draw svg{ display:block; width:100%; }
+  .xs-draw text{ paint-order:stroke; stroke:#0B0C10; stroke-width:3.5px; stroke-linejoin:round; }
+  .xs-panel figcaption{ padding:10px 14px 12px; font-size:14px; line-height:1.5; color:var(--on-dark-dim); }
+  .xs-key{ display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:var(--on-dark-dim); }
+  .xs-key i{ width:110px; height:10px; border-radius:3px; background:linear-gradient(90deg,#12386F,#2F7FB8,#8FC9D6,#F3C57A,#E8743B,#C9302C); }
   .how-side{ display:flex; flex-direction:column; }
   .how-steps{ margin:8px 0 12px; padding-left:20px; display:grid; gap:12px; font-size:14px; line-height:1.55; color:var(--on-dark-dim); }
   .how-steps b{ color:var(--on-dark); }
@@ -247,7 +243,6 @@
   /* scrolling tabs: cards keep their natural height instead of being squeezed */
   #view-history > .card, #view-history .terms-wrap > .card, #view-week .card, #view-explained .card, .tphase{ min-height:auto; overflow:visible; }
   .how-wrap, .tl-wrap{ min-height:auto; }
-  #engine{ min-height:260px; }
   /* short windows: let the page scroll and give the map a usable fixed height */
   @media (min-width:861px) and (max-height:760px){
     html, body{ height:auto; }
@@ -268,7 +263,6 @@
   .locator{ border:1px solid var(--line); background:#141518; }
   #locator{ width:100%; display:block; }
   #loc-land path{ fill:#2A2B2F; stroke:rgba(235,235,245,.28); stroke-width:.8; vector-effect:non-scaling-stroke; }
-  #loc-band{ transition: fill .2s; }
   .finder{ position:relative; margin-left:auto; min-width:240px; }
   .finder input{ width:100%; background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--r-s); color:var(--on-dark); font:inherit; font-size:13px; padding:7px 10px; }
   .finder input::placeholder{ color:var(--on-dark-faint); }
@@ -425,10 +419,6 @@
     .how-wrap, .tl-wrap{ min-height:auto; }
       .wl li{ grid-template-columns:64px 1fr; }
     #view-how{ grid-template-columns:1fr; }
-    .engine-wrap{ overflow-x:auto; margin:0 -18px; padding:0 18px; }
-    #engine{ min-height:0; min-width:720px; }
-    #engine text{ font-size:15px; }
-    .swipe-hint{ display:block; font-size:12px; color:var(--on-dark-faint); margin:2px 0 10px; }
     .viewtabs{ margin-left:0; }
     .topbar{ position:relative; }
     .langsw{ position:absolute; top:0; right:0; }
@@ -448,7 +438,7 @@
   .g-q, .srcs li, .phase b, .tmonths, .t2026, .costlist li, .rel, .vuln-h, .vlist li, .lens-note, .wl time, .latest, .nw p,
   .rlist .ln, .panel .lead, .keys, .bar .top, #finder-list li, .back{ font-size:14px; }
   .tintro p, .tphase p, .wl li, .aa li, details.more summary, .card p.lead, dd{ font-size:15px; }
-  .how-cap p, .how-steps, .nw-top ol, .nw h3, .rlist .nm, dt{ font-size:15.5px; }
+  .xs-panel figcaption, .how-steps, .nw-top ol, .nw h3, .rlist .nm, dt{ font-size:15.5px; }
   .summary{ font-size:16px; }
   .finder input{ font-size:16px; }
   .hcard b{ font-size:24px; } .hcard b.hot{ font-size:19px; }
@@ -483,7 +473,7 @@
   .tphase.now{ border-color:rgba(100,210,255,.35); box-shadow:0 8px 24px rgba(0,0,0,.28); background:var(--panel); }
   .hcard b.hot{ font-weight:700; letter-spacing:-0.01em; }
   /* labels: sentence case, no tracking */
-  .tstep, .t2026 span, .how-cap b, .past-h span, .ss-head, .rel-lv, .who, .lt-h, .nw-issue, .nw-st, .nw-src .prim, .nw-src .sec{ text-transform:none; letter-spacing:0; font-weight:600; }
+  .tstep, .t2026 span, .past-h span, .ss-head, .rel-lv, .who, .lt-h, .nw-issue, .nw-st, .nw-src .prim, .nw-src .sec{ text-transform:none; letter-spacing:0; font-weight:600; }
   .rel-lv, .who, .nw-src .prim, .nw-src .sec, .tabbadge{ border-radius:6px; }
   .tabbadge{ padding:0 6px; }
   /* focus: Apple-style ring instead of corner brackets */
@@ -661,29 +651,12 @@
   <section class="view" id="view-explained" role="tabpanel">
     <div class="how-wrap">
     <div class="card how-main">
-      <div class="how-head">
-        <div>
-          <h2>How warm water in the Pacific changes weather across the Americas</h2>
-          <p class="lead">A slice through the equatorial Pacific, from Indonesia to South America. Drag the slider or tap a button to compare.</p>
-        </div>
-        <div class="how-ctrl">
-          <div class="lens" role="group" aria-label="Ocean state">
-            <button data-engine="0" aria-pressed="false">Normal year</button>
-            <button data-engine="1" aria-pressed="true">El Niño year</button>
-          </div>
-          <input type="range" id="engine-t" min="0" max="100" value="100" aria-label="Blend from normal conditions to El Niño">
-        </div>
-      </div>
-      <div class="engine-wrap"><svg id="engine" viewBox="0 0 900 410" role="img" aria-label="Cross-section of the Pacific showing trade winds, warm surface water, the thermocline and where storms form" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
-        <defs>
-          <linearGradient id="e-warm" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FF375F" stop-opacity=".85"/><stop offset="1" stop-color="#FF9F0A" stop-opacity=".75"/></linearGradient>
-          <marker id="e-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgba(235,235,245,.7)"/></marker>
-          <marker id="e-arrow-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64D2FF"/></marker>
-          <marker id="e-arrow-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFD60A"/></marker>
-        </defs>
-      </svg></div>
-      <p class="swipe-hint">Swipe sideways to see the whole ocean →</p>
-      <div class="how-cap"><b id="engine-cap-title"></b><p id="engine-cap"></p></div>
+      <h2>How warm water in the Pacific changes weather across the Americas</h2>
+      <p class="lead">The same slice of ocean, from Indonesia to South America, in two kinds of year.</p>
+      <figure class="xs-panel"><h3 id="xs-n-title">Normal year: warm water and storms stay near Indonesia</h3><div class="xs-draw" id="xs-normal"></div><figcaption id="xs-n-cap">Strong trade winds push warm water west. Cold water rises off South America, and dry air sinks over the eastern Pacific.</figcaption></figure>
+      <figure class="xs-panel"><h3 id="xs-e-title">El Niño year: warm water and storms move toward the Americas</h3><div class="xs-draw" id="xs-elnino"></div><figcaption id="xs-e-cap">The trade winds weaken and the warm water spreads east. Water still rises off South America, but it is warm. Heavy rain hits the coast of Ecuador and Peru, while Indonesia and the Amazon turn drier.</figcaption></figure>
+      <div class="xs-key"><b>Water temperature</b><span>cooler</span><i aria-hidden="true"></i><span>warmer</span></div>
+      <p class="caveat">Simplified drawing of a typical strong El Niño. Depth is greatly stretched, and the right edge is simplified to include the coast of Ecuador and northern Peru. Based on <a href="https://www.noaa.gov/jetstream/tropical/enso/enso-patterns" target="_blank" rel="noopener noreferrer">NOAA JetStream</a> and <a href="https://www.pmel.noaa.gov/tao/proj_over/tip/tip6/tao_tip6_conditions.html" target="_blank" rel="noopener noreferrer">NOAA PMEL</a>.</p>
     </div>
     <div class="card how-side">
       <div class="rgroup" style="margin-top:0">Where this slice runs</div>
@@ -691,9 +664,9 @@
             <svg id="locator" viewBox="0 196 480 262" role="img" aria-label="Locator map: the cross-section runs along the equator across the Pacific to South America">
               <rect x="-10" y="180" width="500" height="300" fill="#141518"/>
               <g id="loc-land"></g>
-              <rect id="loc-band" x="0" y="320.8" width="262" height="14" rx="2"/>
+              <rect id="loc-band" x="0" y="320.8" width="262" height="14" rx="2" fill="#FF7A93"/>
               <text x="6" y="315" font-size="15" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="rgba(235,235,245,.7)">← to Indonesia</text>
-              <text id="loc-lab" x="10" y="355" font-size="15" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-weight="600">The slice shown here</text>
+              <text id="loc-lab" fill="#FF7A93" x="10" y="355" font-size="15" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-weight="600">The slice shown here</text>
             </svg>
           </div>
       <h2 style="margin-top:14px">From the ocean to your weather</h2>
@@ -1914,99 +1887,108 @@ function boot(lang, keep){
   })();
 
 
-  // ---------- How it works: Pacific cross-section ----------
+  // ---------- How it works: Pacific cross-section, normal year above El Niño year ----------
+  // Simplified drawing. Depths follow NOAA JetStream (thermocline about 150 m west, 30 m east) and
+  // NOAA TAO (1997: 20-40 m shallower in the west, over 90 m deeper in the east).
+  // The coastal reading comes from LIVE.coast12. Labels go through T()/tr(), so Spanish lives in es.js.
   (function(){
-    var svgE = document.getElementById('engine'); if(!svgE) return;
+    var boxN = document.getElementById('xs-normal'), boxE = document.getElementById('xs-elnino'); if(!boxN) return;
     (function(){ var src = document.getElementById('land'), dst = document.getElementById('loc-land'); if(!src || !dst) return;
       Array.prototype.forEach.call(src.querySelectorAll('path'), function(p){ var q = document.createElementNS(NS,'path'); q.setAttribute('d', p.getAttribute('d')); dst.appendChild(q); }); })();
-    var slider = document.getElementById('engine-t');
-    function L(a,b,t){ return a+(b-a)*t; }
-    function el(tag, attrs, parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); (parent||svgE).appendChild(e); return e; }
-    var W=900, SURF=200, BOT=410, WX=70, EX=830;
-    // static layers
-    el('rect',{x:0,y:0,width:W,height:SURF,fill:'#141518'});
-    el('rect',{x:0,y:SURF,width:W,height:BOT-SURF,fill:'#0A1A3A'});
-    var cold = el('path',{fill:'#081230'});
-    var warm = el('path',{fill:'url(#e-warm)'});
-    var thermo = el('path',{fill:'none',stroke:'#0A84FF','stroke-width':2,'stroke-dasharray':'6 5'});
-    var thermoLab = el('text',{'font-size':12,fill:'#7FB2FF'}); thermoLab.textContent=T('Thermocline: top of the cold deep water');
-    // upwelling arrows near South America
-    var upG = el('g',{});
-    [0,1,2].forEach(function(i){ el('path',{d:'M'+(760+i*22)+',330 C'+(760+i*22)+',290 '+(770+i*22)+',260 '+(775+i*22)+',215',fill:'none',stroke:'#5AC8FA','stroke-width':1.6,'marker-end':'url(#e-arrow-c)'},upG); });
-    var upLab = el('text',{x:700,y:360,'font-size':12,fill:'#5AC8FA'},upG); upLab.textContent=T('Cold water wells up');
-    // land
-    el('path',{d:'M0,165 L40,160 L'+WX+',170 L'+WX+',410 L0,410 Z',fill:'#232427',stroke:'rgba(235,235,245,.3)'});
-    el('path',{d:'M'+EX+',185 L850,120 L868,70 L885,110 L900,105 L900,410 L'+EX+',410 Z',fill:'#232427',stroke:'rgba(235,235,245,.3)'});
-    var lab=function(x,y,txt,anchor,col,size){ var t=el('text',{x:x,y:y,'text-anchor':anchor||'start','font-size':size||12,fill:col||'rgba(235,235,245,.6)'}); t.textContent=txt; return t; };
-    lab(8,150,T('Indonesia & Australia'),'start'); lab(892,58,T('South America'),'end'); lab(450,395,T('Pacific Ocean, roughly 15,000 km wide'),'middle','rgba(235,235,245,.4)',11);
-    // walker circulation loop
-    var loop = el('path',{fill:'none',stroke:'rgba(235,235,245,.55)','stroke-width':2,'marker-end':'url(#e-arrow)'});
-    var sink = el('path',{fill:'none',stroke:'#FFD60A','stroke-width':2.2,'marker-end':'url(#e-arrow-y)'});
-    var sinkLab = el('text',{'font-size':12,fill:'#FFD60A','text-anchor':'middle'});
-    var sinkW = el('path',{d:'M110,40 L110,140',fill:'none',stroke:'#FFD60A','stroke-width':2.2,'marker-end':'url(#e-arrow-y)'});
-    var sinkWLab = el('text',{x:118,y:95,'font-size':12,fill:'#FFD60A'}); sinkWLab.textContent=T('Drier here');
-    // storm cloud
-    var cloud = el('g',{});
-    el('path',{d:'M-60,40 C-70,20 -45,5 -30,12 C-25,-8 10,-10 18,8 C35,0 58,12 52,30 C70,35 66,58 48,60 L-55,60 C-75,60 -78,42 -60,40 Z',fill:'rgba(235,235,245,.85)'},cloud);
-    [-40,-20,0,20,40].forEach(function(x){ el('line',{x1:x,y1:66,x2:x-8,y2:110,stroke:'#5AC8FA','stroke-width':2,'stroke-linecap':'round'},cloud); });
-    var cloudLab = el('text',{x:0,y:-18,'text-anchor':'middle','font-size':12,fill:'#F5F5F7'},cloud); cloudLab.textContent=T('Storms and heavy rain');
-    // trade winds
-    var winds = el('g',{}); var windArrows=[];
-    [620,470,320,170].forEach(function(x){ windArrows.push(el('line',{x1:x,y1:178,x2:x-110,y2:178,stroke:'#64D2FF','stroke-width':3,'marker-end':'url(#e-arrow-c)'},winds)); });
-    var windLab = el('text',{x:460,y:170,'text-anchor':'middle','font-size':12,fill:'#64D2FF'});
-    var anomLab = el('text',{'font-size':12,'font-family':'-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif',fill:'#FF7A93','text-anchor':'middle'});
-    var CAP = [
-      ['Normal year','Strong trade winds blow west along the equator, piling warm water up near Indonesia and pulling cold water up along South America. Warm water feeds storms in the west; dry air sinks in the east.'],
-      ['El Niño year','The trade winds weaken. Warm water sloshes east and the cold water stops welling up off South America. The storms follow the warm water toward the central Pacific, and the dry, sinking air shifts over Indonesia and the Amazon.']
-    ];
-    tr(CAP);
-    var capT = document.getElementById('engine-cap-title'), capB = document.getElementById('engine-cap');
-    function draw(t){
-      var sW = L(193,200,t), sE = L(206,200,t);            // sea surface tilt (exaggerated)
-      var wW = L(262,238,t), wE = L(212,246,t);            // bottom of warm layer
-      var tW = L(335,300,t), tE = L(238,282,t);            // thermocline
-      var mid = function(a,b){ return (a+b)/2; };
-      warm.setAttribute('d','M'+WX+','+sW+' L'+EX+','+sE+' L'+EX+','+wE+' C600,'+mid(wW,wE)+' 300,'+wW+' '+WX+','+wW+' Z');
-      thermo.setAttribute('d','M'+WX+','+tW+' C300,'+tW+' 600,'+mid(tW,tE)+' '+EX+','+tE);
-      cold.setAttribute('d','M'+WX+','+tW+' C300,'+tW+' 600,'+mid(tW,tE)+' '+EX+','+tE+' L'+EX+','+BOT+' L'+WX+','+BOT+' Z');
-      thermoLab.setAttribute('x',110); thermoLab.setAttribute('y', tW+24);
-      upG.style.opacity = (1-t).toFixed(2);
-      var cx = L(150,540,t); cloud.setAttribute('transform','translate('+cx+',48)');
-      // walker loop: rise at cloud, travel east aloft, sink
-      var sx = L(740,860,t);
-      loop.setAttribute('d','M'+(cx+50)+',70 C'+(cx+120)+',20 '+(sx-80)+',20 '+(sx-8)+',30');
-      loop.style.opacity = L(1,.7,t);
-      sink.setAttribute('d','M'+sx+',38 L'+sx+','+(t>0.5?110:150));
-      sinkLab.setAttribute('x', t>0.5 ? sx-12 : sx); sinkLab.setAttribute('y', t>0.5 ? 134 : 26);
-      sinkLab.textContent = T(t>0.5 ? 'Dry air sinks over the Amazon' : 'Dry air sinks');
-      sinkLab.setAttribute('text-anchor', t>0.5 ? 'end':'middle');
-      sinkW.style.opacity = Math.max(0,(t-0.4)/0.6).toFixed(2); sinkWLab.style.opacity = sinkW.style.opacity;
-      windArrows.forEach(function(a,i){ var x1=+a.getAttribute('x1'); a.setAttribute('x2', x1 - L(110,26,t)); a.style.opacity = L(1,.45,t); });
-      windLab.textContent = T(t>0.5 ? 'Trade winds weaken' : 'Strong trade winds');
-      anomLab.setAttribute('x',600); anomLab.setAttribute('y',228); anomLab.style.opacity = t.toFixed(2);
-      anomLab.textContent = T('Surface water about +3°C above normal');
-      var c = CAP[t>0.5?1:0]; capT.textContent = c[0]; capB.textContent = c[1];
-      var band = document.getElementById('loc-band'), ll = document.getElementById('loc-lab');
-      if(band){
-        var mix = function(a,b){ return Math.round(a+(b-a)*t); };
-        var col = 'rgb('+mix(61,255)+','+mix(139,42)+','+mix(255,109)+')';
-        band.setAttribute('fill', col); band.style.opacity = (0.45+0.5*t).toFixed(2);
-        band.style.filter = 'drop-shadow(0 0 '+(2+8*t).toFixed(1)+'px '+col+')';
-        ll.setAttribute('fill', col); ll.textContent = T(t>0.5 ? 'Warm: about +3°C above normal' : 'Normal: warm pool stays west');
-      }
-      $$('[data-engine]').forEach(function(b){ b.setAttribute('aria-pressed', (b.dataset.engine==='1') === (t>0.5)); });
+
+    // labels: [wide, narrow]; | breaks a line
+    var LAB = tr({
+      storms:['Storms and heavy rain','Storms'], dry:['Dry air sinks','Dry air|sinks'], drier:['Drier','Drier'],
+      strong:['Strong trade winds','Strong trade winds'], weak:['Weak trade winds','Weak|trades'], rev:['Winds can reverse','Winds can|reverse'],
+      pool:['Warm water','Warm water'], line:['Thermocline: cold water starts below this line','Cold below this line'],
+      up:['Cold water rises','Cold water|rises'], upW:['The water rising here is now warm','Rising water|is now warm'],
+      coast:['Heavy rain on the coast','Coast rain'], indo:'Indonesia', amz:'Amazon'
+    });
+
+    // f runs 0 (west) to 1 (east): surface temperature in °C, thermocline depth in m
+    function ease(f){ return f*f*(3-2*f); }
+    var OCEAN = {
+      n:{ sst:function(f){ return 29-8*ease(f); }, d:function(f){ return 150-120*ease(f); } },
+      e:{ sst:function(f){ return 29-1.8*ease(f); }, d:function(f){ return 120-20*ease(f); } }
+    };
+    var RAMP = [[10,[18,56,111]],[17,[47,127,184]],[21,[143,201,214]],[24.5,[243,197,122]],[27,[232,116,59]],[29.5,[201,48,44]]];
+    function rgb(t){
+      t = Math.max(10, Math.min(29.5, t)); var i=1; while(t>RAMP[i][0]) i++;
+      var a=RAMP[i-1], b=RAMP[i], f=(t-a[0])/(b[0]-a[0]);
+      return [0,1,2].map(function(k){ return Math.round(a[1][k]+(b[1][k]-a[1][k])*f); });
     }
-    function setT(v){ slider.value = v; draw(v/100); }
-    slider.addEventListener('input', function(){ draw(slider.value/100); });
-    var anim=null;
-    $$('[data-engine]').forEach(function(b){ b.addEventListener('click', function(){
-      var to = b.dataset.engine==='1' ? 100 : 0, from = +slider.value;
-      if(anim) cancelAnimationFrame(anim);
-      if(reduce){ setT(to); return; }
-      var t0=null; function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/1400), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; setT(from+(to-from)*e); if(p<1) anim=requestAnimationFrame(step); }
-      anim=requestAnimationFrame(step);
-    }); });
-    setT(100);
+    function water(k){   // small temperature image, stretched to fit
+      var c=document.createElement('canvas'), w=c.width=160, h=c.height=100, x=c.getContext('2d'), im=x.createImageData(w,h), o=OCEAN[k];
+      for(var i=0;i<w;i++){ var f=(i+.5)/w, D=o.d(f), T0=o.sst(f);
+        for(var j=0;j<h;j++){ var z=300*(j+.5)/h, T = z<D ? T0-(T0-20)*Math.pow(z/D,2.2) : 20-10*Math.min(1,(z-D)/130), q=rgb(T), n=4*(j*w+i);
+          im.data[n]=q[0]; im.data[n+1]=q[1]; im.data[n+2]=q[2]; im.data[n+3]=255; } }
+      x.putImageData(im,0,0); return c.toDataURL();
+    }
+    var IMG = { n:water('n'), e:water('e') };
+    var COL = { air:'#FFD60A', wind:'#7FE0FF', up:'#F5F5F7' };
+
+    function panel(k, W){
+      var t = LAB;
+      var small = W<720, tiny = W<290, H = small ? 296 : Math.round(Math.max(270, Math.min(310, W*.31))), fs = tiny ? 11 : small ? 12.5 : 14;
+      var L0 = small?116:118, L1 = small?314:308, surf = Math.round(H*.55), i = small?1:0, o='';
+      function X(lon){ return +((lon-L0)/(L1-L0)*W).toFixed(1); }
+      function Z(m){ return +(surf+m/300*(H-surf)).toFixed(1); }
+      var xa=X(130), xb=X(280), top=Math.round(H*.085), win=surf-Math.round(H*.045), cs=tiny?.34:small?.38:.68;
+      function text(x, y, str, anchor, col){
+        str.split('|').forEach(function(q,n){ o+='<text x="'+x+'" y="'+(y+n*fs*1.18).toFixed(1)+'" text-anchor="'+(anchor||'middle')+'" fill="'+(col||'#F5F5F7')+'">'+q+'</text>'; });
+      }
+      function arrow(d, c, w, dash){ o+='<path d="'+d+'" fill="none" stroke="'+COL[c]+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="5 4"':'')+' marker-end="url(#xs-'+c+'-'+k+')"/>'; }
+      function cloud(x, y, s){
+        o+='<g transform="translate('+x+','+y+') scale('+s+')"><path d="M-60,40C-70,20 -45,5 -30,12C-25,-8 10,-10 18,8C35,0 58,12 52,30C70,35 66,58 48,60L-55,60C-75,60 -78,42 -60,40Z" fill="#DDDDE4"/>'+
+          [-40,-15,10,35].map(function(q){ return '<line x1="'+q+'" y1="68" x2="'+(q-9)+'" y2="98" stroke="#7FE0FF" stroke-width="4" stroke-linecap="round"/>'; }).join('')+'</g>';
+      }
+      function loop(x0, x1, yEnd){   // rises at the storm, crosses aloft, sinks at x1
+        var s = x1>x0?1:-1, y0=H*.21;
+        arrow('M'+x0+','+y0+'Q'+x0+','+top+' '+(x0+s*24)+','+top+'L'+(x1-s*24)+','+top+'Q'+x1+','+top+' '+x1+','+(top+24)+'L'+x1+','+yEnd, 'air', 2.4);
+      }
+      o+='<defs>'+Object.keys(COL).map(function(c){ return '<marker id="xs-'+c+'-'+k+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0L10,5L0,10z" fill="'+COL[c]+'"/></marker>'; }).join('')+'</defs>';
+      o+='<image href="'+IMG[k]+'" x="'+xa+'" y="'+surf+'" width="'+(xb-xa)+'" height="'+(H-surf)+'" preserveAspectRatio="none"/>';
+      var pts=[]; for(var n=0;n<=40;n++) pts.push((xa+(xb-xa)*n/40).toFixed(1)+','+Z(OCEAN[k].d(n/40)));
+      o+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="7 5"/>';
+      o+='<path d="M0,'+(surf-8)+'L'+X(127)+','+(surf-12)+'L'+xa+','+surf+'L'+xa+','+H+'L0,'+H+'Z" fill="#3A3B40"/>';
+      o+='<path d="M'+xb+','+surf+'L'+X(284)+','+(surf-H*.15)+'L'+X(287)+','+(surf-H*.11)+'L'+X(290)+','+(surf-9)+'L'+W+','+(surf-6)+'L'+W+','+H+'L'+xb+','+H+'Z" fill="#3A3B40"/>';
+      var indoY = surf-Math.round(H*.06), cx, two = small ? win-fs*1.18-9 : win-9;
+      if(k==='n'){
+        cx=X(small?146:144); cloud(cx,H*.21,cs);
+        loop(cx+cs*78, X(262), win-16);
+        arrow('M'+(X(262)-8)+','+win+'L'+X(small?160:154)+','+win,'wind',4);
+        text(X(212), win-10, t.strong[i], 'middle', COL.wind);
+        text(X(262)-10, H*.3, t.dry[i], 'end', COL.air);
+        text(cx+cs*78+10, H*(tiny?.42:.3), t.storms[i], 'start');
+        arrow('M'+X(272)+','+Z(150)+'Q'+X(272)+','+Z(80)+' '+X(276)+','+Z(22),'up',2.4);
+        text(X(small?269:268), Z(150)+fs, t.up[i], 'end');
+        text(xa+9, Z(25)+6, t.pool[i], 'start');
+      } else {
+        cx=X(212); cloud(cx,H*.21,cs*1.1);
+        loop(cx+cs*88, X(small?303:300), surf-24); loop(cx-cs*88, X(small?137:138), indoY-fs-8);
+        arrow('M'+X(270)+','+win+'L'+X(238)+','+win,'wind',2.4); arrow('M'+X(158)+','+win+'L'+X(188)+','+win,'wind',2.4,true);
+        if(!tiny) text(X(small?177:173), two, t.rev[i], 'middle', COL.wind); text(X(254), two, t.weak[i], 'middle', COL.wind);
+        text(X(138)+9, H*.24, t.drier[i], 'start', COL.air); text(X(small?303:300)-8, H*.2, t.drier[i], 'end', COL.air);
+        text(cx, H*.165, t.storms[1], 'middle');
+        cloud(X(small?276:277), surf-H*.235, cs*.62); text(X(small?284:273), surf-H*(small?.275:.255), t.coast[i], 'end');
+        var C = LIVE.coast12, v = sgn(C.v,1);
+        text(X(small?270:269), Z(small?28:38), small ? T('{v}|above normal',{ v:v }) : T('{v} above normal off the coast (week of {w})',{ v:v, w:C.wk }), 'end');
+        arrow('M'+X(272)+','+Z(92)+'Q'+X(273)+','+Z(60)+' '+X(276)+','+Z(12),'up',2.4);
+        text(X(278), Z(small?125:130)+fs, t.upW[i], 'end');
+      }
+      text(6, indoY, t.indo, 'start'); text(W-6, surf+(small?H*.4:fs*1.7), t.amz, 'end');
+      if(!tiny) text(xa+9, +(Z(OCEAN[k].d(0))+fs*1.5).toFixed(1), t.line[i], 'start');
+      if(W>=900) [100,200].forEach(function(d){ o+='<line x1="'+xa+'" x2="'+(xa+7)+'" y1="'+Z(d)+'" y2="'+Z(d)+'" stroke="#fff"/>'; text(xa-5, Z(d)+5, d+' m', 'end'); });
+      return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="xs-'+k+'-title" aria-describedby="xs-'+k+'-cap" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="'+fs+'" font-weight="600">'+o+'</svg>';
+    }
+    var lastW=0;
+    function renderXS(){   // width is 0 while the tab is hidden; the observer draws when it opens
+      var W = Math.round(boxN.clientWidth); if(!W || W===lastW) return; lastW = W;
+      boxN.innerHTML = panel('n',W); boxE.innerHTML = panel('e',W);
+    }
+    renderXS();
+    if(window.ResizeObserver){ var ro = new ResizeObserver(renderXS); ro.observe(boxN); live.signal.addEventListener('abort', function(){ ro.disconnect(); }); }
+    else window.addEventListener('resize', renderXS, live);
     document.getElementById('how-seesaw').addEventListener('click', function(){ state.phase=null; showView('map'); select('atlantic'); });
     document.getElementById('engine-tomap').addEventListener('click', function(){ state.phase=null; state.sel=null; showView('map'); update(); });
   })();
