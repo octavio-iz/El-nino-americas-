@@ -49,8 +49,14 @@ window.ES_TEXT = {
     "Amenaza",
   "Who's most at risk":
     "Quiénes corren más riesgo",
-  "Find a country, U.S. state or city":
-    "Buscá un país, estado o ciudad",
+  "How is El Niño affecting your country?":
+    "¿Cómo afecta El Niño a tu país?",
+  "Type a country, U.S. state or city":
+    "Escribí un país, estado o ciudad",
+  "Places found":
+    "Lugares encontrados",
+  "We haven't covered this place yet. Try a nearby country.":
+    "Todavía no cubrimos este lugar. Probá con un país cercano.",
   "Jet streams: typical winter pattern ×":
     "Corrientes en chorro: patrón típico de invierno ×",
   "Map of the Americas shaded by El Niño impact. Each region below is a button.":

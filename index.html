@@ -53,7 +53,7 @@
     background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
   }
 
-  .app{ height:100%; max-width:1440px; margin:0 auto; padding:12px 16px 14px; display:grid; grid-template-rows:auto auto 1fr; grid-template-columns:minmax(0,1fr); gap:10px; }
+  .app{ height:100%; max-width:1440px; margin:0 auto; padding:12px 16px 14px; display:grid; grid-template-rows:auto auto auto 1fr; grid-template-columns:minmax(0,1fr); gap:10px; }
 
   .topbar{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
   .brand{ font-family:var(--sans); font-weight:600; letter-spacing:-0.01em; font-size:22px; letter-spacing:-0.01em; white-space:nowrap; }
@@ -263,7 +263,11 @@
   .locator{ border:1px solid var(--line); background:#141518; }
   #locator{ width:100%; display:block; }
   #loc-land path{ fill:#2A2B2F; stroke:rgba(235,235,245,.28); stroke-width:.8; vector-effect:non-scaling-stroke; }
-  .finder{ position:relative; margin-left:auto; min-width:240px; }
+  .ask{ position:relative; z-index:45; display:flex; align-items:center; gap:8px 16px; }
+  .ask label{ font-size:17px; font-weight:600; line-height:1.3; color:var(--on-dark); }
+  .finder{ position:relative; flex:1; max-width:560px; min-width:0; }
+  .finder svg{ position:absolute; left:14px; top:50%; width:18px; height:18px; margin-top:-9px; fill:none; stroke:var(--on-dark-dim); stroke-width:1.8; stroke-linecap:round; pointer-events:none; }
+  #finder-list li.fo-none{ display:block; cursor:default; color:var(--on-dark-dim); } #finder-list li.fo-none:hover{ background:none; }
   .finder input{ width:100%; background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--r-s); color:var(--on-dark); font:inherit; font-size:13px; padding:7px 10px; }
   .finder input::placeholder{ color:var(--on-dark-faint); }
   .finder input:focus{ outline:2px solid var(--accent); outline-offset:0; border-color:var(--accent); }
@@ -413,7 +417,8 @@
     .g-labels{ font-size:9.5px; }
     .tgrid{ grid-template-columns:1fr; }
     #view-week, .how-wrap, .ex-act{ grid-template-columns:1fr; }
-    .finder{ margin-left:0; width:100%; min-width:0; }
+    .ask{ flex-direction:column; align-items:stretch; }
+    .finder{ flex:none; max-width:none; }
     .nw-body{ grid-template-columns:1fr; }
     .locator{ max-width:320px; }
     .how-wrap, .tl-wrap{ min-height:auto; }
@@ -440,7 +445,7 @@
   .tintro p, .tphase p, .wl li, .aa li, details.more summary, .card p.lead, dd{ font-size:15px; }
   .xs-panel figcaption, .how-steps, .nw-top ol, .nw h3, .rlist .nm, dt{ font-size:15.5px; }
   .summary{ font-size:16px; }
-  .finder input{ font-size:16px; }
+  .finder input{ font-size:16px; padding:0 14px 0 42px; height:46px; }
   .hcard b{ font-size:24px; } .hcard b.hot{ font-size:19px; }
   .nw p, .rlist .ln, .panel .lead, .card p.lead, dd, .tphase p, .summary{ line-height:1.55; }
   .rlist .ln{ margin-top:2px; }
@@ -460,7 +465,7 @@
   .chip[aria-pressed="true"]{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.3); }
   .rlist button{ border-radius:10px; background:rgba(255,255,255,.045); }
   .rlist button:hover{ background:rgba(255,255,255,.07); border-color:transparent; }
-  .finder input{ border-radius:10px; background:rgba(118,118,128,.24); border-color:transparent; }
+  .finder input{ border-radius:12px; background:rgba(118,118,128,.24); border-color:rgba(255,255,255,.22); }
   .finder input:focus{ outline:3px solid rgba(10,132,255,.55); outline-offset:0; border-color:transparent; }
   #finder-list{ border-radius:12px; background:rgba(44,44,46,.92); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); }
   /* glass for controls that float over the map */
@@ -519,6 +524,14 @@
       <button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
     </div>
   </header>
+  <div class="ask">
+    <label for="finder">How is El Niño affecting your country?</label>
+    <div class="finder">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 17 17"/></svg>
+      <input type="search" id="finder" placeholder="Type a country, U.S. state or city" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="finder-list">
+      <ul id="finder-list" role="listbox" aria-label="Places found" hidden></ul>
+    </div>
+  </div>
   <div class="hero">
     <div class="gauge" id="gauge" role="group" aria-label="How strong is this El Niño?">
       <div class="g-top"><span class="g-q">How strong is this El Niño? <span class="g-phase" id="g-phase"></span></span><span class="g-odds" id="g-odds"></span></div>
@@ -542,10 +555,6 @@
         <button data-lens="risk" aria-pressed="false">Who's most at risk</button>
       </div>
       <div class="chips" id="chips"></div>
-      <div class="finder">
-        <input type="search" id="finder" placeholder="Find a country, U.S. state or city" aria-label="Find a country, U.S. state or city" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="finder-list">
-        <ul id="finder-list" role="listbox" hidden></ul>
-      </div>
       <span id="phasechip"></span>
       <button class="phasechip" id="jet-toggle" aria-pressed="false" hidden>Jet streams: typical winter pattern ×</button>
     </div>
@@ -2155,7 +2164,8 @@ function boot(lang, keep){
       return { id: countryRegion[place] || null, kind:'country' };
     }
     var idx = [];
-    regions.forEach(function(r){ idx.push({ label:r.name, sub:T('Region'), id:r.id, place:r.name }); });
+    var places = landPaths.map(function(p){ return show(p.getAttribute('data-country')); });
+    regions.forEach(function(r){ if(places.indexOf(r.name)<0) idx.push({ label:r.name, sub:T('Region'), id:r.id, place:r.name }); });
     landPaths.forEach(function(p){ var c=p.getAttribute('data-country'), tg=target(c); idx.push({ label:show(c), sub:T('Country'), id:tg.id, place:show(c), multi:tg.multi, country:c }); });
     US.forEach(function(s){ idx.push({ label:name(s), sub:T('U.S. state'), id:stateRegion[s]||null, place:name(s) }); });
     Object.keys(ALIAS).forEach(function(a){ var c=ALIAS[a], tg=target(c); if(a!==show(c)) idx.push({ label:a, sub:show(c), id:tg.id, place:show(c), multi:tg.multi, country:c }); });
@@ -2170,7 +2180,12 @@ function boot(lang, keep){
       return starts.concat(words, inner).slice(0,7);
     }
     function render(){
-      if(!hits.length){ list.hidden = true; input.setAttribute('aria-expanded','false'); return; }
+      if(!hits.length){
+        input.removeAttribute('aria-activedescendant');
+        var none = input.value.trim().length > 2;
+        list.innerHTML = none ? '<li class="fo-none" role="option" aria-disabled="true" aria-selected="false">'+T('We haven\'t covered this place yet. Try a nearby country.')+'</li>' : '';
+        list.hidden = !none; input.setAttribute('aria-expanded', String(none)); return;
+      }
       list.innerHTML = hits.map(function(h,i){
         var r = h.id && byId[h.id], note = r ? r.short : (T(h.multi ? 'Pick a state' : 'No specific outlook'));
         return '<li role="option" id="fo-'+i+'" aria-selected="'+(i===active)+'" data-i="'+i+'"><span class="fo-l">'+h.label+'</span><span class="fo-s">'+h.sub+'</span><span class="fo-r'+(r?'':' none')+'">'+note+'</span></li>';
@@ -2178,11 +2193,13 @@ function boot(lang, keep){
       list.hidden = false; input.setAttribute('aria-expanded','true');
       if(active>-1) input.setAttribute('aria-activedescendant','fo-'+active); else input.removeAttribute('aria-activedescendant');
     }
+    // on phones the answer sits below the map, so bring it up
+    function reveal(){ if(window.matchMedia('(max-width: 860px)').matches) panel.scrollIntoView({ block:'start', behavior: reduce ? 'auto' : 'smooth' }); }
     function choose(h){
       if(!h) return;
       list.hidden = true; input.setAttribute('aria-expanded','false'); input.value = h.label; input.blur();
       state.phase = null; showView('map');
-      if(h.id){ if(state.lens!=='severity' && state.lens!=='risk') state.lens='severity'; select(h.id, h.country); ping(h.id); return; }
+      if(h.id){ if(state.lens!=='severity' && state.lens!=='risk') state.lens='severity'; select(h.id, h.country); ping(h.id); reveal(); return; }
       state.sel = null; update();
       var v = h.country && INFORM[h.country];
       panel.innerHTML = '<button class="back" id="back">'+T('← Back to list')+'</button><h2>'+h.place+'</h2>'+
@@ -2190,8 +2207,10 @@ function boot(lang, keep){
           : '<p class="summary">'+T('This dashboard doesn\'t map a specific El Niño outlook here. That usually means the signal is weak, mixed or less well documented, not that nothing will change. Check your national weather service for local forecasts.')+'</p>')+
         (v!=null && v ? '<p class="where">'+T('Vulnerability (INFORM): {v} out of 10, {c}.', { v:loc(v.toFixed(1)), c:vclass(v).label.toLowerCase() })+'</p>' : '');
       document.getElementById('back').addEventListener('click', function(){ state.sel=null; update(); });
+      reveal();
     }
-    input.addEventListener('input', function(){ hits = search(input.value); active = hits.length ? 0 : -1; render(); });
+    var shut = null;
+    input.addEventListener('input', function(){ clearTimeout(shut); hits = search(input.value); active = hits.length ? 0 : -1; render(); });
     input.addEventListener('keydown', function(e){
       if(list.hidden && e.key!=='Enter') return;
       if(e.key==='ArrowDown'){ e.preventDefault(); active = Math.min(hits.length-1, active+1); render(); }
@@ -2199,8 +2218,8 @@ function boot(lang, keep){
       else if(e.key==='Enter'){ e.preventDefault(); choose(hits[active>-1?active:0]); }
       else if(e.key==='Escape'){ list.hidden = true; input.setAttribute('aria-expanded','false'); }
     });
-    list.addEventListener('mousedown', function(e){ var li = e.target.closest('li'); if(li){ e.preventDefault(); choose(hits[+li.dataset.i]); } });
-    input.addEventListener('blur', function(){ setTimeout(function(){ list.hidden = true; input.setAttribute('aria-expanded','false'); }, 120); });
+    list.addEventListener('mousedown', function(e){ var li = e.target.closest('li[data-i]'); if(li){ e.preventDefault(); choose(hits[+li.dataset.i]); } });
+    input.addEventListener('blur', function(){ shut = setTimeout(function(){ list.hidden = true; input.setAttribute('aria-expanded','false'); }, 120); });
   })();
 
   // ---------- deep links: #map, #week, #explained, #history, #vulnerability, #<region-id> ----------
