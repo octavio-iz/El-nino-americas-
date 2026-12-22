@@ -2165,8 +2165,8 @@ function boot(lang, keep){
     }
     var idx = [];
     var places = landPaths.map(function(p){ return show(p.getAttribute('data-country')); });
-    regions.forEach(function(r){ if(places.indexOf(r.name)<0) idx.push({ label:r.name, sub:T('Region'), id:r.id, place:r.name }); });
     landPaths.forEach(function(p){ var c=p.getAttribute('data-country'), tg=target(c); idx.push({ label:show(c), sub:T('Country'), id:tg.id, place:show(c), multi:tg.multi, country:c }); });
+    regions.forEach(function(r){ if(places.indexOf(r.name)<0) idx.push({ label:r.name, sub:T('Region'), id:r.id, place:r.name }); });
     US.forEach(function(s){ idx.push({ label:name(s), sub:T('U.S. state'), id:stateRegion[s]||null, place:name(s) }); });
     Object.keys(ALIAS).forEach(function(a){ var c=ALIAS[a], tg=target(c); if(a!==show(c)) idx.push({ label:a, sub:show(c), id:tg.id, place:show(c), multi:tg.multi, country:c }); });
     var CITY_REGION = { 'Bogotá':'colombia-grid', 'Medellín':'colombia-grid', 'Panama City':'panama', 'Manaus':'north-sa', 'Porto Alegre':'south-sa' };
@@ -2177,6 +2177,7 @@ function boot(lang, keep){
       q = norm(q.trim()); if(!q) return [];
       var starts = [], words = [], inner = [];
       idx.forEach(function(e){ if(e.key.indexOf(q)===0) starts.push(e); else if(e.key.split(/[\s,-]+/).some(function(w){ return w.indexOf(q)===0; })) words.push(e); else if(q.length>2 && e.key.indexOf(q)>-1) inner.push(e); });
+      starts.sort(function(a,b){ return (b.key===q)-(a.key===q); }); // an exact name comes first
       return starts.concat(words, inner).slice(0,7);
     }
     function render(){
