@@ -6,7 +6,7 @@ Live site: https://octavio-iz.github.io/El-nino-americas-/
 
 ## What's on it
 
-- **Map:** 17 regions shaded by hazard or by who is most at risk, with a ring on impacts already reported and a list of regions with dated sources.
+- **Map:** 20 regions shaded by hazard or by who is most at risk, with a ring on impacts already reported and a list of regions with dated sources.
 - **This week:** a dated weekly briefing, newest first, each item linked to its source.
 - **Explained:** how warm Pacific water shifts weather, why agencies publish different numbers, where the event is in its life cycle, dates to watch and early-action funding.
 - **History & data:** this event against 1982–83, 1997–98 and 2015–16, plus CSV and JSON downloads.
