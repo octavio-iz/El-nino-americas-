@@ -60,7 +60,7 @@ window.ES_TEXT = {
   "Atlantic Ocean":
     "Océano Atlántico",
   "Equator":
-    "Ecuador",
+    "Línea del ecuador",
   "Warm Pacific water, ~+3°C above normal":
     "Agua cálida del Pacífico, ~+3 °C sobre lo normal",
   "Zoom to area":
@@ -449,8 +449,8 @@ window.ES_TEXT = {
     "Perú",
   "Piura counts 5 deaths and 20,000+ affected; ENFEN now expects \"extraordinary\" coastal warming until March.":
     "Piura cuenta 5 muertes y más de 20.000 afectados; el ENFEN ahora espera un calentamiento costero \"extraordinario\" hasta marzo.",
-  "Peru's flood risk is driven by the warm water right off its coast (the Niño 1+2 region). On Dec 14 Peru's official El Niño commission, ENFEN, said this coastal El Niño could stay \"extraordinary\" until March 2027, a month longer than its earlier forecast, weaken to strong in April and May, and end around July or August. It expects summer rain far above normal on the coast and western Andes, with possible records on the north coast. The rains are already severe: SENAMHI put Tumbes, Piura and Lambayeque on red alert for extreme rain in early December, Piura had its second-heaviest rain in 50 years on Dec 10, and by Dec 11 Tumbes had already received about 90% of the rain of the whole 2017 coastal El Niño. In Piura, INDECI's preliminary count on Dec 17 was 5 deaths and more than 20,000 people affected. A 60-day emergency declared on Nov 3 covers 1,380 districts. A separate coastal El Niño already caused deadly floods from December 2025 to February 2026; the main rainy season peaks from January to April. Early-action money released so far has gone mostly to Central America, even though the coastal flood risk in Peru and Ecuador is now the most acute (Anticipation Hub).":
-    "El riesgo de inundación en Perú depende del agua cálida pegada a su costa (la región Niño 1+2). El 14 de diciembre, la comisión oficial de El Niño de Perú, el ENFEN, dijo que este El Niño costero podría seguir siendo \"extraordinario\" hasta marzo de 2027, un mes más que en su pronóstico anterior, debilitarse a fuerte en abril y mayo, y terminar hacia julio o agosto. Espera lluvias de verano muy por encima de lo normal en la costa y los Andes occidentales, con posibles récords en la costa norte. Las lluvias ya son severas: el SENAMHI puso a Tumbes, Piura y Lambayeque en alerta roja por lluvia extrema a comienzos de diciembre, Piura tuvo el 10 de diciembre su segunda lluvia más intensa en 50 años, y para el 11 de diciembre Tumbes ya había recibido cerca del 90% de la lluvia de todo El Niño costero de 2017. En Piura, el conteo preliminar del INDECI del 17 de diciembre era de 5 muertes y más de 20.000 personas afectadas. Una emergencia de 60 días declarada el 3 de noviembre abarca 1.380 distritos. Un El Niño costero distinto ya había causado inundaciones mortales entre diciembre de 2025 y febrero de 2026; la principal temporada de lluvias tiene su pico de enero a abril. El dinero de acción anticipatoria liberado hasta ahora fue sobre todo a Centroamérica, aunque el riesgo de inundaciones costeras en Perú y Ecuador es hoy el más grave (Anticipation Hub).",
+  "Peru's flood risk is driven by the warm water right off its coast (the Niño 1+2 region). On Dec 14 Peru's official El Niño commission, ENFEN, said this coastal El Niño could stay \"extraordinary\" until March 2027, a month longer than its earlier forecast, weaken to strong in April and May, and end around July or August. It expects summer rain far above normal on the coast and western Andes, with possible records on the north coast. The rains are already severe: SENAMHI put Tumbes, Piura and Lambayeque on red alert for extreme rain in early December, Piura had its second-heaviest rain in 50 years on Dec 10, and by Dec 11 Tumbes had already received about 90% of the rain of the whole 2017 coastal El Niño. In Piura, INDECI's preliminary count on Dec 17 was 5 deaths and more than 20,000 people affected. A 60-day emergency declared on Nov 3 covers 1,380 districts. A separate coastal El Niño already caused deadly floods from December 2025 to February 2026; the main rainy season peaks from January to April. The southern highlands are different: ENFEN expects near or below-normal summer rain there (see Southern Peruvian Andes and Altiplano). Early-action money released so far has gone mostly to Central America, even though the coastal flood risk in Peru and Ecuador is now the most acute (Anticipation Hub).":
+    "El riesgo de inundación en Perú depende del agua cálida pegada a su costa (la región Niño 1+2). El 14 de diciembre, la comisión oficial de El Niño de Perú, el ENFEN, dijo que este El Niño costero podría seguir siendo \"extraordinario\" hasta marzo de 2027, un mes más que en su pronóstico anterior, debilitarse a fuerte en abril y mayo, y terminar hacia julio o agosto. Espera lluvias de verano muy por encima de lo normal en la costa y los Andes occidentales, con posibles récords en la costa norte. Las lluvias ya son severas: el SENAMHI puso a Tumbes, Piura y Lambayeque en alerta roja por lluvia extrema a comienzos de diciembre, Piura tuvo el 10 de diciembre su segunda lluvia más intensa en 50 años, y para el 11 de diciembre Tumbes ya había recibido cerca del 90% de la lluvia de todo El Niño costero de 2017. En Piura, el conteo preliminar del INDECI del 17 de diciembre era de 5 muertes y más de 20.000 personas afectadas. Una emergencia de 60 días declarada el 3 de noviembre abarca 1.380 distritos. Un El Niño costero distinto ya había causado inundaciones mortales entre diciembre de 2025 y febrero de 2026; la principal temporada de lluvias tiene su pico de enero a abril. En la sierra sur es distinto: el ENFEN espera allí lluvias de verano cerca de lo normal o por debajo (ver Andes del sur de Perú y Altiplano). El dinero de acción anticipatoria liberado hasta ahora fue sobre todo a Centroamérica, aunque el riesgo de inundaciones costeras en Perú y Ecuador es hoy el más grave (Anticipation Hub).",
   "\"extraordinary\" coastal El Niño expected to last until then (ENFEN, Dec 14)":
     "El Niño costero \"extraordinario\" esperado hasta entonces (ENFEN, 14 dic)",
   "deaths in Piura, with 20,000+ affected (INDECI, Dec 17)":
@@ -470,7 +470,7 @@ window.ES_TEXT = {
   "Central American Dry Corridor":
     "Corredor Seco Centroamericano",
   "Dry Corridor":
-    "Corredor Seco",
+    "Corr. Seco",
   "FAO and WFP list it as a hunger hotspot: 3.2M in crisis in Guatemala, 1.9M in Honduras.":
     "La FAO y el PMA lo incluyen entre los focos de hambre: 3,2 M en crisis en Guatemala, 1,9 M en Honduras.",
   "Drought linked to El Niño wrecked this year's harvests. A UN-reported assessment found nearly all surveyed maize farmers lost their spring (Primera) harvest, with near-total losses in eastern El Salvador, eastern Guatemala and southern Honduras, and in October many families had maize reserves for only about three weeks. The FAO–WFP hunger hotspots report issued in December names the Dry Corridor among 16 hotspots for December 2026 to May 2027: about 3.2 million people in Guatemala are projected in crisis-level hunger or worse from October to February, 176,000 of them at emergency level, and nearly 1.9 million in Honduras, 105,000 at emergency level. In the trinational Lempa River basin, 183,000 people (26%) are projected in crisis or worse from November to March. FEWS NET names El Niño the main driver of hunger in Central America, with needs peaking in the March to August 2027 lean season.":
@@ -509,8 +509,8 @@ window.ES_TEXT = {
     "Caribe",
   "Drought and water rationing under way; likely to persist into 2027.":
     "Sequía y racionamiento de agua en curso; es probable que sigan en 2027.",
-  "Drought caused water restrictions in Jamaica and rationing in Puerto Rico, and St. Thomas in the U.S. Virgin Islands reached exceptional drought in early October. El Niño wasn't the main cause at first, but regional forecasters expect below-normal rainfall across most of the Caribbean into early 2027. On Nov 2 the Caribbean Climate Outlook Forum (CariCOF) warned that the very strong El Niño could expand or intensify drought from November to January, with long-term drought imminent in St Lucia and agricultural drought evolving in northern Belize, Dominica and Martinique. One nuance: in winter, Cuba and the Bahamas often turn wetter during El Niño, as the southern storm track reaches them.":
-    "La sequía provocó restricciones de agua en Jamaica y racionamiento en Puerto Rico, y St. Thomas, en las Islas Vírgenes de EE. UU., llegó a sequía excepcional a comienzos de octubre. Al principio El Niño no era la causa principal, pero los pronosticadores de la región esperan lluvias por debajo de lo normal en la mayor parte del Caribe hasta comienzos de 2027. El 2 de noviembre, el Foro sobre la Evolución Probable del Clima en el Caribe (CariCOF) advirtió que un El Niño muy fuerte podría extender o intensificar la sequía de noviembre a enero, con sequía de largo plazo inminente en Santa Lucía y sequía agrícola en desarrollo en el norte de Belice, Dominica y Martinica. Un matiz: en invierno, Cuba y las Bahamas suelen volverse más lluviosas durante El Niño, cuando les llega la trayectoria sur de las tormentas.",
+  "Drought caused water restrictions in Jamaica and rationing in Puerto Rico, and St. Thomas in the U.S. Virgin Islands reached exceptional drought in early October. El Niño wasn't the main cause at first, but regional forecasters expect below-normal rainfall across most of the Caribbean into early 2027. On Nov 2 the Caribbean Climate Outlook Forum (CariCOF) warned that the very strong El Niño could expand or intensify drought from November to January, with long-term drought imminent in St Lucia and agricultural drought evolving in northern Belize, Dominica and Martinique. CariCOF also listed short-term drought in Trinidad and severe or long-term drought in Tobago as of Nov 1, with agricultural drought imminent in Tobago. One nuance: in winter, Cuba and the Bahamas often turn wetter during El Niño, as the southern storm track reaches them.":
+    "La sequía provocó restricciones de agua en Jamaica y racionamiento en Puerto Rico, y St. Thomas, en las Islas Vírgenes de EE. UU., llegó a sequía excepcional a comienzos de octubre. Al principio El Niño no era la causa principal, pero los pronosticadores de la región esperan lluvias por debajo de lo normal en la mayor parte del Caribe hasta comienzos de 2027. El 2 de noviembre, el Foro sobre la Evolución Probable del Clima en el Caribe (CariCOF) advirtió que un El Niño muy fuerte podría extender o intensificar la sequía de noviembre a enero, con sequía de largo plazo inminente en Santa Lucía y sequía agrícola en desarrollo en el norte de Belice, Dominica y Martinica. El CariCOF también registró, al 1 de noviembre, sequía de corto plazo en Trinidad y sequía severa o de largo plazo en Tobago, con sequía agrícola inminente en Tobago. Un matiz: en invierno, Cuba y las Bahamas suelen volverse más lluviosas durante El Niño, cuando les llega la trayectoria sur de las tormentas.",
   "Haiti":
     "Haití",
   "Same drier outlook as its neighbors, landing on the region's most vulnerable population.":
@@ -737,6 +737,42 @@ window.ES_TEXT = {
     "Infobae: El SENAMHI, sobre qué regiones tendrán más lluvia y cuáles sequía (20 oct)",
   "Ecoticias: Lake Titicaca down 59 cm at Huatajata (Oct 25, Spanish)":
     "Ecoticias: El lago Titicaca baja 59 cm en Huatajata (25 oct)",
+  "Paraguay":
+    "Paraguay",
+  "25 deaths and about 160,000 people affected as the Paraguay River nears its record.":
+    "25 muertes y unas 160.000 personas afectadas mientras el río Paraguay se acerca a su récord.",
+  "Storms and river floods have killed 25 people, and about 41,000 families, roughly 160,000 people, are affected, according to reports on Dec 22. The count includes storm accidents such as electrocution and falling trees as well as drownings. The Paraguay River stood at 8.68 m in Asunción on Dec 22, close to its record of 9.01 m from 1983, and government projections reported on Dec 21 put it as high as 9.95 m around Dec 28. About 12,000 families in Asunción have had to leave their homes. News reports link the heavy rains to El Niño. These figures are changing daily.":
+    "Las tormentas y las crecidas de los ríos causaron 25 muertes, y unas 41.000 familias, alrededor de 160.000 personas, están afectadas, según informes del 22 de diciembre. El conteo incluye accidentes por las tormentas, como electrocuciones y caídas de árboles, además de ahogamientos. El río Paraguay estaba en 8,68 m en Asunción el 22 de diciembre, cerca de su récord de 9,01 m de 1983, y las proyecciones del gobierno difundidas el 21 de diciembre lo llevaban hasta 9,95 m hacia el 28 de diciembre. Unas 12.000 familias de Asunción tuvieron que dejar sus casas. Las noticias vinculan las lluvias intensas con El Niño. Estas cifras cambian todos los días.",
+  "deaths from storms and floods (Dec 22)":
+    "muertes por tormentas e inundaciones (22 dic)",
+  "Paraguay River at Asunción, Dec 22 (record 9.01 m)":
+    "río Paraguay en Asunción, 22 dic (récord: 9,01 m)",
+  "A wetter north and northwest are possible this winter; spring brings heat, drought and fire risk.":
+    "El norte y el noroeste podrían tener más lluvia este invierno; la primavera trae calor, sequía y riesgo de incendios.",
+  "El Niño pulls Mexico in two directions. The national university, UNAM, expects above-normal rain in the north and northwest from November to April, and rainfall shortfalls at times in the center, south and southeast. The national weather service, SMN, is more cautious about winter: it expects rain near the national average from December to February, with heavy rain possible in parts of the north and northwest, and 56 cold fronts this season, six more than average. The bigger concern is spring. SMN expects above-average heat and heat waves in April and May 2027 and a raised fire risk from February to June, mainly in the center, south and southeast.":
+    "El Niño empuja a México en dos direcciones. La universidad nacional, la UNAM, espera lluvias por encima de lo normal en el norte y el noroeste de noviembre a abril, y por momentos falta de lluvia en el centro, el sur y el sudeste. El Servicio Meteorológico Nacional (SMN) es más cauto sobre el invierno: espera lluvias cercanas al promedio nacional de diciembre a febrero, con posibles lluvias fuertes en partes del norte y el noroeste, y 56 frentes fríos esta temporada, seis más que el promedio. La mayor preocupación es la primavera. El SMN espera calor por encima del promedio y olas de calor en abril y mayo de 2027, y un mayor riesgo de incendios de febrero a junio, sobre todo en el centro, el sur y el sudeste.",
+  "cold fronts expected this season, 6 above average (SMN)":
+    "frentes fríos previstos esta temporada, 6 más que el promedio (SMN)",
+  "raised fire risk in the center, south and southeast (SMN)":
+    "mayor riesgo de incendios en el centro, el sur y el sudeste (SMN)",
+  "A milder winter with more rain in place of snow; the west could turn drier.":
+    "Un invierno más templado, con más lluvia en lugar de nieve; el oeste podría volverse más seco.",
+  "Environment and Climate Change Canada expects a warmer than normal winter, most of all in British Columbia, the Yukon, Manitoba, Ontario, Quebec and Atlantic Canada. More rain in place of snow and more frequent thaws raise the risk of flooding and of ice after rain. Western Canada is likely to be warmer and drier, which could raise drought and wildfire risk into summer 2027. On the Atlantic coast, less sea ice and more storms raise the risk of coastal flooding and erosion.":
+    "El Ministerio de Medio Ambiente y Cambio Climático de Canadá espera un invierno más cálido que lo normal, sobre todo en Columbia Británica, Yukón, Manitoba, Ontario, Quebec y el Canadá atlántico. Más lluvia en lugar de nieve y deshielos más frecuentes elevan el riesgo de inundaciones y de hielo después de la lluvia. El oeste de Canadá probablemente sea más cálido y seco, lo que podría aumentar el riesgo de sequía e incendios forestales hasta el verano boreal de 2027. En la costa atlántica, menos hielo marino y más tormentas elevan el riesgo de inundaciones y erosión costeras.",
+  "Gleaner: Caribbean faces hotter, drier months, including Trinidad and Tobago (Dec 9)":
+    "Gleaner: Al Caribe le esperan meses más cálidos y secos, también a Trinidad y Tobago (9 dic, en inglés)",
+  "La Nación: Floods leave 25 dead and the river nears its record (Dec 22, Spanish)":
+    "La Nación: Las inundaciones dejan 25 muertos y el río se acerca a su récord (22 dic)",
+  "NEA Hoy: 41,919 families affected and 25 deaths (Dec 22, Spanish)":
+    "NEA Hoy: 41.919 familias afectadas y 25 fallecidos (22 dic)",
+  "La República: Models put the river at 9.95 m on Dec 28 (Dec 21, Spanish)":
+    "La República: Los modelos ubican el río en 9,95 m el 28 de diciembre (21 dic)",
+  "Infobae: SMN on winter rain, spring heat and fire risk (Dec 20, Spanish)":
+    "Infobae: El SMN sobre las lluvias de invierno, el calor de primavera y el riesgo de incendios (20 dic)",
+  "N+: UNAM on El Niño in Mexico this winter (Nov 10, Spanish)":
+    "N+: La UNAM sobre El Niño en México este invierno (10 nov)",
+  "Environment and Climate Change Canada via Cantech Letter: winter outlook (Dec 8)":
+    "Medio Ambiente y Cambio Climático de Canadá vía Cantech Letter: pronóstico de invierno (8 dic, en inglés)",
   "MetSul: Flooding worsens on Rio Grande do Sul's western border (Dec 17, Portuguese)":
     "MetSul: Empeora la inundación en la frontera oeste de Rio Grande do Sul (17 dic, en portugués)",
   "MetSul: Rivers rise after 300 mm of rain (Dec 15, Portuguese)":
@@ -1086,7 +1122,7 @@ window.ES_TEXT = {
   "outlook":
     "pronóstico",
   "~{v}°C warmer ocean":
-    "océano ~{v}°C más cálido",
+    "~{v}°C más cálido",
   "Color = severity":
     "Color = gravedad",
   "Ring = happening now":
@@ -1145,8 +1181,8 @@ window.ES_TEXT = {
     "{t} × vulnerabilidad {v}",
   "not rated":
     "sin calificar",
-  "Vulnerability scores cover Latin America and the Caribbean only; U.S. regions are listed as not rated. This is a transparent editorial formula, not an official ranking.":
-    "Los puntajes de vulnerabilidad cubren solo América Latina y el Caribe; las regiones de EE. UU. figuran sin calificar. Es una fórmula editorial transparente, no un ranking oficial.",
+  "Vulnerability scores cover Latin America and the Caribbean only; U.S. regions and Canada are listed as not rated. This is a transparent editorial formula, not an official ranking.":
+    "Los puntajes de vulnerabilidad cubren solo América Latina y el Caribe; las regiones de EE. UU. y Canadá figuran sin calificar. Es una fórmula editorial transparente, no un ranking oficial.",
   "Shade = how vulnerable":
     "Color = qué tan vulnerable",
   "Marker = hazard × vulnerability":
@@ -1264,7 +1300,7 @@ window.ES_TEXT = {
   "Neutral":
     "Neutral",
   "Use two fingers to move or zoom the map":
-    "Usá dos dedos para mover o acercar el mapa",
+    "Usá dos dedos para mover el mapa",
   "ahead of":
     "por delante de",
   "behind":
