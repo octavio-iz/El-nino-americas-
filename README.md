@@ -4,6 +4,8 @@ A map-first dashboard of the 2026–27 El Niño across the Americas: how strong 
 
 Live site: https://octavio-iz.github.io/El-nino-americas-/
 
+[![The live dashboard: El Niño strength bar, a map of the Americas shaded by hazard, and the list of 20 regions](docs/screenshot.jpg)](https://octavio-iz.github.io/El-nino-americas-/)
+
 ## What's on it
 
 - **Map:** 20 regions shaded by hazard or by who is most at risk, with a ring on impacts already reported and a list of regions with dated sources.
