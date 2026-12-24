@@ -7,8 +7,8 @@
 window.ES_TEXT = {
   "El Niño Américas: the 2026–27 event and what it means for the hemisphere":
     "El Niño Américas: el evento 2026–27 y qué significa para el continente",
-  "How the 2026–27 El Niño is shaping weather, food, water and power across the Americas: hand-checked impacts, vulnerability and NOAA forecasts, with a date on every figure.":
-    "Cómo El Niño 2026–27 afecta el clima, los alimentos, el agua y la energía en las Américas: impactos verificados a mano, vulnerabilidad y pronósticos de la NOAA, con fecha en cada cifra.",
+  "How the 2026–27 El Niño is shaping weather, food, water and power across the Americas: impacts, vulnerability and NOAA forecasts, with a date on every figure.":
+    "Cómo El Niño 2026–27 afecta el clima, los alimentos, el agua y la energía en las Américas: impactos, vulnerabilidad y pronósticos de la NOAA, con fecha en cada cifra.",
   "El Niño Américas<small>Where El Niño is hitting the Americas, who is at risk, and what comes next. Updated <span id=\"upd\"></span>.</small>":
     "El Niño Américas<small>Dónde está golpeando El Niño en las Américas, quiénes corren riesgo y qué viene. Actualizado: <span id=\"upd\"></span>.</small>",
   "Dashboard views":
