@@ -171,6 +171,15 @@ h2[tabindex='-1']:focus-visible{outline:none}#minikey span{white-space:nowrap}
 @media(min-width:1121px) and (max-height:880px){.col{top:8px}#headline{font-size:29px}#dek{font-size:16px;line-height:1.35;margin:9px 0 12px}.go{min-height:46px;font-size:17px}.finder{margin-top:8px}.finder label{margin-bottom:3px}.finder input{min-height:46px}.more-links{margin-top:2px;gap:0 14px}.more-links .txt{font-size:15px}.mapkey{bottom:10px}#steps h2{font-size:29px;margin:2px 0 6px}#steps p{font-size:16.5px;margin-bottom:8px}.stepdots button{padding-top:6px}}
 @media(min-width:1121px) and (max-height:800px){.mapkey small{font-size:13px;line-height:1.25}#dek{font-size:15.5px}}
 @media(min-width:1121px) and (max-height:730px){.mapkey small{display:none}#headline{font-size:26px}.finder label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#dek{font-size:15px;line-height:1.3;margin:7px 0 9px}#steps .note{font-size:13px;line-height:1.3}.mapkey .ramp{margin-top:8px}#view-map.on{min-height:560px}}
+
+.era{position:absolute;z-index:4;left:calc(50% + 55px);transform:translateX(-50%);bottom:20px;display:flex;gap:2px;padding:4px;border-radius:27px;background:#fff;box-shadow:0 0 0 2px var(--ink)}.era button{border:0;background:none;border-radius:23px;min-height:44px;padding:0 18px;font-weight:700;white-space:nowrap}.era [aria-pressed=true]{background:var(--ink);color:#fff}.stepping .era,.has-panel .era,.explore .era{display:none}
+.tag.two{display:grid}.tag.two>span{grid-area:1/1}.tag.nino{font-size:46px;font-weight:800;font-stretch:86%;letter-spacing:-.02em;line-height:1}.tag.nino .n1{color:#4A1206;text-shadow:none}.tag.nino .n0{font-size:34px}
+.tight .tag small{display:block}
+@media(max-width:1120px){#era-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}#era-row #dek-short{margin:0;font-size:15px;line-height:1.25;flex:1}.era{position:static;transform:none;flex:none}.era button{padding:0 13px;font-size:14px}.tag.nino{font-size:30px}.tag.nino .n0{font-size:24px}.tag b{font-size:16.5px}.tight .tag small,.tag small{display:none}}
+@media(max-width:1120px){#minikey{flex-wrap:wrap;gap:2px 16px}#minikey small{flex-basis:100%;font-size:13px;font-weight:450;color:var(--soft)}#minikey{margin-bottom:10px}}
+.tag.nino .n1{color:#fff;text-shadow:0 0 3px #7A1505,0 0 6px #7A1505,0 0 12px #7A1505,0 0 18px #7A1505}
+@media(max-width:1120px){.tag[data-tag=wind] small{display:block;font-size:13px!important}.tag b{font-size:16px}}
+.call.pill{background:rgba(10,48,57,.86);border-radius:10px;padding:5px 10px;text-shadow:none}
 </style>
 </head>
 <body>
@@ -196,7 +205,7 @@ h2[tabindex='-1']:focus-visible{outline:none}#minikey span{white-space:nowrap}
     <div class="colbg" aria-hidden="true"></div>
     <div class="col">
       <div id="intro">
-        <p id="dek"></p><p id="dek-short"></p><div id="minikey" class="mapkeylike"></div>
+        <p id="dek"></p><div id="era-row"><p id="dek-short"></p></div><div id="minikey" class="mapkeylike"></div>
         <button class="go" id="follow">Follow the heat in 5 steps</button>
         <div class="finder">
           <label for="finder">Or find your place</label>
@@ -207,6 +216,7 @@ h2[tabindex='-1']:focus-visible{outline:none}#minikey span{white-space:nowrap}
       </div>
       <div id="steps" hidden aria-live="polite"></div>
     </div>
+    <div class="era" id="era" role="group" aria-label="Compare the years"><button data-era="0" aria-pressed="false">Normal year</button><button data-era="1" aria-pressed="true">Now</button></div>
     <div class="mapkey" id="mapkey"></div>
     <button id="motion">Pause motion</button>
     <div class="zoom" role="group" aria-label="Zoom the map">
@@ -2080,7 +2090,47 @@ window.ES_TEXT = {
   "as the trade winds weaken (illustration)":
     "al debilitarse los alisios (ilustración)",
   "Jet stream":
-    "Corriente en chorro"
+    "Corriente en chorro",
+  "The trade winds weakened, the Pacific overheated, and the rain moved":
+    "Los alisios se debilitaron, el Pacífico se recalentó y la lluvia se movió",
+  "Weak trade winds, a hot Pacific, and rain in new places":
+    "Alisios débiles, un Pacífico muy caliente y lluvia en otros lugares",
+  "Compare the years":
+    "Comparar los años",
+  "Now":
+    "Ahora",
+  "Trade winds: strong":
+    "Alisios: fuertes",
+  "Trade winds: weak":
+    "Alisios: débiles",
+  "Dashed outline: normal strength":
+    "Punteado: fuerza normal",
+  "Warm water stays west":
+    "El agua cálida queda al oeste",
+  "and the storms with it, near Indonesia":
+    "y las tormentas también, cerca de Indonesia",
+  "Warm water spread east":
+    "El agua cálida avanzó al este",
+  "up to {n}°C above normal, and the storms followed":
+    "hasta {n} °C sobre lo normal, y las tormentas la siguieron",
+  "Ocean: NOAA, {d}. Arrows are illustrations.":
+    "Océano: NOAA, {d}. Las flechas son ilustraciones.",
+  "Arrows and the change from a normal year are illustrations.":
+    "Las flechas y el cambio son ilustraciones.",
+  "This is a normal year.":
+    "Así es un año normal.",
+  "Strong trade winds":
+    "Alisios fuertes",
+  "hold the warm water in the west":
+    "retienen el agua cálida al oeste",
+  "let the warm water spread east":
+    "dejan que el agua cálida avance al este",
+  "They hold warm water in the west":
+    "Retienen el agua cálida al oeste",
+  "So warm water spread east":
+    "Y el agua cálida avanzó al este",
+  "Now watch what changed in 2026.":
+    "Ahora mirá qué cambió en 2026."
 };
 </script>
 <script>/* d3-geo, ISC license, https://github.com/d3/d3-geo */
@@ -2146,7 +2196,7 @@ function boot(lang, keep){
   }
   function name(s){ return ES ? find(s, null, true) : s; } // places and proper names, often the same in both
   // translates every sentence in a data object, leaving ids, codes and links alone
-  var CODES = ['id','side','tier','status','rain','zoom','icon','countries','color','hex','go','region','regions','st','step','level','season','prevSeason','prevIssued','updatedISO','at','phone','keep'];
+  var CODES = ['id','side','tier','status','rain','zoom','icon','countries','color','hex','go','region','regions','st','step','level','season','prevSeason','prevIssued','updatedISO','at','phone','keep','first'];
   function tr(o, ctx){
     if(!ES) return o;
     Object.keys(o).forEach(function(k){
@@ -2198,18 +2248,18 @@ function boot(lang, keep){
     record:{ pct:25, season:'NDJ', issued:'Dec 10', prev:83, prevSeason:'OND', prevIssued:'Oct 8' },
     outlookIssued:'December 2026',
     // First screen: the headline, and the labels around the globe. side w = over the Pacific, e = right of the globe;
-    // phone:1 = also shown on phones (keep four). big = the one number, always "as of" the dated region entry below.
-    headline:'A hot Pacific is bringing floods to some of the Americas, drought to others',
-    headlineShort:'A hot Pacific is bringing floods to some, drought to others',   // phones
+    // phone:1 = also shown on phones (keep four). first:1 = shown on the opening (keep three); the rest wait for step 5. big = the one number, always "as of" the dated region entry below.
+    headline:'The trade winds weakened, the Pacific overheated, and the rain moved',
+    headlineShort:'Weak trade winds, a hot Pacific, and rain in new places',   // phones
     phaseText:'near its peak',
     notes:[
-      { id:'nw-sa', side:'w', phone:1, h:'Floods in Ecuador', big:'85 dead', sub:'307,000+ people affected' },
+      { id:'nw-sa', side:'w', phone:1, first:1, h:'Floods in Ecuador', big:'85 dead', sub:'307,000+ people affected' },
       { id:'peru', side:'w', phone:1, h:'Floods in Piura, Peru', big:'5 dead', sub:'20,000+ people affected', at:[-80.2,-5.4] },
       { id:'gulf', side:'e', h:'U.S. Gulf Coast, likely next', big:'Stormier winter', sub:'January to March' },
-      { id:'dry-corridor', side:'e', phone:1, keep:1, h:'Guatemala, Honduras', big:'5.1 million', sub:'in crisis-level hunger' },
+      { id:'dry-corridor', side:'e', phone:1, keep:1, first:1, h:'Guatemala, Honduras', big:'5.1 million', sub:'in crisis-level hunger' },
       { id:'north-sa', side:'e', h:'Drought in Amazonas', big:FACT.amz.mun+' of '+FACT.amz.of, sub:'municipalities in emergency', at:[-63,-4.5] },
       { id:'altiplano', side:'e', h:'Drought in Bolivia', big:'182,000 families', sub:'affected', at:[-67,-18.2] },
-      { id:'paraguay', side:'e', phone:1, h:'Floods in Paraguay', big:'At least 25 dead', sub:'river near its record' }
+      { id:'paraguay', side:'e', phone:1, first:1, h:'Floods in Paraguay', big:'At least 25 dead', sub:'river near its record' }
     ],
     // One or two sentences shown when someone searches for that city (the rest say "X is in this area")
     cities:{
@@ -2692,7 +2742,7 @@ function boot(lang, keep){
   var WORDS = [ { at:[-65.5,-3.4], t:'Drought', k:'d' }, { at:[-93.5,12.2], t:'Drought', k:'d' }, { at:[-88.5,-3.4], t:'Floods', k:'w' }, { at:[-49,-29.5], t:'Floods', k:'w' }, { at:[-98,33.4], t:'Wetter winter likely', k:'w' }, { at:[-43.5,-11], t:'Drier, likely', k:'d' }, { at:[-66.5,-36], t:'Wetter summer likely', k:'w' } ];
   var WINDS = [ { at:[-140,34], t:'Jet stream, stronger' }, { at:[-122,16], t:'Rising air and storms move east' }, { at:[-88,-39], t:'Southern jet stream' } ];
   tr(WORDS); tr(WINDS);
-  var JETS = [ [[-165,22],[-150,25],[-135,30],[-120,32],[-105,30],[-92,29],[-80,31],[-68,37]], [[-150,1],[-138,3],[-120,6],[-100,8],[-85,7],[-72,4],[-62,-2]], [[-86,-34],[-76,-34],[-70,-33.5],[-62,-31],[-50,-30]], [[-165,0],[-154,.6],[-140,1.4],[-120,1.2],[-104,.2],[-89,-1]] ]   // the last one is the main El Niño change: heat pushing east along the equator;
+  var JETS = [ [[-165,22],[-150,25],[-135,30],[-120,32],[-105,30],[-92,29],[-80,31],[-68,37]], [[-150,1],[-138,3],[-120,6],[-100,8],[-85,7],[-72,4],[-62,-2]], [[-86,-34],[-76,-34],[-70,-33.5],[-62,-31],[-50,-30]] ];
 
   function undelta(f){ var o=[], x=0, y=0; for(var i=0;i<f.length;i+=2){ x+=f[i]; y+=f[i+1]; o.push([x/100,y/100]); } return o; }
   function shape(ps){ return { type:'MultiPolygon', coordinates:ps.map(function(p){ return p.map(function(r){ var q=undelta(r); q.push(q[0]); return q; }); }) }; }
@@ -2709,14 +2759,14 @@ function boot(lang, keep){
   var proj = d3.geoProjection(function(x,y){ var c=Math.acos(Math.max(-1,Math.min(1,Math.cos(y)*Math.cos(x)))), s=Math.sin(c), k=s<1e-6?1:rho(c)/s; return [k*Math.cos(y)*Math.sin(x), k*Math.sin(y)]; }).clipAngle(90).precision(.4);
   var ctx = vec.getContext('2d'), path = d3.geoPath(proj, ctx);
   var W=0, H=0, DPR=1, F={ x:0, y:0, r:1 };
-  function home(){ return phoneQ.matches ? { lon:-99, lat:-2, k:1 } : { lon:-98, lat:-1, k:1 }; }
+  function home(){ return phoneQ.matches ? { lon:-111, lat:-2, k:1 } : { lon:-112, lat:-1, k:1 }; }
   var cam = state.cam ? { lon:state.cam.lon, lat:state.cam.lat, k:state.cam.k } : home();
   function open(){ return !panel.hidden; }
   function frame(){   // where the globe sits in the free space
     if(phoneQ.matches){
       var foot = open() ? panel.offsetHeight : document.querySelector('.col').offsetHeight, top = open() || state.step ? 0 : $('headline').offsetHeight+4, free = Math.max(120, H-foot-top);
-      var rr=state.step||open() ? Math.min(W*.62, free*.62) : Math.min(W*.74, Math.max(free*.58, W*.5));
-      return { x:open()||state.step ? W*.5 : W*.46, y:state.step||open() ? top+free*(open()?.5:.52) : Math.max(top+free*.52, top+rr*1.0), r:rr };
+      var rr=state.step||open() ? Math.min(W*.62, free*.62) : Math.min(W*.69, Math.max(free*.56, W*.5));
+      return { x:open()||state.step ? W*.5 : W*.47, y:state.step||open() ? top+free*(open()?.5:.52) : Math.max(top+free*.52, top+rr*1.0), r:rr };
     }
     var L = 338, R = open() ? 424 : 228, w = Math.max(260, W-L-R);
     return { x:L+w/2, y:H*(open()?.5:.55), r:Math.min(w/2, H*.55) };
@@ -2734,20 +2784,20 @@ function boot(lang, keep){
   (function(){
     try{ gl = sea.getContext('webgl', { alpha:true, premultipliedAlpha:false, antialias:false, preserveDrawingBuffer:true }); }catch(e){}
     if(!gl) return;
-    var fs = 'precision highp float;uniform vec2 c,sz;uniform float R,t,l0,p0,amt,dpr,HH,tm,sh;uniform vec4 bx;uniform sampler2D s,rp;'+
+    var fs = 'precision highp float;uniform vec2 c,sz;uniform float R,t,l0,p0,amt,fr,dpr,HH,tm,sh;uniform vec4 bx;uniform sampler2D s,rp;'+
       'float val(vec2 q){return texture2D(s,q).r;}'+
       'void main(){vec2 p=vec2(gl_FragCoord.x,HH-gl_FragCoord.y)/dpr;vec2 d=(p-c)/R;d.y=-d.y;float h=length(d);float lim=mix(1.,1.41421356,t);float a=clamp((lim-h)*R+.5,0.,1.);if(a<=0.){gl_FragColor=vec4(0.);return;}h=min(h,lim*.99999);'+
       'float k=mix(asin(min(h,1.)),2.*asin(min(h*.5,1.)),t);if(t>.001&&t<.999){for(int i=0;i<6;i++){float f=(1.-t)*sin(k)+2.*t*sin(k*.5)-h;float g=(1.-t)*cos(k)+t*cos(k*.5);k=clamp(k-f/max(g,.05),0.,1.5707963);}}'+
       'float la,lo;if(h<1e-5){la=p0;lo=l0;}else{la=asin(clamp(cos(k)*sin(p0)+d.y*sin(k)*cos(p0)/h,-1.,1.));lo=l0+atan(d.x*sin(k),h*cos(p0)*cos(k)-d.y*sin(p0)*sin(k));}'+
       'float o=mod(degrees(lo),360.);float e=degrees(la);float hz=(1.-t)*sh;vec2 q=vec2((o+hz*.34*sin(e*1.3+tm*1.4)-bx.x)/bx.z,(bx.y-e-hz*.22*sin(o*.6+tm*1.1))/bx.w);vec2 u=1./sz;'+
       'float v=(val(q)*4.+(val(q+u*vec2(.7,0.))+val(q-u*vec2(.7,0.))+val(q+u*vec2(0.,.7))+val(q-u*vec2(0.,.7)))*2.+val(q+u*.6)+val(q-u*.6)+val(q+u*vec2(.6,-.6))+val(q+u*vec2(-.6,.6)))/16.;'+
-      'float inb=smoothstep(0.,.03,q.x)*smoothstep(0.,.03,1.-q.x)*smoothstep(0.,.03,q.y)*smoothstep(0.,.03,1.-q.y);v=(v*12.-4.)*amt*inb;float w1=sin(o*.42+tm*1.1+sin(e*.5+tm*.4)*1.6);float glow=smoothstep(1.4,4.,v)*sh*w1;'+
+      'float inb=smoothstep(0.,.03,q.x)*smoothstep(0.,.03,1.-q.x)*smoothstep(0.,.03,q.y)*smoothstep(0.,.03,1.-q.y);v=(v*12.-4.)*amt*inb*(1.-smoothstep(fr-26.,fr+4.,o));float w1=sin(o*.42+tm*1.1+sin(e*.5+tm*.4)*1.6);float glow=smoothstep(1.4,4.,v)*sh*w1;'+
       'vec3 col=texture2D(rp,vec2((v+3.)/9.4,.5)).rgb;col=mix(col,vec3(.024,.165,.2),smoothstep(.72,1.,h/lim)*.5*(1.-t));col*=1.+.07*glow;gl_FragColor=vec4(col,a);}';
     function sh(ty,src){ var o=gl.createShader(ty); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
     try{
       var pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr); gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); var a=gl.getAttribLocation(pr,'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-      ['c','sz','R','t','l0','p0','tm','sh','amt','dpr','HH','bx','s','rp'].forEach(function(n){ U[n]=gl.getUniformLocation(pr,n); });
+      ['c','sz','R','t','l0','p0','tm','sh','fr','amt','dpr','HH','bx','s','rp'].forEach(function(n){ U[n]=gl.getUniformLocation(pr,n); });
       function tex(u,w,h,fmt,data){ gl.activeTexture(gl.TEXTURE0+u); gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1); gl.texImage2D(gl.TEXTURE_2D,0,fmt,w,h,0,fmt,gl.UNSIGNED_BYTE,data); [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE); }); [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(function(k){ gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR); }); }
       tex(0,OCEAN.w,OCEAN.h,gl.LUMINANCE,OCEAN.bytes);
       var rp=new Uint8Array(256*3); for(var i=0;i<256;i++){ var q=heat(-3+9.4*(i+.5)/256); rp[i*3]=q[0]; rp[i*3+1]=q[1]; rp[i*3+2]=q[2]; } tex(1,256,1,gl.RGB,rp);
@@ -2757,11 +2807,11 @@ function boot(lang, keep){
   })();
   function drawSea(){
     if(gl){
-      gl.viewport(0,0,sea.width,sea.height); gl.uniform2f(U.c,F.x,F.y); gl.uniform1f(U.R,F.r*cam.k); gl.uniform1f(U.t,flat); gl.uniform1f(U.l0,(cam.lon+sway)*D2R); gl.uniform1f(U.p0,cam.lat*D2R); gl.uniform1f(U.amt,warm); gl.uniform1f(U.tm,clock); gl.uniform1f(U.sh,shim); gl.uniform1f(U.dpr,DPR); gl.uniform1f(U.HH,sea.height); gl.drawArrays(gl.TRIANGLES,0,3); return;
+      gl.viewport(0,0,sea.width,sea.height); gl.uniform2f(U.c,F.x,F.y); gl.uniform1f(U.R,F.r*cam.k); gl.uniform1f(U.t,flat); gl.uniform1f(U.l0,(cam.lon+sway)*D2R); gl.uniform1f(U.p0,cam.lat*D2R); gl.uniform1f(U.amt,warm); gl.uniform1f(U.fr,front()); gl.uniform1f(U.tm,clock); gl.uniform1f(U.sh,shim); gl.uniform1f(U.dpr,DPR); gl.uniform1f(U.HH,sea.height); gl.drawArrays(gl.TRIANGLES,0,3); return;
     }
     // no WebGL: the same picture at quarter resolution
     var x=sea.getContext('2d'); if(!x) return; var w=Math.ceil(W/4), h=Math.ceil(H/4), im=x.createImageData(w,h), lim=1+flat*.414, R=F.r*cam.k;
-    for(var j=0;j<h;j++) for(var i=0;i<w;i++){ var dx=(i*4-F.x)/R, dy=(j*4-F.y)/R; if(dx*dx+dy*dy>lim*lim) continue; var q=inv(dx,-dy), v=0; if(q){ var o=((q[0]%360)+360)%360, a=Math.floor((o-OCEAN.lon0)/OCEAN.lonSpan*OCEAN.w), b=Math.floor((OCEAN.lat0-q[1])/OCEAN.latSpan*OCEAN.h); if(a>=0&&b>=0&&a<OCEAN.w&&b<OCEAN.h) v=(OCEAN.bytes[b*OCEAN.w+a]/255*12-4)*warm; } var c=heat(v), n=4*(j*w+i); im.data[n]=c[0]; im.data[n+1]=c[1]; im.data[n+2]=c[2]; im.data[n+3]=255; }
+    for(var j=0;j<h;j++) for(var i=0;i<w;i++){ var dx=(i*4-F.x)/R, dy=(j*4-F.y)/R; if(dx*dx+dy*dy>lim*lim) continue; var q=inv(dx,-dy), v=0; if(q){ var o=((q[0]%360)+360)%360, a=Math.floor((o-OCEAN.lon0)/OCEAN.lonSpan*OCEAN.w), b=Math.floor((OCEAN.lat0-q[1])/OCEAN.latSpan*OCEAN.h); if(a>=0&&b>=0&&a<OCEAN.w&&b<OCEAN.h) v=(OCEAN.bytes[b*OCEAN.w+a]/255*12-4)*warm*Math.max(0,Math.min(1,(front()+4-o)/30)); } var c=heat(v), n=4*(j*w+i); im.data[n]=c[0]; im.data[n+1]=c[1]; im.data[n+2]=c[2]; im.data[n+3]=255; }
     var t=document.createElement('canvas'); t.width=w; t.height=h; t.getContext('2d').putImageData(im,0,0); x.clearRect(0,0,sea.width,sea.height); x.drawImage(t,0,0,w*4*DPR,h*4*DPR);
   }
   function inv(dx,dy){   // screen offset (in globe radii, y up) to longitude, latitude
@@ -2788,11 +2838,45 @@ function boot(lang, keep){
     function pt(s){ s=Math.max(0,Math.min(T0,s)); var i=1; while(i<L.length-1&&L[i]<s) i++; var f=(s-L[i-1])/((L[i]-L[i-1])||1), p=a[i-1], q=a[i], d=Math.hypot(q[0]-p[0],q[1]-p[1])||1; return [p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,(q[0]-p[0])/d,(q[1]-p[1])/d]; }
     for(i=0;i<o.n;i++){ var m=(o.t+i*T0/o.n)%T0, z=Math.min(1,m/(o.len*.7),(T0-m)/(o.len*.5)); if(z<.06) continue; var hd=Math.min(T0,m+o.len/2), tl=Math.max(0,m-o.len/2), hl=o.w*2.3*z, up=[], dn=[]; for(var k=0;k<=7;k++){ var e=pt(tl+(hd-hl-tl)*k/7), w=o.w*(.12+.38*k/7)*z; up.push([e[0]-e[3]*w,e[1]+e[2]*w]); dn.unshift([e[0]+e[3]*w,e[1]-e[2]*w]); } var b=pt(hd-hl), t=pt(hd), v=o.w*1.15*z; path(up.concat([[b[0]-b[3]*v,b[1]+b[2]*v],[t[0],t[1]],[b[0]+b[3]*v,b[1]-b[2]*v]],dn)); x.closePath(); x.strokeStyle=o.edge||'rgba(11,47,56,.75)'; x.lineWidth=o.edge?3.4:2; x.stroke(); x.fillStyle=o.col||'#fff'; x.fill(); } x.globalAlpha=1;
   }
+  // ---- the opening: a normal year slides into this El Niño. era 0 = normal year, 1 = now ----
+  // Two shapes, never mixed: slim white arrows above the sea are wind, flat red chevrons on the sea are warm water.
+  var era = 1, eraGoal = 1, eraRaf = null, eraWait = null;
+  function ramp(a,b){ var t=Math.max(0,Math.min(1,(era-a)/(b-a))); return t*t*(3-2*t); }
+  function front(){ return era>=1 ? 999 : era<=0 ? 100 : 150+230*ramp(.24,1); }   // how far east the heat has come, degrees east
+  function late(){ return state.step || state.sel || state.list || state.phase ? 1 : ramp(.62,.98); }
+  function toEra(g, ms){
+    clearTimeout(eraWait); if(eraRaf) cancelAnimationFrame(eraRaf); eraRaf=null; eraGoal=g; $$('#era button').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.era===g)); });
+    if(!ms || reduce || !W){ era=g; title(); redraw(); return; } var a=era, t0=null;
+    (function f(ts){ if(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/ms), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; era=a+(g-a)*e; title(); if(!fly) draw(); if(p>=1){ eraRaf=null; return; } } eraRaf=requestAnimationFrame(f); })();
+  }
+  function title(){ var h=$('headline'), main=h.dataset.main; if(!main) return; var t=era<.3 && !state.step ? T('This is a normal year.') : main; if(h.textContent!==t) h.textContent=t; ['dek','dek-short'].forEach(function(i){ var d=$(i), m=d.dataset.main||(d.dataset.main=d.textContent), v=t===main?m:T('Now watch what changed in 2026.'); if(d.textContent!==v){ if(t!==main) d.style.minHeight=d.offsetHeight+'px'; d.textContent=v; } }); }
+  function playEra(){ if(still || reduce){ toEra(1); return; } toEra(0); eraWait=setTimeout(function(){ toEra(1, 4200); }, 1700); }
+  function lifts(l, z){ var p=proj(l), R=F.r*cam.k; return p ? [F.x+(p[0]-F.x)*(1+z), F.y+(p[1]-F.y)*(1+z)-z*R*.35] : null; }
+  function sees(l){ return vis(l,[cam.lon+sway,cam.lat]); }
+  function dart(p, w){ // tapered arrow outline along a line of points
+    var n=p.length-1, tot=0, L=[0], u=[], d=[], hl=w*4.4, hw=w*2.5, i; for(i=1;i<=n;i++){ tot+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]); L.push(tot); } if(tot<hl*1.15){ hl=tot*.62; hw=hl*.57; }
+    function q(m){ var k=1; while(k<n && L[k]<m) k++; var f=(m-L[k-1])/((L[k]-L[k-1])||1), a=p[k-1], b=p[k], g=Math.hypot(b[0]-a[0],b[1]-a[1])||1; return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,-(b[1]-a[1])/g,(b[0]-a[0])/g]; }
+    for(i=0;i<=8;i++){ var e=q((tot-hl)*i/8), b=w*(.4+.6*i/8); u.push([e[0]+e[2]*b,e[1]+e[3]*b]); d.unshift([e[0]-e[2]*b,e[1]-e[3]*b]); } var h=q(tot-hl), t=q(tot);
+    ctx.beginPath(); u.concat([[h[0]+h[2]*hw,h[1]+h[3]*hw],[t[0],t[1]],[h[0]-h[2]*hw,h[1]-h[3]*hw]],d).forEach(function(z,i){ i?ctx.lineTo(z[0],z[1]):ctx.moveTo(z[0],z[1]); }); ctx.closePath(); }
+  function gust(lon, lat, len, w, ghost){
+    var up=[], sh=[], i, l; for(i=0;i<=12;i++){ l=[lon-len*i/12,lat]; if(!sees(l)) return; up.push(lifts(l,.045)); sh.push(proj(l)); }
+    ctx.setLineDash([]); if(ghost){ dart(up,w); ctx.globalAlpha=ghost; ctx.fillStyle='rgba(255,255,255,.12)'; ctx.fill(); ctx.setLineDash([4,4]); ctx.strokeStyle='#fff'; ctx.lineWidth=1.4; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1; return; }
+    dart(sh,w); ctx.fillStyle='rgba(6,42,51,.28)'; ctx.fill(); dart(up,w); ctx.fillStyle='#fff'; ctx.fill(); ctx.strokeStyle='rgba(11,47,56,.6)'; ctx.lineWidth=1; ctx.stroke(); }
+  function opening(){
+    var k=Math.max(.62,F.r/432), wk=ramp(0,.42), g=ramp(.06,.34), i, c, head=-178+94*ramp(.3,.96), step=12, slide=(dash*.09*ramp(.9,1))%step;
+    var pool=1-ramp(.3,.7); if(pool>.02){ var e=[], q0, th; for(th=0;th<=40;th++){ q0=[(phoneQ.matches?-168:-187)+(16+10*ramp(.24,.7))*Math.cos(th/40*6.2832), 8.6*Math.sin(th/40*6.2832)]; if(sees(q0)) e.push(proj(q0)); } if(e.length>5){ ctx.beginPath(); e.forEach(function(p,n){ n?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); }); ctx.closePath(); ctx.globalAlpha=.88*pool; ctx.fillStyle='#C93A16'; ctx.fill(); ctx.globalAlpha=1; } }   // the warm water, held in the west
+    if(era>.1) for(i=0;i<10;i++){ c=-182+i*step+slide; if(c>head-4 || c>-86) continue; var h=3.9, w=4.4, a=Math.min(1,(head-c)/10,(-84-c)/9,(c+174)/12)*(.5+.26*(c+182)/96), q=[[c-w,h],[c-w*.1,h],[c+w,0],[c-w*.1,-h],[c-w,-h],[c+w*.1,0]]; if(a<=0 || !q.every(sees)) continue;
+      ctx.beginPath(); q.map(function(l){ return proj(l); }).forEach(function(p,n){ n?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); }); ctx.closePath(); ctx.globalAlpha=a; ctx.fillStyle='#A81B08'; ctx.fill(); ctx.globalAlpha=1; }
+    (phoneQ.matches ? [16] : [16,-15]).forEach(function(la,r){ (r?[-88,-116,-144]:[-97,-124,-151]).forEach(function(lo,n){ var puff=(1.6+1.6*wk)*Math.sin(clock*(1.9-1.1*wk)+n*1.4+r)*.5+.8; if(g>.02) gust(lo,la,25,7*k,g*.95); gust(lo-puff*(g>.02?1:.6),la,25-14.5*wk,(7-.9*wk)*k); }); });
+    var m=ramp(.3,.96); (phoneQ.matches ? [[-153+17*m,3.4,1.2],[-149+24*m,-3.6,.95]] : [[-171+33*m,1.5,1.3],[-164+39*m,-3.6,1]]).forEach(function(z){ if(sees([z[0],z[1]])) puff2(proj([z[0],z[1]]),z[2]*k); });
+  }
+  function puff2(p,k){ var x=ctx; x.fillStyle='rgba(6,42,51,.28)'; x.beginPath(); x.ellipse(p[0],p[1]+14*k,18*k,4*k,0,0,7); x.fill(); x.strokeStyle='#2558D9'; x.lineWidth=2*k; for(var i=-1;i<2;i++){ var f=(clock*1.5+i*.37+1)%1; x.beginPath(); x.moveTo(p[0]+i*9*k,p[1]+(3+f*6)*k); x.lineTo(p[0]+i*9*k-2,p[1]+(9+f*6)*k); x.stroke(); }
+    x.beginPath(); [[-11,-1,8],[11,-1,8],[0,-3,11],[-4,-11,8],[6,-12,7]].forEach(function(b){ x.moveTo(p[0]+(b[0]+b[2])*k,p[1]+b[1]*k); x.arc(p[0]+b[0]*k,p[1]+b[1]*k,b[2]*k,0,7); }); x.fillStyle='#fff'; x.fill(); }
   function drawVec(){
     var L = layers(); ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
     fill(GEO.land,'#F1F3EC');
     if(state.lens==='risk') Object.keys(GEO.countries).forEach(function(c){ if(INFORM[c]!=null) fill(GEO.countries[c], vclass(INFORM[c]).color); });
-    if(L.areas) AREAS.forEach(function(a){ if(!a[2]) return; var dim = !shown(a[1]) || (state.sel && state.sel!==a[1]); fill(GEO.regions[a[0]], a[3]==='now' ? (a[2]==='w'?'#2558D9':'#8E5B2C') : (a[2]==='w'?HW:HD), dim ? .14 : 1); });
+    if(L.areas) AREAS.forEach(function(a){ if(!a[2]) return; var dim = !shown(a[1]) || (state.sel && state.sel!==a[1]); fill(GEO.regions[a[0]], a[3]==='now' ? (a[2]==='w'?'#2558D9':'#8E5B2C') : (a[2]==='w'?HW:HD), (dim ? .14 : 1)*late()); });
     ctx.beginPath(); path(GEO.borders); ctx.strokeStyle = state.lens==='risk' ? 'rgba(255,255,255,.8)' : (cam.k>1.6 ? 'rgba(11,47,56,.35)' : 'rgba(255,255,255,.55)'); ctx.lineWidth = .8; ctx.stroke();
     if(cam.k>1.6 && state.lens!=='risk'){ ctx.beginPath(); path(GEO.land); ctx.strokeStyle='rgba(11,47,56,.35)'; ctx.stroke(); }
     if(state.sel && L.areas){ AREAS.forEach(function(a){ if(a[1]!==state.sel) return; ctx.beginPath(); path(GEO.regions[a[0]]); ctx.strokeStyle='#0B2F38'; ctx.lineWidth=2; ctx.stroke(); }); }
@@ -2801,10 +2885,9 @@ function boot(lang, keep){
       var full=11, len=full*(1-.62*warm), span=17; for(var q=0;q<4;q++){ var ph=(tdash/span+q+i*.4)%4, ln=-92-ph*span, a=P([ln,tw]), b=P([ln-len,tw]); if(!a||!b) continue; var al=Math.min(1,Math.min(ph,4-ph)*3)*(1-.35*warm), g=Math.atan2(b[1]-a[1],b[0]-a[0]), z=6+5*(1-warm);
         var nb=P([ln-full,tw]); if(nb&&warm>.3){ ctx.globalAlpha=al*.6; ctx.setLineDash([2,6]); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(nb[0],nb[1]); ctx.strokeStyle='#fff'; ctx.lineWidth=2.4; ctx.stroke(); ctx.setLineDash([]); } ctx.globalAlpha=al; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.strokeStyle='rgba(11,47,56,.55)'; ctx.lineWidth=6; ctx.stroke(); ctx.strokeStyle='#fff'; ctx.lineWidth=3; ctx.stroke();
         ctx.beginPath(); ctx.moveTo(b[0]+z*Math.cos(g),b[1]+z*Math.sin(g)); ctx.lineTo(b[0]+z*Math.cos(g+2.2),b[1]+z*Math.sin(g+2.2)); ctx.lineTo(b[0]+z*Math.cos(g-2.2),b[1]+z*Math.sin(g-2.2)); ctx.fillStyle='#fff'; ctx.fill(); ctx.globalAlpha=1; } });
-    if(L.winds) GEO.jets.forEach(function(j,ji){   // opening: the equator leads and the jet stream stays quiet behind it. Step 3 shows all three
-      var big=state.step===3, main=ji===1||ji===3, k=F.r/440; if(big ? ji===3 : ji===1||ji===2) return;
-      lifted(ctx, j.coordinates, proj, [cam.lon+sway,cam.lat], [F.x,F.y], ji===1?[0,.02,.06,.09,.1,.07,.02]:ji===3?.045:.075, { t:dash*(main?2.8:big?2.2:1.5), n:ji===2?2:main?4:big?4:3, w:(ji===3?12:ji===1?10:big?7:3)*Math.max(.68,k), len:(ji===3?88:ji===1?80:big?66:34)*Math.max(.62,k), col:main?'#C4260C':'#fff', edge:main?'#fff':null, a:big||main?1:.7 });
-    });
+    if(L.winds && !state.step) opening();
+    if(state.step===3) GEO.jets.forEach(function(j,ji){ var main=ji===1, k=F.r/440;
+      lifted(ctx, j.coordinates, proj, [cam.lon+sway,cam.lat], [F.x,F.y], main?[0,.02,.06,.09,.1,.07,.02]:.075, { t:dash*(main?2.8:2.2), n:ji===2?2:4, w:(main?11:7)*Math.max(.68,k), len:(main?88:66)*Math.max(.62,k), col:'#fff' }); });
   }
 
   // ---- labels ----
@@ -2812,9 +2895,10 @@ function boot(lang, keep){
   (function(){
     over.innerHTML = LIVE.notes.map(function(n){ return '<button class="call'+(n.side==='w'?' on':'')+'" data-id="'+n.id+'"><span>'+n.h+'</span><b>'+n.big+'</b><span class="sub" style="font-weight:450">'+n.sub+'</span></button>'; }).join('')+
       '<div class="tag dk" data-tag="hot"><span><b>'+T('Hot water')+'</b><small style="font-size:inherit">'+T('more than {n}°C above normal at its hottest', { n:OCEAN.peak })+'</small></span></div>'+
-      '<div class="tag" data-tag="wind"><span><b>'+T('Heat pushes east')+'</b><small style="font-size:inherit">'+T('as the trade winds weaken (illustration)')+'</small></span></div>'+
+'<div class="tag two" data-tag="wind"><span class="n0"><b>'+T('Strong trade winds')+'</b></span><span class="n1"><b>'+T('Weak trade winds')+'</b><small style="font-size:inherit">'+T('Dashed outline: normal strength')+'</small></span></div>'+
       '<div class="tag" data-tag="trade"><span><b>'+T('Trade winds weaken')+'</b><small style="font-size:inherit">'+T('Dotted: normal strength. Illustration.')+'</small></span></div>'+
-      '<div class="tag jet"><span>'+T('Jet stream')+'</span></div>'+
+      '<div class="tag two" data-tag="water"><span class="n0"><b>'+T('They hold warm water in the west')+'</b><small style="font-size:inherit">'+T('and the storms with it, near Indonesia')+'</small></span><span class="n1"><b>'+T('So warm water spread east')+'</b><small style="font-size:inherit">'+T('up to {n}°C above normal, and the storms followed', { n:OCEAN.peak })+'</small></span></div>'+
+      '<div class="tag two nino"><span class="n0">'+T('Normal year')+'</span><span class="n1">El Niño</span></div>'+
       WINDS.map(function(w){ return '<span class="word wind">'+w.t+'</span>'; }).join('')+
       WORDS.map(function(w){ return '<span class="word '+w.k+'">'+w.t+'</span>'; }).join('')+
       regions.map(function(r){ return '<button class="nm" data-id="'+r.id+'">'+r.short+'</button>'; }).join('');
@@ -2828,18 +2912,19 @@ function boot(lang, keep){
     var L=layers(), ph=phoneQ.matches, r=F.r*cam.k; calls.concat(tags,words,names,windw).forEach(function(b){ b.hidden=true; });
     if(L.calls){
       var right=[], left=[];
-      calls.forEach(function(b){ var n=LIVE.notes.filter(function(q){ return q.id===b.dataset.id; })[0], p=P(n.at||byId[n.id].at); if(!p || (ph && !n.phone)) return; (ph || n.side==='w' ? left : right).push({ b:b, p:p }); b.classList.toggle('on', ph || n.side==='w'); b.classList.toggle('keep', !!n.keep); });
+      calls.forEach(function(b){ var n=LIVE.notes.filter(function(q){ return q.id===b.dataset.id; })[0], p=P(n.at||byId[n.id].at); if(!p || (ph && !n.phone) || (!state.step && (!n.first || (ph && n.id==='paraguay')))) return; b.classList.toggle('pill', ph && !state.step); b.style.opacity=late(); if(late()<.05) return; if(ph && !state.step && n.keep){ var hy=P([-60,41]), hx=W-b._w-4; b.classList.add('on','keep'); put(b,hx,hy?hy[1]:p[1]-70); if(late()>.5) lead(p,hx+14,(hy?hy[1]:p[1]-70)+b._h,'#fff'); return; } (ph || n.side==='w' ? left : right).push({ b:b, p:p }); b.classList.toggle('on', ph || n.side==='w'); b.classList.toggle('keep', !!n.keep); });
       function byY(a,b){ return a.p[1]-b.p[1]; }
       left.sort(byY); right.sort(byY);
-      if(ph){ var foot=H-document.querySelector('.col').offsetHeight, y0=Math.max((state.step?20:$('headline').offsetHeight)+r*.62, F.y-r*.32), y1=F.y+r*.18, gap=Math.max(44,Math.min(56,(foot-50-y1)/2)); left.forEach(function(o,i){ var y=i===0 ? F.y-r*.4 : Math.min(y1+(i-1)*gap, foot-50-(left.length-1-i)*gap); put(o.b,8,y); lead(o.p,8+o.b._w+2,y+14,'#fff'); }); }
+      if(ph){ var foot=H-document.querySelector('.col').offsetHeight, y0=Math.max((state.step?20:$('headline').offsetHeight)+r*.62, F.y-r*.32), y1=F.y+r*(state.step?.18:.52), gap=Math.max(44,Math.min(56,(foot-50-y1)/2)); left.forEach(function(o,i){ var y=i===0 && state.step ? F.y-r*.4 : Math.min(y1+(i-1)*gap, foot-(state.step?50:44)-(left.length-1-i)*(state.step?gap:46)); put(o.b,8,y); if(era>.7 || state.step) lead(o.p,8+o.b._w+2,y+14,'#fff'); }); }
       else {
-        left.forEach(function(o,i){ var x=F.x-r*(.42-.06*i), y=F.y+r*.29+Math.max(84,r*.19)*i; put(o.b,x,y); lead(o.p,x+o.b.firstChild.offsetWidth+16,y+14,'#fff'); });
+        left.forEach(function(o,i){ var x=F.x-r*(state.step?.42-.06*i:.44), y=F.y+r*(state.step?.29:.36)+Math.max(84,r*.19)*i; put(o.b,x,y); lead(o.p,x+o.b.firstChild.offsetWidth+16,y+14,'#fff'); });
         var ys=right.map(function(o){ return o.p[1]-34; }), i, g=88; ys.forEach(function(y,i){ ys[i]=Math.max(y-(i<2?26:0), i?ys[i-1]+g:14); }); var ex=ys.length ? ys[ys.length-1]+84-(H-74) : 0; if(ex>0) for(i=ys.length-1;i>=0;i--){ ys[i]=Math.min(ys[i], i===ys.length-1 ? H-158 : ys[i+1]-g); }
         right.forEach(function(o,i){ var y=Math.max(4,ys[i]), dy=Math.max(Math.abs(y+14-F.y), 0), dy2=Math.abs(y+66-F.y), e=Math.sqrt(Math.max(0,r*r-Math.pow(Math.min(dy,dy2, y+14<F.y&&y+66>F.y?0:1e9),2))), x=Math.min(F.x+e+14, W-o.b._w-10); put(o.b,x,y); lead(o.p,x,y+15,'#0B2F38'); });
       }
     }
-    if(L.hot && !(ph && !state.step)){ var h=P(state.step===1?[-141,ph?-3.5:-2.2]:[-143,-3.6]); if(h) put(tags[0], Math.max(8,h[0]), h[1]-(state.step?10:2)); }
-    if(L.winds && !state.step){ var w=P(ph?[-150,-1.9]:[-150,13]); if(w) put(tags[1], Math.max(8,w[0]), w[1]-(ph?0:22)); w=P(ph?[-66,30]:[-128,33]); tags[1].classList.toggle('dk', ph); if(w) put(tags[3], ph?Math.min(W-tags[3]._w-6,w[0]):w[0]-tags[3]._w, w[1]-(ph?0:20)); }
+    if(state.step===1){ var h=P([-141,ph?-3.5:-2.2]); if(h) put(tags[0], Math.max(8,h[0]), h[1]-10); }
+    if(L.winds && !state.step){ var a0=Math.max(0,1-era/.3), a1=ramp(.36,.66), w=P([-150,ph?29:28]); [1,3,4].forEach(function(i){ tags[i].children[0].style.opacity=a0; tags[i].children[1].style.opacity=a1; });
+      if(w) put(tags[1], ph?14:w[0], w[1]-(ph?8:12)); w=P([-152,ph?-4.6-6*a0:-5.6]); if(w) put(tags[3], ph?14:w[0], w[1]); w=P([-121,13]); if(w) put(tags[4], w[0]-(ph?0:10), w[1]-(ph?1:6)); }
     if(state.step===1 && names){ var bd=[], q; for(q=-179;q<=-80;q+=3) bd.push(P([q,0])); bd=bd.filter(Boolean); if(bd.length>2) [[17,'rgba(11,47,56,.6)'],[12,'#fff']].forEach(function(z){ ctx.beginPath(); bd.forEach(function(p,i){ i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); }); ctx.lineCap='butt'; ctx.strokeStyle=z[1]; ctx.lineWidth=z[0]*Math.max(.6,F.r/440); ctx.globalAlpha=.38; ctx.stroke(); ctx.globalAlpha=1; }); }
     if(state.step===2 && !model){ var tq=P([ph?-134:-140,20]); if(tq) put(tags[2], ph?12:Math.max(10,tq[0]), tq[1]-26); }
     if(state.step===3){ WINDS.forEach(function(q,i){ if(ph && i===2) return; var p=P(q.at); if(p) put(windw[i], Math.max(6,Math.min(W-windw[i]._w-6, p[0]-windw[i]._w/2)), p[1]-13); }); }
@@ -2918,6 +3003,7 @@ function boot(lang, keep){
     if(!id && c) id=countryRegion[c]||null; if(!id && !c) return null;
     if(id && c && (byId[id].countries||[]).indexOf(c)<0) c=null; return { region:id, country:c };
   }
+  $$('#era button').forEach(function(b){ b.addEventListener('click', function(){ toEra(+b.dataset.era, +b.dataset.era?4200:2200); }); });
   $('zoom-in').addEventListener('click', function(){ zoomBy(1.5); });
   $('zoom-out').addEventListener('click', function(){ zoomBy(1/1.5); });
   $('zoom-all').addEventListener('click', function(){ shut(); });
@@ -3024,16 +3110,16 @@ function boot(lang, keep){
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && document.querySelector('#view-map.on') && !e.defaultPrevented && document.activeElement!==$('finder')){ if(state.step || open()) shut(); } }, live);
 
   function renderKey(){
-    $('minikey').innerHTML='<span><i class="k-w"></i>'+T('Too wet')+'</span><span><i class="k-d"></i>'+T('Too dry')+'</span><span><i class="k-w x"></i><i class="k-d x"></i>'+T('Expected')+'</span>';
+    $('minikey').innerHTML='<span><i class="k-w"></i>'+T('Too wet')+'</span><span><i class="k-d"></i>'+T('Too dry')+'</span><span><i class="k-w x"></i><i class="k-d x"></i>'+T('Expected')+'</span><small>'+T('Ocean: NOAA, {d}. Arrows are illustrations.', { d:T(OCEAN.date) })+'</small>';
     $('mapkey').innerHTML = state.lens==='risk' ?
       '<div style="grid-template-columns:auto 1fr">'+VCLASS.map(function(k){ return '<i style="background:'+k.color+'"></i><span>'+T('Vulnerability')+': '+k.label.toLowerCase()+'</span>'; }).join('')+'</div>' :
       (state.step>0&&state.step<4 ? '' : '<div><i class="k-w"></i><span>'+T('Too much rain, now')+'</span><i class="k-w x"></i><span>'+T('expected')+'</span><i class="k-d"></i><span>'+T('Too little rain, now')+'</span><i class="k-d x"></i><span>'+T('expected')+'</span></div>')+
-      '<div class="sst" style="display:block"><div class="ramp" style="display:block"></div><div class="ends" style="display:flex"><span>'+T('Ocean: normal')+'</span><span>+3°C</span><span>+6°C</span></div><small>'+T('Measured {d} against the {b} average. {s}. Areas are approximate.', { d:T(OCEAN.date), b:OCEAN.base, s:'<a href="'+OCEAN.url+'" target="_blank" rel="noopener noreferrer">'+OCEAN.src+'</a>' })+'</small></div>';
+      '<div class="sst" style="display:block"><div class="ramp" style="display:block"></div><div class="ends" style="display:flex"><span>'+T('Ocean: normal')+'</span><span>+3°C</span><span>+6°C</span></div><small>'+T('Measured {d} against the {b} average. {s}. Areas are approximate.', { d:T(OCEAN.date), b:OCEAN.base, s:'<a href="'+OCEAN.url+'" target="_blank" rel="noopener noreferrer">'+OCEAN.src+'</a>' })+' '+T('Arrows and the change from a normal year are illustrations.')+'</small></div>';
   }
   function stage3(){   // the 3D block lives in Explained and moves onto the map for step 2
     if(!model) return; var on=state.step===2 && document.querySelector('#view-map.on'), host=on?stage:$('m3-home'), b=$('m3'); document.body.classList.toggle('in3d', !!on); if(b.parentNode!==host){ on?stage.insertBefore(b, stage.querySelector('.colbg')):host.appendChild(b); model.moved(!!on); }
   }
-  function update(){ stage3(); renderSteps(); stage.style.setProperty('--col', document.querySelector('.col').offsetHeight+'px'); renderPanel(); renderKey(); if(!state.sel && !state.list) touched=false; wake(); }
+  function update(){ if((state.step||state.sel||state.list||state.phase||state.lens==='risk') && (era<1||eraWait)) toEra(1); eraWait=null; stage3(); renderSteps(); stage.style.setProperty('--col', document.querySelector('.col').offsetHeight+'px'); renderPanel(); renderKey(); if(!state.sel && !state.list) touched=false; wake(); }
 
   function showView(name){
     $$('[data-view]').forEach(function(x){ x.setAttribute('aria-selected', x.dataset.view===name); if(x.getAttribute('role')==='tab') x.tabIndex = x.dataset.view===name ? 0 : -1; });
@@ -3563,11 +3649,12 @@ function boot(lang, keep){
   var _update = update; update = function(){ _update(); setHash(); };
   var _showView = showView; showView = function(n){ _showView(n); setHash(); };
   $('all-places').textContent = T('All {n} places', { n:regions.length });
-  function lay(){ var h=$('headline'); h.textContent = (phoneQ.matches || window.innerHeight<800 ? LIVE.headlineShort : LIVE.headline)+'.'; if(phoneQ.matches){ if(h.parentNode!==stage) stage.insertBefore(h, stage.querySelector('.col')); } else if(h.parentNode===stage) $('intro').insertBefore(h, $('dek')); resize(); }
+  function lay(){ var h=$('headline'); h.textContent = (phoneQ.matches || window.innerHeight<800 ? LIVE.headlineShort : LIVE.headline)+'.'; h.dataset.main=h.textContent; h.style.minHeight=''; if(phoneQ.matches){ if(h.parentNode!==stage) stage.insertBefore(h, stage.querySelector('.col')); } else if(h.parentNode===stage) $('intro').insertBefore(h, $('dek')); h.style.minHeight=h.offsetHeight+'px'; title(); var er=$('era'); if(phoneQ.matches){ if(er.parentNode===stage) $('era-row').insertBefore(er, $('era-row').firstChild); } else if(er.parentNode!==stage) stage.insertBefore(er, $('mapkey')); resize(); }
   routing = true; update(); lay(); routing = false;
+  if(!keep && (location.hash===''||location.hash==='#map')) playEra();
   window.addEventListener('resize', function(){ lay(); drawHist(); }, live);
   if(window.ResizeObserver){ var ro2 = new ResizeObserver(function(){ if(fly || !stage.offsetWidth) return; if(stage.clientWidth!==W || stage.clientHeight!==H) return resize(); F=frame(); redraw(); }); ro2.observe(stage); ro2.observe(document.querySelector('.col')); live.signal.addEventListener('abort', function(){ ro2.disconnect(); }); }
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(!live.signal.aborted) resize(); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(!live.signal.aborted) lay(); });
   applyHash();
   setHash();
   window.pageState = function(){ return { lens:state.lens, phase:state.phase, step:state.step, list:state.list, cam:cam }; };

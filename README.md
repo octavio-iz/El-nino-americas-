@@ -4,11 +4,11 @@ A dashboard, built around a globe, of the 2026–27 El Niño across the Americas
 
 Live site: https://octavio-iz.github.io/El-nino-americas-/
 
-[![The live dashboard: a globe with the hot Pacific glowing, flood and drought areas, and labels for the places hit hardest](docs/screenshot.jpg)](https://octavio-iz.github.io/El-nino-americas-/)
+[![The live dashboard: a globe where weak trade winds and hot water spreading east lead to floods and drought in the Americas](docs/screenshot.jpg)](https://octavio-iz.github.io/El-nino-americas-/)
 
 ## What's on it
 
-- **Map:** a globe showing the measured ocean temperature, areas too wet or too dry (solid = reported, striped = expected), a five-step story from the hot water to the people affected, a search by country, U.S. state or city, 20 regions with dated sources, and a view of who is most at risk.
+- **Map:** a globe that opens on a normal year and slides into this El Niño: the trade winds weaken, warm water and storms move east, and the rain shifts. It shows the measured ocean temperature, areas too wet or too dry (solid = reported, striped = expected), a five-step story from the hot water to the people affected, a search by country, U.S. state or city, 20 regions with dated sources, and a view of who is most at risk.
 - **This week:** how strong the event is, deaths by country, dates to watch and a dated weekly briefing, each item linked to its source.
 - **Explained:** a 3D model of the Pacific that changes from a normal year to an El Niño year, why agencies publish different numbers, where the event is in its life cycle, dates to watch and early-action funding.
 - **History & data:** this event against 1982–83, 1997–98 and 2015–16, plus CSV and JSON downloads.
@@ -19,7 +19,8 @@ The first version, live until December 25, 2026, was a flat map with a strength 
 
 ![Version 1: a dark flat map of the Americas with a strength bar and a list of 20 regions](docs/screenshot-v1.jpg)
 
-- **One message first:** the page opens with what is happening and one button, in place of a gauge, 20 markers and a list all at once.
+- **One message first:** the page opens with what changed and one button, in place of a gauge, 20 markers and a list all at once.
+- **Normal year to now:** a short animation compares strong and weak trade winds, so it's clear this is an El Niño. A switch replays it.
 - **Cause and effect on the map:** the hot ocean is now visible, and five steps link it to the winds, the rain and the people affected.
 - **Real ocean data:** the globe shows NOAA's measured temperatures.
 - **3D explainer:** one block of ocean that changes between a normal and an El Niño year replaces two flat drawings.
@@ -35,7 +36,7 @@ Strength and forecasts come from NOAA's Climate Prediction Center (RONI, the rel
 
 Everything is in one file, `index.html`, with no build step.
 
-- **Weekly figures:** change the `LIVE`, `FACT`, region and `NEWS` objects near the top of the main script, and every tab updates. The headline and the labels around the globe are `LIVE.headline`, `LIVE.headlineShort` (phones) and `LIVE.notes`. Deaths by country are `LIVE.tolls`; they are never added together.
+- **Weekly figures:** change the `LIVE`, `FACT`, region and `NEWS` objects near the top of the main script, and every tab updates. The headline and the labels around the globe are `LIVE.headline`, `LIVE.headlineShort` (phones and short screens) and `LIVE.notes`; notes marked `first:1` show on the opening, the rest in step 5. Deaths by country are `LIVE.tolls`; they are never added together.
 - **Ocean:** run `python3 update_ocean.py` to replace the ocean with NOAA's latest day. It needs Python 3 and an internet connection. It has only been tested with a sample file so far, so check the map before committing.
 
 ## English and Spanish
