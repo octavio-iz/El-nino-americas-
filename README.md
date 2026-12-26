@@ -15,7 +15,7 @@ Live site: https://octavio-iz.github.io/El-nino-americas-/
 
 ## Version 1 and what improved
 
-The first version (December 2026) was a flat map with a strength gauge and a side list. It is still in the history at [`8716bc8`](https://github.com/octavio-iz/El-nino-americas-/tree/8716bc8dca00ece886bc7cd63efddd334223fb7b).
+The first version, live until December 25, 2026, was a flat map with a strength gauge and a side list. It is still in the history at [`8716bc8`](https://github.com/octavio-iz/El-nino-americas-/tree/8716bc8dca00ece886bc7cd63efddd334223fb7b).
 
 ![Version 1: a dark flat map of the Americas with a strength bar and a list of 20 regions](docs/screenshot-v1.jpg)
 
@@ -23,7 +23,7 @@ The first version (December 2026) was a flat map with a strength gauge and a sid
 - **Cause and effect on the map:** the hot ocean is now visible, and five steps link it to the winds, the rain and the people affected.
 - **Real ocean data:** the globe shows NOAA's measured temperatures.
 - **3D explainer:** one block of ocean that changes between a normal and an El Niño year replaces two flat drawings.
-- **More exact areas:** only the affected provinces and states are colored, not whole countries.
+- **More exact areas:** where only part of a country is affected, only those provinces or states are colored.
 - **Corrections:** deaths are listed by country and never added together, hunger figures are updated, and the two NOAA temperature scales are no longer mixed.
 - **Phones:** the map now fills the first screen, with the controls in reach below it.
 
