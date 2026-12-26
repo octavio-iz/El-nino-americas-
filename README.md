@@ -1,35 +1,52 @@
 # El Niño Américas
 
-A map-first dashboard of the 2026–27 El Niño across the Americas: how strong it is, where it is hitting, who is most at risk and what comes next.
+A dashboard, built around a globe, of the 2026–27 El Niño across the Americas: how strong it is, where it is hitting, who is most at risk and what comes next.
 
 Live site: https://octavio-iz.github.io/El-nino-americas-/
 
-[![The live dashboard: El Niño strength bar, a map of the Americas shaded by hazard, and the list of 20 regions](docs/screenshot.jpg)](https://octavio-iz.github.io/El-nino-americas-/)
+[![The live dashboard: a globe with the hot Pacific glowing, flood and drought areas, and labels for the places hit hardest](docs/screenshot.jpg)](https://octavio-iz.github.io/El-nino-americas-/)
 
 ## What's on it
 
-- **Map:** 20 regions shaded by hazard or by who is most at risk, with a ring on impacts already reported and a list of regions with dated sources.
-- **This week:** a dated weekly briefing, newest first, each item linked to its source.
-- **Explained:** how warm Pacific water shifts weather, why agencies publish different numbers, where the event is in its life cycle, dates to watch and early-action funding.
+- **Map:** a globe showing the measured ocean temperature, areas too wet or too dry (solid = reported, striped = expected), a five-step story from the hot water to the people affected, a search by country, U.S. state or city, 20 regions with dated sources, and a view of who is most at risk.
+- **This week:** how strong the event is, deaths by country, dates to watch and a dated weekly briefing, each item linked to its source.
+- **Explained:** a 3D model of the Pacific that changes from a normal year to an El Niño year, why agencies publish different numbers, where the event is in its life cycle, dates to watch and early-action funding.
 - **History & data:** this event against 1982–83, 1997–98 and 2015–16, plus CSV and JSON downloads.
+
+## Version 1 and what improved
+
+The first version (December 2026) was a flat map with a strength gauge and a side list. It is still in the history at [`8716bc8`](https://github.com/octavio-iz/El-nino-americas-/tree/8716bc8dca00ece886bc7cd63efddd334223fb7b).
+
+![Version 1: a dark flat map of the Americas with a strength bar and a list of 20 regions](docs/screenshot-v1.jpg)
+
+- **One message first:** the page opens with what is happening and one button, in place of a gauge, 20 markers and a list all at once.
+- **Cause and effect on the map:** the hot ocean is now visible, and five steps link it to the winds, the rain and the people affected.
+- **Real ocean data:** the globe shows NOAA's measured temperatures.
+- **3D explainer:** one block of ocean that changes between a normal and an El Niño year replaces two flat drawings.
+- **More exact areas:** only the affected provinces and states are colored, not whole countries.
+- **Corrections:** deaths are listed by country and never added together, hunger figures are updated, and the two NOAA temperature scales are no longer mixed.
+- **Phones:** the map now fills the first screen, with the controls in reach below it.
 
 ## Sources
 
-Strength and forecasts come from NOAA's Climate Prediction Center (RONI, the relative Oceanic Niño Index, and NOAA's monthly outlook). Impacts come from national agencies (Ecuador's SNGR, Peru's ENFEN and INDECI, Panama Canal Authority, Colombia's XM, Bolivia's civil defense) and UN agencies (FAO, WFP), as reported directly or by named news outlets. Every figure on the page names its source and date.
+Strength and forecasts come from NOAA's Climate Prediction Center (RONI, the relative Oceanic Niño Index, and NOAA's monthly outlook). The ocean on the globe is NOAA's OISST v2.1 (preliminary), compared with 1971–2000. The 3D model and the wind arrows are illustrations, not measurements. Impacts come from national agencies (Ecuador's SNGR, Peru's ENFEN and INDECI, Panama Canal Authority, Colombia's XM, Bolivia's civil defense) and UN agencies (FAO, WFP), as reported directly or by named news outlets. Every figure on the page names its source and date.
 
 ## Updating
 
-All live figures sit in the `LIVE`, `FACT`, region and `NEWS` objects near the top of the script in `index.html`. Change them there and every tab updates. The page is two static files with no build step: `index.html` (the page and all English text) and `es.js` (the Spanish text).
+Everything is in one file, `index.html`, with no build step.
+
+- **Weekly figures:** change the `LIVE`, `FACT`, region and `NEWS` objects near the top of the main script, and every tab updates. The headline and the labels around the globe are `LIVE.headline`, `LIVE.headlineShort` (phones) and `LIVE.notes`. Deaths by country are `LIVE.tolls`; they are never added together.
+- **Ocean:** run `python3 update_ocean.py` to replace the ocean with NOAA's latest day. It needs Python 3 and an internet connection. It has only been tested with a sample file so far, so check the map before committing.
 
 ## English and Spanish
 
-The EN/ES switch picks the language (`?lang=en` or `?lang=es` in the link, then the last choice, then the browser's language). `es.js` pairs each English sentence with its Spanish.
+The EN/ES switch picks the language (`?lang=en` or `?lang=es` in the link, then the last choice, then the browser's language). `ES_TEXT`, in the first script of `index.html`, pairs each English sentence with its Spanish.
 
-- When you change or add an English sentence, update its pair in `es.js`: the exact new English text, then the Spanish.
+- When you change or add an English sentence, update its pair in `ES_TEXT`: the exact new English text, then the Spanish.
 - Dates and plain numbers convert by themselves.
 - A sentence without a matching pair shows in English on the Spanish page, so an old translation never shows old figures.
 - To list what still needs Spanish, open the page with `?lang=es` and run `untranslated()` in the browser console. It should return an empty list.
 
 ## Accessibility
 
-Keyboard-operable tabs (arrow keys), visible focus rings, screen-reader announcements on selection, a region list that mirrors the map, two-finger map pan on phones so one finger scrolls the page, and reduced motion when the system asks for it.
+Keyboard-operable tabs (arrow keys), visible focus rings, screen-reader announcements on selection, a region list that mirrors the map, a pause button for all motion, no motion when the system asks for less, and flat drawings where 3D is not available.
